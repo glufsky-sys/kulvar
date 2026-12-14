@@ -40,7 +40,10 @@ def klasor_sec(ftp):
             return
         except ftplib.error_perm:
             pass
-    icerik = ", ".join(ftp.nlst()[:20]) or "(boş)"
+    adlar = [a.rsplit("/", 1)[-1] for a in ftp.nlst()]
+    if {"index.html", "cgi-bin"} & set(adlar):
+        return   # FTP hesabı doğrudan site klasöründe açılıyor
+    icerik = ", ".join(adlar[:20]) or "(boş)"
     sys.exit(f"::error::Site klasörü bulunamadı. Girişte görünenler: {icerik}. FTP_KLASOR değişkenini tanımlayın.")
 
 
