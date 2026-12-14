@@ -60,9 +60,9 @@ jobs:
           persist-credentials: false
       - name: Siteyi hosting'e yükle
         env:
-          FTP_SUNUCU: ${{ secrets.FTP_SUNUCU }}
+          # kulvar.org Cloudflare'den geçtiği için FTP'ye Natro sunucusunun kendi adıyla bağlanılır
+          FTP_SUNUCU: cpls40.srvpanel.com
           FTP_KULLANICI: ${{ secrets.FTP_KULLANICI }}
           FTP_SIFRE: ${{ secrets.FTP_SIFRE }}
-          FTP_SERTIFIKA_ADI: cpls40.srvpanel.com   # kulvar.org'un Natro sunucusu
           FTP_KLASOR: ${{ vars.FTP_KLASOR }}
         run: python3 otomasyon/ftp_yukle.py

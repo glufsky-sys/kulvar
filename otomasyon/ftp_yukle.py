@@ -50,7 +50,7 @@ def klasor_sec(ftp):
 def main():
     sunucu, kullanici, sifre = (os.environ.get(k, "").strip() for k in ("FTP_SUNUCU", "FTP_KULLANICI", "FTP_SIFRE"))
     eksik = [k for k, v in (("FTP_SUNUCU", sunucu), ("FTP_KULLANICI", kullanici), ("FTP_SIFRE", sifre)) if not v]
-    if len(eksik) == 3:
+    if not kullanici and not sifre:
         print("::notice::FTP bilgileri henüz girilmemiş, hosting'e yükleme atlandı.")
         return
     if eksik:
