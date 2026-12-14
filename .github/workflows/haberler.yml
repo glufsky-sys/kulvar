@@ -49,6 +49,7 @@ jobs:
   hosting:
     # FTP bilgileri depo ayarlarındaki gizli alanlardan gelir; girilmemişse bu adım bir şey yapmaz
     needs: yayin
+    if: ${{ !cancelled() }}   # GitHub Pages aksasa da hosting güncellenir
     runs-on: ubuntu-latest
     permissions:
       contents: read
