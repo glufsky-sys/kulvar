@@ -2,10 +2,11 @@
 
 Bilgiler ortam değişkenlerinden okunur, dosyaya yazılmaz:
   FTP_SUNUCU, FTP_KULLANICI, FTP_SIFRE   (GitHub'daki gizli alanlar)
+  FTP_SERTIFIKA_ADI                      (sertifikanın kayıtlı olduğu sunucu adı; adres IP ya da alan adıysa gerekir)
   FTP_KLASOR                             (isteğe bağlı; boşsa site klasörü kendiliğinden bulunur)
 Sunucudaki hiçbir dosya silinmez; yalnızca sitenin dosyaları yazılır.
 """
-import ftplib, ipaddress, os, socket, pathlib, ssl, sys
+import ftplib, os, pathlib, ssl, sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 UZANTI = {".html", ".css", ".js"}
@@ -54,20 +55,13 @@ def main():
     sunucu = sunucu.split("://")[-1].strip("/")
     sunucu, _, kapi = sunucu.partition(":")
 
-    try:   # Natro sunucu IP'si verir; sertifika ise sunucunun adına kayıtlıdır
-        ipaddress.ip_address(sunucu)
-        ad = socket.gethostbyaddr(sunucu)[0]
-        if sunucu in socket.gethostbyname_ex(ad)[2]:
-            print("Sunucu adı:", ad)
-            sunucu = ad
-    except (ValueError, OSError):
-        pass
-
     ayar = ssl.create_default_context()
     ayar.maximum_version = ssl.TLSVersion.TLSv1_2   # veri kanalında oturum paylaşımı için
     ftp = FTPS(context=ayar, timeout=60, encoding="utf-8")
+    sertifika_adi = os.environ.get("FTP_SERTIFIKA_ADI", "").strip() or sunucu
     try:
         ftp.connect(sunucu, int(kapi or 21))
+        ftp.host = sertifika_adi   # bundan sonra sertifika bu ada göre doğrulanır
         ftp.auth()   # şifre ancak bağlantı şifrelendikten sonra gider
         ftp.login(kullanici, sifre)
         ftp.prot_p()
