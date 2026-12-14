@@ -1,0 +1,350 @@
+// Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
+window.KULVAR_HABER={
+ "guncelleme": "2026-12-14T18:16:08Z",
+ "haberler": [
+  {
+   "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
+   "url": "https://worldrowing.com/2026/12/11/eight-teams-confirmed-for-2027-world-rowing-shanghai-sprints/",
+   "tarih": "2026-12-11",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Women in leadership: Creating pathways for change in rowing",
+   "url": "https://worldrowing.com/2026/12/10/women-in-leadership-creating-pathways-for-change-in-rowing/",
+   "tarih": "2026-12-10",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "“Rowing Forward” | World Rowing Coaches Conference Coming to Zagreb",
+   "url": "https://worldrowing.com/2026/12/09/rowing-forward-world-rowing-coaches-conference-coming-to-zagreb/",
+   "tarih": "2026-12-09",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "World Rowing Indoor Championships to Return to Birmingham in 2027",
+   "url": "https://worldrowing.com/2026/12/08/world-rowing-indoor-championships-to-return-to-birmingham-in-2027/",
+   "tarih": "2026-12-08",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Birmingham crowns the world’s indoor rowing champions as global season reaches its finale",
+   "url": "https://worldrowing.com/2026/12/06/birmingham-crowns-the-worlds-indoor-rowing-champions-as-global-season-reaches-its-finale/",
+   "tarih": "2026-12-06",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Broken handles, records and brilliant racing in Birmingham | Day 1 Recap",
+   "url": "https://worldrowing.com/2026/12/06/broken-handles-records-and-brilliant-racing-in-birmingham-day-1-recap/",
+   "tarih": "2026-12-05",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "African beach sprints carry Dakar 2026 momentum to Egypt",
+   "url": "https://worldrowing.com/2026/12/04/african-beach-sprints-carry-dakar-2026-momentum-to-egypt/",
+   "tarih": "2026-12-04",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Who to Watch at the 2026 World Rowing Indoor Championships, presented by Concept2",
+   "url": "https://worldrowing.com/2026/12/04/who-to-watch-at-the-2026-world-rowing-indoor-championships-presented-by-concept2/",
+   "tarih": "2026-12-04",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Fourteen and fast: PR3 competitor Edward Owen Smith eyes the 1:30 barrier after 18 months on the erg",
+   "url": "https://worldrowing.com/2026/12/04/fourteen-and-fast-pr3-competitor-edward-owen-smith-eyes-the-130-barrier-after-18-months-on-the-erg/",
+   "tarih": "2026-12-04",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Endurance and sprint racing combine on the waters of Monaco at 21st Prince Albert II Challenge",
+   "url": "https://worldrowing.com/2026/12/03/endurance-and-sprint-racing-combine-on-the-waters-of-monaco-at-21st-prince-albert-ii-challenge/",
+   "tarih": "2026-12-03",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Olympic medallist Oblinger-Peters appointed Paddle Worldwide Medical Advisor",
+   "url": "https://paddleworldwide.com/news/olympic-medallist-oblinger-peters-appointed-paddle-worldwide-medical-advisor",
+   "tarih": "2026-12-14",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Kushwaha elected to Indian Olympic Association Executive Council",
+   "url": "https://paddleworldwide.com/news/kushwaha-elected-to-indian-olympic-association-executive-council",
+   "tarih": "2026-12-14",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "From a broken arm to a nail-biting wait for the World Cup crown",
+   "url": "https://paddleworldwide.com/news/from-a-broken-arm-to-a-nail-biting-wait-for-the-world-cup-crown",
+   "tarih": "2026-12-14",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Paddle Europe marks 33rd anniversary with new identity and website",
+   "url": "https://paddleworldwide.com/news/paddle-europe-marks-33rd-anniversary-with-new-identity-and-website",
+   "tarih": "2026-12-11",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "How Wildwater Canoeing is making waves in Brazil",
+   "url": "https://paddleworldwide.com/news/how-wildwater-canoeing-is-making-waves-in-brazil",
+   "tarih": "2026-12-11",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "How Miimama Pepe turned pain into a paddle toward the Paralympics",
+   "url": "https://paddleworldwide.com/news/how-miimama-pepe-turned-pain-into-a-paddle-toward-the-paralympics",
+   "tarih": "2026-12-11",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Olympic stars have helping hand in Pan American development course",
+   "url": "https://paddleworldwide.com/news/olympic-stars-have-helping-hand-in-pan-american-development-course",
+   "tarih": "2026-12-09",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Drobot and Green dazzle as Oceania’s best battle it out in Adelaide",
+   "url": "https://paddleworldwide.com/news/drobot-and-green-dazzle-as-oceanias-best-battle-it-out-in-adelaide",
+   "tarih": "2026-12-09",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Chinese athletes dominate at Canoe Marathon Asian Cup in Jiangle",
+   "url": "https://paddleworldwide.com/news/chinese-athletes-dominate-at-canoe-marathon-asian-cup-in-jiangle",
+   "tarih": "2026-12-09",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Paracanoe stars McGrath and Murphy sparkle in Australia",
+   "url": "https://paddleworldwide.com/news/paracanoe-stars-mcgrath-and-murphy-sparkle-in-australia",
+   "tarih": "2026-12-08",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Burnett re-elected as Paddle Oceania President as Jones succeeds Woodward as Secretary General",
+   "url": "https://paddleworldwide.com/news/burnett-re-elected-as-paddle-oceania-president-as-jones-succeeds-woodward-as-secretary-general",
+   "tarih": "2026-12-04",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Oceania Canoe Association enters new era as Paddle Oceania",
+   "url": "https://paddleworldwide.com/news/oceania-canoe-association-enters-new-era-as-paddle-oceania",
+   "tarih": "2026-12-04",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Woodward and Natoli to leave lasting legacies across Oceania after stepping down from Paddle Oceania",
+   "url": "https://paddleworldwide.com/news/woodward-and-natoli-to-leave-lasting-legacies-across-oceania-after-stepping-down-from-paddle-oceania",
+   "tarih": "2026-12-03",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Marx on a mission to take ‘winning boat’ to LA28 startline",
+   "url": "https://paddleworldwide.com/news/marx-on-a-mission-to-take-winning-boat-to-la28-startline",
+   "tarih": "2026-12-03",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Oceania stars to chase LA28 ranking points at Continental Championships",
+   "url": "https://paddleworldwide.com/news/oceania-stars-to-chase-la28-ranking-points-at-continental-championships",
+   "tarih": "2026-12-03",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Klasik Kürek 2027 - Milli Takım Hazırlık Kampı Kamp Kadrosu 14-27 Aralık 2026",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/klasik-kurek-2027-milli-takim-hazirlik-kampi-kamp-kadrosu-14-27-aralik-2026",
+   "tarih": "2026-12-12",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Beach Sprint 2027 – Yeni Yeteneklerin Belirlenmesi ve İzlenmesi 2",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/beach-sprint-2027-yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-2",
+   "tarih": "2026-12-11",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "1. Kademe Yardımcı Antrenör Uygulama Eğitimi Kursu - Adıyaman",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/1-kademe-yardimci-antrenor-uygulama-egitimi-kursu-adiyaman",
+   "tarih": "2026-12-08",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Beach Sprint 2027–Yeni Yeteneklerin Belirlenmesi ve İzlenmesi 1",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/beach-sprint-2027yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-1",
+   "tarih": "2026-12-07",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Beach Sprint 2027 - Yeni Yeteneklerin Belirlenmesi ve İzlenmesi - Milli Takım Aday Sporcu Havuzunun Genişletilmesi",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/beach-sprint-2027-yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-milli-takim-aday",
+   "tarih": "2026-12-04",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Hakem Vize ve Gelişim Semineri",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-semineri",
+   "tarih": "2026-12-01",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Klasik Kürek Milli Takım Seçme Testi - Aralık 2026",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/klasik-kurek-milli-takim-secme-testi-aralik-2026",
+   "tarih": "2026-12-01",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "4. Kademe Başantrenör Uygulama Eğitimi Kursu",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/4-kademe-basantrenor-uygulama-egitimi-kursu",
+   "tarih": "2026-11-30",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Yılı Taslak Faaliyet Takvimi",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi",
+   "tarih": "2026-11-25",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Marmaris 1. Beach Sprint Milli Takım Hazırlık Kampı",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi",
+   "tarih": "2026-11-18",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Antrenör Gelişim Semineri",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-antrenor-gelisim-semineri",
+   "tarih": "2026-11-16",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2026 YILI KULÜPLER TOPLANTISI (KÜREK ŞURASI)",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2026-yili-kulupler-toplantisi-kurek-surasi",
+   "tarih": "2026-11-16",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Sakarya Mollaköy Kürek Parkuru İçin Tarihi Adım Atıldı",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi",
+   "tarih": "2026-10-21",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Başkanımız Erhan Ertürk’ten Sakarya Gençlik ve Spor İl Müdürü Cemil Boz’a Ziyaret",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/baskanimiz-erhan-erturkten-sakarya-genclik-ve-spor-il-muduru-cemil-boza-ziyaret",
+   "tarih": "2026-10-08",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Olimpik Eğitimde Yeni Dönem",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/olimpik-egitimde-yeni-donem",
+   "tarih": "2026-07-03",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "TASLAK EĞİTİM TAKVİMİ",
+   "url": "https://kano.org.tr/taslak-egitim-takvimi-agustos-aralik-2026",
+   "tarih": "2026-07-19",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "PLANLAMA REHBERİ",
+   "url": "https://kano.org.tr/kariyer-planlama",
+   "tarih": "2026-07-19",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "RAFTİNG GENEL KOORDİNATÖRÜMÜZ GÜRKAN KÖSE UNITED RAFTİNG FEDERASYONU BAŞKAN VEKİLLİĞİNE SEÇİLDİ",
+   "url": "https://kano.org.tr/rafting-genel-koordinatorumuz-gurkan-kose-united-rafting-federasyonu-baskan-vekilligine-secildi",
+   "tarih": "2026-04-22",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  }
+ ]
+};

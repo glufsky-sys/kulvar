@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kulvar: kürek ve kano antrenör rehberi</title>
+<meta name="description" content="Beach Sprint, olimpik kürek ve sprint kayak için Türkçe antrenör rehberleri, hesaplama araçları ve LA28 takvimi.">
+<meta name="theme-color" content="#0b647c">
+<meta property="og:title" content="Kulvar: kürek ve kano antrenör rehberi">
+<meta property="og:description" content="Beach Sprint, olimpik kürek ve sprint kayak için Türkçe antrenör rehberleri, hesaplama araçları ve LA28 takvimi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="assets/haberler.js" defer></script><script src="assets/app.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Kulvar, ana sayfa"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M0 5h44M0 21h44" stroke="#0b647c" stroke-width="3" stroke-dasharray="3 5"/><path d="M4 13q18-7 36 0q-18 7-36 0" fill="#ff6f32"/></svg>Kulvar</a>
+<div class="lang" role="group" aria-label="Dil"><a href="index.html" aria-current="true" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="en/index.html" lang="en" hreflang="en" aria-label="English">EN</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="nav" id="menu" aria-label="Ana menü"><ul><li><a href="index.html" aria-current=page>Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="araclar.html">Araçlar</a></li></ul></nav>
+</div></header>
+<main id="icerik">
+
+<section class="hero">
+<div class="wrap intro"><h1>Beş tekne, 500&nbsp;metre, tek start</h1>
+<p>Kürek ve kano antrenörleri için yazdığım üç rehberi burada topladım. Önce şunu görün: Beach Sprint teknesi, tek çifte, sekizli ve kayak aynı anda start alsa ne olurdu?</p></div>
+<div class="wrap bar"><div class="seg" id="sex" role="group" aria-label="Kategori"><button type="button" data-sex="e" aria-pressed="true">Erkek</button><button type="button" data-sex="k" aria-pressed="false">Kadın</button></div>
+<button class="btn" id="again" type="button">Yarışı yeniden başlat</button><span class="clock" id="clock" aria-hidden="true">0:00,0</span></div>
+<div class="course"><div class="wrap" id="race">
+<div class="lane" data-boat="k4" style="--len:11"><div><b>K4 kayak</b> <small>4 kişi, 500 m</small></div><div class="track"><span class="wake"></span><span class="boat"></span></div><div class="res">500 m</div></div><div class="lane" data-boat="sekiz" style="--len:17.7"><div><b>Sekizli</b> <small>8 kişi ve dümenci</small></div><div class="track"><span class="wake"></span><span class="boat"></span></div><div class="res">500 m</div></div><div class="lane" data-boat="k1" style="--len:5.2"><div><b>K1 kayak</b> <small>1 kişi, 500 m</small></div><div class="track"><span class="wake"></span><span class="boat"></span></div><div class="res">500 m</div></div><div class="lane" data-boat="tek" style="--len:8.2"><div><b>Tek çifte</b> <small>1 kişi, 2000 m</small></div><div class="track"><span class="wake"></span><span class="boat"></span></div><div class="res">500 m</div></div><div class="lane" data-boat="plaj" style="--len:6"><div><b>Beach Sprint</b> <small>1 kişi, koşu dahil</small></div><div class="track"><span class="wake"></span><span class="boat"></span></div><div class="res">500 m</div></div>
+</div></div>
+<p class="sr" id="race-say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<div class="wrap"><p class="fine">Her tekne ortalama yarış hızıyla gider, gösterim 8 kat hızlıdır. Tek çifte ve sekizlide 2000 m dünya en iyi derecesinin dörtte biri, kayakta 500 m dünya en iyi derecesi, Beach Sprint’te 2025 Antalya’nın kazanan derecesi kullanıldı. Beach Sprint derecesi iki koşuyu ve 180° dönüşü de içerir. Tekne boyları birbirine göre ölçeklidir, parkura göre üç kat büyütülmüştür.</p></div>
+</section>
+
+<section aria-labelledby="rehber"><h2 id="rehber" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Üç rehber</h2>
+<div class="guides">
+<a class="guide g-beach" href="beach-sprint.html"><div><h3>Beach Sprint</h3><p>Kumda koşu, üç şamandıra, 180° dönüş, yine kum. Kurallar, 2026 standart rig’i, yedi faz ve LA28 kota yolu.</p></div><svg viewBox="0 0 800 300" role="img" aria-label="Beach Sprint parkuru: kumsaldan başlayan, üç şamandıra arasında slalom yapıp en uzaktakinden dönen ve düz hatla kumsala gelen rota">
+<rect width="800" height="300" fill="#0b8494"/><path d="M0 0H118Q146 40 126 85T134 165T122 240T132 300H0Z" fill="#f3d9a0"/><path d="M118 0Q146 40 126 85T134 165T122 240T132 300" fill="none" stroke="#fff" stroke-width="7" opacity=".8"/>
+<path d="M52 118V270" stroke="#08283b" stroke-width="5"/><path class="seg-path" data-path="0" d="M52 150H130"/><path class="seg-path" data-path="1" d="M130 150H178"/><path class="seg-path" data-path="2" d="M178 150C235 150 275 112 330 112S470 188 530 188S660 116 720 116"/><path class="seg-path" data-path="3" d="M720 116A34 34 0 0 1 720 184"/><path class="seg-path" data-path="4" d="M720 184L178 232"/><path class="seg-path" data-path="5" d="M178 232L130 236"/><path class="seg-path" data-path="6" d="M130 236L52 244"/><circle cx="330" cy="150" r="13" fill="#ffd447" stroke="#08283b" stroke-width="3"/><circle cx="530" cy="150" r="13" fill="#ffd447" stroke="#08283b" stroke-width="3"/><circle cx="720" cy="150" r="13" fill="#ffd447" stroke="#08283b" stroke-width="3"/></svg><span class="go">Beach Sprint rehberini aç</span></a>
+<a class="guide g-row" href="olimpik-kurek.html"><div><h3>Olimpik kürek</h3><p>Span, bindirme, pitch. Teknenin sporcuya nasıl uydurulduğu, dokuz antrenman bölgesi ve yarış planı.</p></div><svg viewBox="0 0 600 200" aria-hidden="true"><path d="M0 33.3H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 66.7H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 100.0H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 133.3H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 166.7H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M335 16.7q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#fff"/><path d="M410 50.0q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#ff6f32"/><path d="M295 83.3q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#fff"/><path d="M375 116.7q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#fff"/><path d="M255 150.0q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#fff"/><path d="M345 183.3q47.5 -8.0 95 0q-47.5 8.0 -95 0" fill="#fff"/></svg><span class="go">Olimpik kürek rehberini aç</span></a>
+<a class="guide g-kayak" href="sprint-kayak.html"><div><h3>Sprint kayak</h3><p>Suda uzun, havada kısa. Çekiş döngüsü, sıfır kayma, K1’den K4’e tempo ve hata düzeltme.</p></div><svg viewBox="0 0 600 200" aria-hidden="true"><path d="M0 22.2H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 44.4H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 66.7H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 88.9H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 111.1H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 133.3H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 155.6H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M0 177.8H600" stroke="#ffd447" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round"/><path d="M370 11.1q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M445 33.3q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#ff6f32"/><path d="M330 55.6q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M410 77.8q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M290 100.0q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M380 122.2q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M350 144.4q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M310 166.7q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/><path d="M395 188.9q30.0 -5.3 60 0q-30.0 5.3 -60 0" fill="#fff"/></svg><span class="go">Sprint kayak rehberini aç</span></a>
+</div></section>
+
+<section class="band" id="haberler"><div class="wrap">
+<div class="head"><h2>Haberler</h2><p class="lead" id="haber-not">Federasyonların sitelerindeki son başlıklar. Her bağlantı haberin kendi sayfasını açar.</p></div>
+<div class="split even"><div><h3>Türkiye’den</h3><ul class="news" data-haber="tr"></ul></div>
+<div><h3>Dünyadan (İngilizce)</h3><ul class="news" data-haber="en"></ul></div></div>
+<noscript><p>Haberler için: <a href="https://www.tkf.gov.tr/tr/haberler">Türkiye Kürek Federasyonu</a>, <a href="https://kano.org.tr/guncel-haberler">Türkiye Kano Federasyonu</a>, <a href="https://worldrowing.com/news/">World Rowing</a>, <a href="https://paddleworldwide.com/news">Paddle Worldwide</a></p></noscript>
+</div></section>
+
+<section class="band mist" id="bulgular"><div class="wrap">
+<div class="head"><h2>Rehberlere eklediğim yedi bilgi</h2><p class="lead">Rehberleri tamamlamak için dış kaynakları taradım. Her bilginin altında nereden geldiği yazıyor.</p></div>
+<div class="finds">
+<article class="find wide"><h3>Sekiz kürekçi, bir kürekçiden yalnızca %23 hızlı</h3>
+<p>Thomas McMahon 1971’de Science dergisinde, tekne hızının kürekçi sayısının 1/9’uncu kuvvetiyle arttığını gösterdi. Bugünkü erkek dünya en iyi dereceleriyle kontrol ettim: iki ve dört kişilik çiftelerde sapma yüzde birin altında. Sekizli, kuramın verdiği %26’nın biraz gerisinde.</p>
+<div class="law" role="img" aria-label="Tek çifteye göre hız. 1 kişi: ölçülen 1,00, kuramın tahmini 1,00. 2 kişi: ölçülen 1,09, kuramın tahmini 1,08. 4 kişi: ölçülen 1,18, kuramın tahmini 1,17. 8 kişi: ölçülen 1,23, kuramın tahmini 1,26."><div><span>1 kişi</span><i style="width:76.9%;--p:100.0%"></i><b>1,00×</b></div><div><span>2 kişi</span><i style="width:83.6%;--p:99.4%"></i><b>1,09×</b></div><div><span>4 kişi</span><i style="width:90.5%;--p:99.1%"></i><b>1,18×</b></div><div><span>8 kişi</span><i style="width:94.6%;--p:102.5%"></i><b>1,23×</b></div></div><p class="note">Çubuk: 1x’e göre gerçek hız (1x, 2x, 4x, 8+). Turuncu çizgi: kuramın tahmini. Sekizli tek kürek, diğerleri çifte kürek çeker.</p>
+<p class="src"><a href="https://scilit.com/publications/87639852f50bfc5e04ace7f86b5704a7">McMahon 1971</a>, <a href="https://physicstoday.aip.org/quick-study/row-bots">Physics Today</a>. Hesap bana ait.</p></article>
+<article class="find mid"><h3>LA28 parkurunu bir köprü kısalttı</h3>
+<p>Long Beach Marine Stadium, ABD’nin insan yapımı ilk kürek parkuru. 1932 Olimpiyatı için kazıldı. 1955’te kanalın üzerine köprü yapılınca 2000 metre sığmaz oldu. Bu yüzden 2028’de olimpik kürek 1500 metrede yarışılacak.</p>
+<p>1932’de kanala yan yana dört tekne sığıyordu.</p>
+<p class="src"><a href="https://en.wikipedia.org/wiki/Long_Beach_Marine_Stadium">Wikipedia</a>, <a href="https://worldrowing.com/2026/07/14/two-years-to-go-until-la28-rowing-set-to-make-history-in-los-angeles/">World Rowing</a></p></article>
+<article class="find"><h3>Beach Sprint 13 yılda olimpik oldu</h3>
+<p>Her şey 2015’te Pescara’daki Akdeniz Plaj Oyunları’yla başladı. 2019’daki ilk dünya finallerine Shenzhen’de yaklaşık 50 sporcu geldi. 2025’te Antalya’da 300 sporcu vardı.</p>
+<p class="src"><a href="https://worldrowing.com/2023/10/27/how-beach-sprints-came-to-be/">World Rowing 2023</a>, <a href="https://worldrowing.com/2025/11/10/monday-debrief-beach-sprints-takes-confident-step-into-first-olympiad/">World Rowing 2025</a></p></article>
+<article class="find"><h3>Balta pala bir kışta kuralı değiştirdi</h3>
+<p>Macon palası yaklaşık 30 yıl rakipsizdi. Concept2 asimetrik “Big Blade”i 1991 sonunda tanıttı ve %1–2 hız kazancı bildirdi. Pala 1992 Barselona Olimpiyatı’nda yaygın biçimde kullanıldı.</p>
+<p class="src"><a href="https://www.concept2.com/about/timeline">Concept2</a> (üretici kaynağı)</p></article>
+<article class="find"><h3>Kanat kürek İsveç’ten çıktı</h3>
+<p>Bugün her sprint kayakçının elindeki kaşık biçimli palayı Stefan Lindeberg geliştirdi. İsveç milli takımı 1980’lerin ortasında kullanmaya başladı.</p>
+<p class="src"><a href="https://www.performanceseakayak.co.uk/Archive/?p=6">Performance Sea Kayak</a> (tek kaynak)</p></article>
+<article class="find wide"><h3>Antalya, Mart 2027’de yeni bir dünya serisini açıyor</h3>
+<p>World Rowing Beach Sprint Series’in ilk etabı 26–28 Mart 2027’de Sorgun Çamiçi Plajı’nda. Her yarışta 16 milli takım olacak ve ev sahibine bir yer ayrılıyor. Dört sporculu karma bayrak yarışı (Mixed Relay) ilk kez burada görülecek.</p>
+<p class="src"><a href="https://row-360.com/world-rowing-launches-new-global-beach-sprint-series">Row360</a>, <a href="https://worldrowing.com/2025/12/17/world-rowing-attributes-the-2027-and-2028-beach-sprint-finals-and-coastal-championships-to-portugal-and-turkiye/">World Rowing</a></p></article>
+<article class="find mid"><h3>Olimpiyatta ilk Türk kadın kürekçi: Elis Özbay</h3>
+<p>Kadınlar tek çiftede Paris 2024 kotasını alan Özbay, oyunları 22. sırada tamamladı.</p>
+<p class="src"><a href="https://www.aa.com.tr/tr/paris-2024/turkiye-kurek-sporunda-pariste-ilkleri-yasayacak/3278398">Anadolu Ajansı</a></p></article>
+</div></div></section>
+
+<section class="band" id="takvim"><div class="wrap split">
+<div><h2>Long Beach’e giden yol</h2><div id="days-wrap" style="margin-top:2rem"><span class="count" id="days">2028</span><p class="lead">gün sonra LA28 başlıyor (14 Temmuz 2028)</p></div></div>
+<ol class="road">
+<li><span class="when">26–28 Mart 2027</span><p>Beach Sprint Series açılışı, Antalya Sorgun</p></li>
+<li><span class="when">Eylül 2027</span><p>Kayak olimpik sıralamasının son yarışları, Komatsu ve Tokyo</p></li>
+<li><span class="when">6–9 Ekim 2027</span><p>Beach Sprint’in ana olimpiyat elemesi, Oeiras (Portekiz)</p></li>
+<li><span class="when">31 Aralık 2027</span><p>Kayak olimpik sıralaması kapanır</p></li>
+<li><span class="when">26 Haziran 2028</span><p>Beach Sprint kayıtları için son gün</p></li>
+<li><span class="when">14–30 Temmuz 2028</span><p>LA28. Kayak finalleri 26 ve 28 Temmuz’da</p></li>
+<li><span class="when">2028</span><p>Beach Sprint dünya finalleri yeniden Antalya’da, tarihi henüz açıklanmadı</p></li>
+</ol></div></section>
+
+<section class="band"><div class="wrap split even"><div><h2>Sahilde ve teknede kullanılacak dört araç</h2></div>
+<div><p class="lead">Denize çıkma kararı, antrenman bölgeleri, kürek bindirmesi ve kayak temposu. Değerleri kaydırın, sonuç hemen değişsin.</p><a class="btn" href="araclar.html">Araçları aç</a></div></div></section>
+
+<section class="band mist" id="kaynaklar"><div class="wrap split"><div><h2>Kaynaklar</h2><p class="note" style="margin-top:1rem">Branş sayfalarındaki kural, ayar ve antrenman değerlerini kendi üç rehberimden aldım. Rehberlerin kendi kaynakçaları World Rowing, FISA ve ICF belgelerini ve bilimsel makaleleri listeler.</p></div>
+<ul class="sources"><li><a href="https://worldrowing.com/2026/07/14/two-years-to-go-until-la28-rowing-set-to-make-history-in-los-angeles/">World Rowing: LA28’e iki yıl kala (14 Temmuz 2026)</a></li><li><a href="https://worldrowing.com/2023/10/27/how-beach-sprints-came-to-be/">World Rowing: Beach Sprint nasıl doğdu (2023)</a></li><li><a href="https://worldrowing.com/2025/11/10/monday-debrief-beach-sprints-takes-confident-step-into-first-olympiad/">World Rowing: 2025 Antalya finalleri değerlendirmesi</a></li><li><a href="https://worldrowing.com/2026/10/20/world-rowing-beach-sprint-finals-2026-golden-day-china-qingdao/">World Rowing: 2026 Qingdao finalleri</a></li><li><a href="https://worldrowing.com/2025/12/17/world-rowing-attributes-the-2027-and-2028-beach-sprint-finals-and-coastal-championships-to-portugal-and-turkiye/">World Rowing: 2027 ve 2028 finallerinin ev sahipleri</a></li><li><a href="https://row-360.com/world-rowing-launches-new-global-beach-sprint-series">Row360: Beach Sprint Series ve Antalya etabı (31 Ağustos 2026)</a></li><li><a href="https://en.wikipedia.org/wiki/Long_Beach_Marine_Stadium">Wikipedia: Long Beach Marine Stadium</a></li><li><a href="https://scilit.com/publications/87639852f50bfc5e04ace7f86b5704a7">McMahon (1971), Science 173: Rowing, A Similarity Analysis (künye)</a></li><li><a href="https://physicstoday.aip.org/quick-study/row-bots">Physics Today: kürekçi sayısı ve tekne hızı</a></li><li><a href="https://www.concept2.com/about/timeline">Concept2 zaman çizelgesi: Big Blade, 1991</a></li><li><a href="https://www.performanceseakayak.co.uk/Archive/?p=6">Performance Sea Kayak: kanat küreğin kökeni</a></li><li><a href="https://www.aa.com.tr/tr/paris-2024/turkiye-kurek-sporunda-pariste-ilkleri-yasayacak/3278398">Anadolu Ajansı: Türkiye kürekte Paris’te ilkleri yaşayacak</a></li></ul></div></section>
+
+</main>
+<footer><div class="wrap split">
+<div><h2>Kulvar</h2><p>Kürek ve kano üzerine kişisel bir site. İçerik, 2026 tarihli Beach Sprint, olimpik kürek ve sprint kayak rehberlerimden uyarlandı.</p>
+<p>Yarış kurallarında bağlayıcı metin World Rowing ve ICF’nin İngilizce kural kitaplarıdır. Antrenman örneklerini sporcunun yaşına, seviyesine ve sağlığına göre uyarlayın.</p></div>
+<nav aria-label="Alt menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="araclar.html">Araçlar</a></li><li><a href="index.html#haberler">Haberler</a></li><li><a href="index.html#kaynaklar">Kaynaklar</a></li></ul></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# Siteyi GitHub Pages'ta yayımlar ve haberleri günde iki kez yeniler.
+name: Haberleri yenile ve yayımla
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4,15 * * *"   # UTC; Türkiye saatiyle 07.17 ve 18.17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Haberleri topla
+        # kaynaklara ulaşılamasa bile site eldeki haberlerle yayımlanır
+        continue-on-error: true
+        run: python3 otomasyon/haber_topla.py
+      - name: Yeni haberleri depoya yaz
+        run: |
+          git add assets/haberler.js
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Haberleri yenile"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  hosting:
+    # FTP bilgileri depo ayarlarındaki gizli alanlardan gelir; girilmemişse bu adım bir şey yapmaz
+    needs: yayin
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Siteyi hosting'e yükle
+        env:
+          FTP_SUNUCU: ${{ secrets.FTP_SUNUCU }}
+          FTP_KULLANICI: ${{ secrets.FTP_KULLANICI }}
+          FTP_SIFRE: ${{ secrets.FTP_SIFRE }}
+          FTP_KLASOR: ${{ vars.FTP_KLASOR }}
+        run: python3 otomasyon/ftp_yukle.py

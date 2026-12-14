@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Araçlar | Kulvar</title>
+<meta name="description" content="Denize çıkma kararı, ergometre bölgeleri, kürek bindirmesi ve kayak temposu hesaplayıcıları.">
+<meta name="theme-color" content="#0b647c">
+<meta property="og:title" content="Araçlar | Kulvar">
+<meta property="og:description" content="Denize çıkma kararı, ergometre bölgeleri, kürek bindirmesi ve kayak temposu hesaplayıcıları.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="tools">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Kulvar, ana sayfa"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M0 5h44M0 21h44" stroke="#0b647c" stroke-width="3" stroke-dasharray="3 5"/><path d="M4 13q18-7 36 0q-18 7-36 0" fill="#ff6f32"/></svg>Kulvar</a>
+<div class="lang" role="group" aria-label="Dil"><a href="araclar.html" aria-current="true" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="en/tools.html" lang="en" hreflang="en" aria-label="English">EN</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="nav" id="menu" aria-label="Ana menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="araclar.html" aria-current=page>Araçlar</a></li></ul></nav>
+</div></header>
+<main id="icerik">
+
+<section class="phead"><div class="wrap"><h1>Araçlar</h1><p>Rehberlerdeki dört formül ve karar tablosu. Değeri kaydırın, sonuç hemen değişir. Hiçbir veri kaydedilmez.</p></div></section>
+<nav class="toc" aria-label="Bu sayfada"><div class="wrap"><ul><li><a href="#deniz">Denize çıkma kararı</a></li><li><a href="#bolgeler">Ergometre bölgeleri</a></li><li><a href="#bindirme">Kürek bindirmesi</a></li><li><a href="#tempo">Kayak temposu</a></li></ul></div></nav>
+<section class="band" id="deniz"><div class="wrap"><h2>Bugün denize çıkıyor muyuz?</h2><form class="tool" id="hava"><div>
+<div class="field"><label for="ruzgar">Rüzgar (Beaufort)<output id="ruzgar-o" for="ruzgar"></output></label><input type="range" id="ruzgar" min="0" max="9" step="1" value="3"></div><div class="field"><label for="dalga">Kırılan dalga yüksekliği<output id="dalga-o" for="dalga"></output></label><input type="range" id="dalga" min="0" max="2" step="0.1" value="0.3"></div>
+<label class="check"><input type="checkbox" id="simsek"><span>Şimşekle gök gürültüsü arası 30 saniye ya da daha az</span></label><label class="check"><input type="checkbox" id="gorus"><span>Görüş 250 metreden az ya da hava karanlık</span></label><label class="check"><input type="checkbox" id="canli"><span>Denizanası istilası ya da yüksek kirlilik var</span></label></div>
+<div class="verdict" id="karar" aria-live="polite"><span class="big" id="karar-b"></span><p id="karar-p"></p><p id="karar-n"></p></div></form>
+<p class="note" style="margin-top:1.5rem">World Rowing kıyı modülünden uyarlanan matrise dayanır. Sıcaklığı, plaj zeminini, akıntıyı ve sporcuların seviyesini hesaba katmaz. Son karar sahildeki güvenlik sorumlusunundur.</p></div></section>
+
+<section class="band mist" id="bolgeler"><div class="wrap"><h2>Ergometre bölgeleri</h2><form class="tool" id="bolge"><div><p class="lead">Altı dakikalık maksimal testteki ortalama gücünüzü girin.</p><div class="field"><label for="map">MAP (maksimal aerobik güç)<output id="map-o" for="map"></output></label><input type="range" id="map" min="80" max="550" step="5" value="300"></div><p class="note">500 m süresi = 500 × (2,8 ÷ watt)<sup>1/3</sup>. Yalnızca ergometre için geçerlidir. Tempo değerleri başlangıç önerisidir.</p></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Kişisel bölgeler"><table><caption>Kişisel bölgeleriniz</caption><thead><tr><th scope=col>Bölge</th><th scope=col>MAP</th><th scope=col>Güç</th><th scope=col>500 m</th><th scope=col>Tempo</th></tr></thead><tbody id="bolge-t"><tr data-p="80"><th scope=row>GA1</th><td>%80</td><td></td><td></td><td>18</td></tr><tr data-p="85"><th scope=row>GA2</th><td>%85</td><td></td><td></td><td>19</td></tr><tr data-p="90"><th scope=row>E1</th><td>%90</td><td></td><td></td><td>20</td></tr><tr data-p="95"><th scope=row>E2</th><td>%95</td><td></td><td></td><td>21</td></tr><tr data-p="100"><th scope=row>E3</th><td>%100</td><td></td><td></td><td>22</td></tr><tr data-p="105"><th scope=row>E3+</th><td>%105</td><td></td><td></td><td>24</td></tr><tr data-p="110"><th scope=row>AN1</th><td>%110</td><td></td><td></td><td>26</td></tr><tr data-p="115"><th scope=row>AN1+</th><td>%115</td><td></td><td></td><td>28</td></tr><tr data-p="120"><th scope=row>AN2</th><td>%120</td><td></td><td></td><td>30</td></tr></tbody></table></div></form></div></section>
+
+<section class="band" id="bindirme"><div class="wrap"><h2>Kürek bindirmesi</h2><form class="tool" id="rig"><div><p class="lead">Çiftede iki kolun üst üste gelen boyu: 2 × iç kol − span.</p><div class="field"><label for="span">Span<output id="span-o" for="span"></output></label><input type="range" id="span" min="150" max="165" step="0.5" value="158"></div><div class="field"><label for="ickol">İç kol<output id="ickol-o" for="ickol"></output></label><input type="range" id="ickol" min="82" max="92" step="0.5" value="88"></div></div>
+<div aria-live="polite"><span class="big" id="bind"></span><p class="lead" id="bind-p" style="margin-top:1rem"></p></div></form></div></section>
+
+<section class="band mist" id="tempo"><div class="wrap"><h2>Kayak temposu</h2><form class="tool" id="cekis"><div><p class="lead">100 metredeki çekiş sayınız ve temponuz süreyi verir: 60 × çekiş ÷ tempo.</p><div class="field"><label for="sayi">100 m’deki çekiş sayısı<output id="sayi-o" for="sayi"></output></label><input type="range" id="sayi" min="28" max="50" step="1" value="36"></div><div class="field"><label for="tempo-r">Tempo (çekiş/dk)<output id="tempo-r-o" for="tempo-r"></output></label><input type="range" id="tempo-r" min="60" max="170" step="1" value="105"></div></div>
+<div aria-live="polite"><span class="big" id="yuz"></span><p class="lead" id="yuz-p" style="margin-top:1rem"></p><p class="note">36 çekiş, en iyi 1000 metrecilerin yarış ortasındaki değerine yakındır.</p></div></form></div></section>
+
+</main>
+<footer><div class="wrap split">
+<div><h2>Kulvar</h2><p>Kürek ve kano üzerine kişisel bir site. İçerik, 2026 tarihli Beach Sprint, olimpik kürek ve sprint kayak rehberlerimden uyarlandı.</p>
+<p>Yarış kurallarında bağlayıcı metin World Rowing ve ICF’nin İngilizce kural kitaplarıdır. Antrenman örneklerini sporcunun yaşına, seviyesine ve sağlığına göre uyarlayın.</p></div>
+<nav aria-label="Alt menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="araclar.html">Araçlar</a></li><li><a href="index.html#haberler">Haberler</a></li><li><a href="index.html#kaynaklar">Kaynaklar</a></li></ul></nav>
+</div></footer>
+</body>
+</html>
