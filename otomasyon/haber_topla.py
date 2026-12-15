@@ -60,6 +60,26 @@ def desen(url, kalip, tarih):
         yield m["b"], urljoin(url, html.unescape(m["u"])), tarih(temiz(m["t"]))
 
 
+def kano_tkf():
+    """Kano Federasyonu: güncel haberler ana sayfadaki manşette, eski haber sayfası seyrek güncelleniyor.
+    İki sayfa da okunur, biri bozulursa diğeri yeter."""
+    sayfalar = [
+        ("https://kano.org.tr/", r'<small class="d-none">(?P<t>[^<]+)</small>\s*<h2 class="h4"><a href="(?P<u>[^"]+)">(?P<b>.*?)</a></h2>'),
+        ("https://kano.org.tr/guncel-haberler", r'<h2 class="h5"><a[^>]*href="(?P<u>[^"]+)">(?P<b>.*?)</a></h2>\s*<p[^>]*>(?P<t>.*?)</p>'),
+    ]
+    goruldu, hata = set(), None
+    for url, kalip in sayfalar:
+        try:
+            for b, u, t in desen(url, kalip, tarih_tr):
+                if u not in goruldu:
+                    goruldu.add(u)
+                    yield b, u, t
+        except Exception as e:
+            hata = e
+    if not goruldu and hata:
+        raise hata
+
+
 TKF = "https://www.tkf.gov.tr/tr/"
 KAYNAKLAR = [
     # ad, dil, branş, izin verilen alan adı, haberleri getiren işlev
@@ -69,8 +89,7 @@ KAYNAKLAR = [
     ("Türkiye Kürek Federasyonu", "tr", "kurek", "tkf.gov.tr", lambda: [
         *desen(TKF + "haberler", r'<article class="news-item">\s*<a href="(?P<u>[^"]+)".*?class="news-date">(?P<t>.*?)</div>.*?<h3>(?P<b>.*?)</h3>', tarih_tr),
         *desen(TKF + "duyurular", r'class="announcement-date">(?P<t>.*?)</div>.*?<h3 class="announcement-title">\s*<a[^>]*href="(?P<u>[^"]+)"[^>]*>(?P<b>.*?)</a>', tarih_tr)]),
-    ("Türkiye Kano Federasyonu", "tr", "kano", "kano.org.tr", lambda: desen("https://kano.org.tr/guncel-haberler",
-        r'<h2 class="h5"><a[^>]*href="(?P<u>[^"]+)">(?P<b>.*?)</a></h2>\s*<p[^>]*>(?P<t>.*?)</p>', tarih_tr)),
+    ("Türkiye Kano Federasyonu", "tr", "kano", "kano.org.tr", lambda: kano_tkf()),
 ]
 
 
