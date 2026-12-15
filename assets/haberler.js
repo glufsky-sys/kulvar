@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-15T19:45:46Z",
+ "guncelleme": "2026-12-15T19:55:16Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
@@ -321,6 +321,54 @@ window.KULVAR_HABER={
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
+  },
+  {
+   "baslik": "AKARSU KANO ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ BAŞARIYLA TAMAMLANDI",
+   "url": "https://kano.org.tr/akarsu-kano-antrenor-teknik-egitim-ve-gelisim-semineri-basariyla-tamamlandi",
+   "tarih": "2026-12-14",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "RAFTİNG HAKEM VİZE VE TERFİ SEMİNERİ RİZE SONUÇLARI AÇIKLANMIŞTIR",
+   "url": "https://kano.org.tr/rafting-hakem-vize-ve-terfi-semineri-sonuclari-aciklanmistir",
+   "tarih": "2026-12-14",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "AKARSU SLALOM HAKEM GELİŞİM & VİZE VE TERFİ SEMİNERİ RİZE-SALARHA KATILIMCI LİSTESİ",
+   "url": "https://kano.org.tr/akarsu-slalom-hakem-2027-yili-vize-gelisim-ve-terfi-semineri-rize-sinav-sonuclari",
+   "tarih": "2026-12-14",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "DENİZ KANOSU TUR LİDERLİĞİ 2027 VİZE SEMİNERİ BAŞVURULARI BAŞLADI",
+   "url": "https://kano.org.tr/deniz-kanosu-tur-liderligi-2027-vize-semineri-basvurulari-basladi",
+   "tarih": "2026-11-04",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "RAFTİNG ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ",
+   "url": "https://kano.org.tr/rafting-antrenor-teknik-egitim-ve-gelisim-semineri",
+   "tarih": "2026-10-27",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
+  },
+  {
+   "baslik": "2027 YASAKLILAR LİSTESİ",
+   "url": "https://kano.org.tr/2027-yasaklilar-listesi",
+   "tarih": "2026-10-21",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
   },
   {
    "baslik": "TASLAK EĞİTİM TAKVİMİ",
