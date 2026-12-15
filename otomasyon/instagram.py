@@ -21,6 +21,11 @@ GUNLUK_SINIR = 2
 BILGI_GUNLERI = (1, 3, 5)          # salı, perşembe, cumartesi
 HABER_YASI = 4                     # bu kadar günden eski haber paylaşılmaz
 AYLAR = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split()
+MONTHS = 'January February March April May June July August September October November December'.split()
+
+
+def tarih_yaz(t, dil):
+    return f"{t.day} {(MONTHS if dil == 'en' else AYLAR)[t.month - 1]} {t.year}"
 
 
 def bugun():
@@ -106,7 +111,10 @@ def haber_gorseli(h, yol):
     im = Image.new('RGB', (G, Y), zemin)
     c = ImageDraw.Draw(im)
     marka(c, 80, 96, True)
-    etiket = ('Türkiye' if h['dil'] == 'tr' else 'Dünya') + (' kürek' if h['brans'] == 'kurek' else ' kano') + ' haberi'
+    if h['dil'] == 'en':
+        etiket = 'World ' + ('rowing' if h['brans'] == 'kurek' else 'canoe') + ' news'
+    else:
+        etiket = 'Türkiye' + (' kürek' if h['brans'] == 'kurek' else ' kano') + ' haberi'
     fe = yazi('SofiaSans.ttf', 38, 700)
     w = c.textlength(etiket, font=fe)
     c.rounded_rectangle([80, 250, 80 + w + 56, 314], radius=32, fill=RENK['buoy'])
@@ -117,14 +125,16 @@ def haber_gorseli(h, yol):
         c.text((80, y), s, font=f, fill=RENK['paper'])
         y += int(boy * 1.0)
     t = dt.date.fromisoformat(h['tarih'])
-    alt = f"{h['kaynak']}, {t.day} {AYLAR[t.month - 1]} {t.year}"
+    alt = f"{h['kaynak']}, {tarih_yaz(t, h['dil'])}"
     c.text((80, y + 34), alt, font=yazi('SofiaSans.ttf', 40, 600), fill=RENK['mist'])
     kulvar_ipi(c, Y - 210, RENK['paper'])
-    c.text((80, Y - 140), 'Haberin bağlantısı: kulvar.org', font=yazi('SofiaSans.ttf', 42, 700), fill=RENK['paper'])
+    c.text((80, Y - 140), 'News link: kulvar.org' if h['dil'] == 'en' else 'Haberin bağlantısı: kulvar.org', font=yazi('SofiaSans.ttf', 42, 700), fill=RENK['paper'])
     im.save(yol, 'JPEG', quality=90, optimize=True)
 
 
-def bilgi_gorseli(k, yol):
+def bilgi_gorseli(k, yol, dil='tr'):
+    kaynak_etiket = 'Source: ' if dil == 'en' else 'Kaynak: '
+    k = k.get('en', k) if dil == 'en' else k
     from PIL import Image, ImageDraw
     im = Image.new('RGB', (G, Y), RENK['paper'])
     c = ImageDraw.Draw(im)
@@ -147,20 +157,27 @@ def bilgi_gorseli(k, yol):
         c.text((80, y), s, font=fm, fill=RENK['ink2'])
         y += int(bm * 1.4)
     kulvar_ipi(c, Y - 200, RENK['water'])
-    c.text((80, Y - 130), 'Kaynak: ' + k['kaynak'], font=yazi('SofiaSans.ttf', 34, 600), fill=RENK['ink2'])
+    c.text((80, Y - 130), kaynak_etiket + k['kaynak'], font=yazi('SofiaSans.ttf', 34, 600), fill=RENK['ink2'])
     c.text((G - 80, Y - 130), 'kulvar.org', font=yazi('SofiaSans.ttf', 34, 800), fill=RENK['water'], anchor='ra')
     im.save(yol, 'JPEG', quality=90, optimize=True)
 
 
 def haber_metni(h):
     t = dt.date.fromisoformat(h['tarih'])
+    if h['dil'] == 'en':
+        etiket = '#rowing #worldrowing' if h['brans'] == 'kurek' else '#canoe #canoesprint #paddling'
+        return (f"{h['baslik']}\n\n{h['kaynak']}, {tarih_yaz(t, 'en')}. "
+                f"The link to the story is in the News section of kulvar.org (link in bio).\n\n{etiket}")
     dil = '' if h['dil'] == 'tr' else ' (İngilizce)'
     etiket = '#kürek #rowing' if h['brans'] == 'kurek' else '#kano #canoesprint'
     return (f"{h['baslik']}\n\n{h['kaynak']}{dil}, {t.day} {AYLAR[t.month - 1]} {t.year}. "
             f"Haberin bağlantısı kulvar.org'daki Haberler bölümünde, profildeki bağlantıdan ulaşabilirsiniz.\n\n{etiket}")
 
 
-def bilgi_metni(k):
+def bilgi_metni(k, dil='tr'):
+    if dil == 'en':
+        k = k.get('en', k)
+        return f"{k['baslik']}\n\n{k['metin']}\n\nSource: {k['kaynak']}. More at kulvar.org.\n\n{k['etiket']}"
     return f"{k['baslik']}\n\n{k['metin']}\n\nKaynak: {k['kaynak']}. Daha fazlası kulvar.org'da.\n\n{k['etiket']}"
 
 
@@ -184,10 +201,14 @@ def hazirla():
     for h in yeni:
         d['goruldu'].append(kisalt(h['url']))
     taze = [h for h in yeni if (bugun() - dt.date.fromisoformat(h['tarih'])).days <= HABER_YASI]
-    taze.sort(key=lambda h: (h['tarih'], h['dil'] == 'tr'), reverse=True)
+    taze.sort(key=lambda h: h['tarih'], reverse=True)
+    # gönderiler sırayla bir İngilizce, bir Türkçe; sıradaki dilde haber yoksa öteki dildeki paylaşılır
+    istenen = d.get('sonraki_dil', 'en')
+    taze.sort(key=lambda h: h['dil'] != istenen)
     IG.mkdir(exist_ok=True)
     if taze and sayac < GUNLUK_SINIR:
         h = taze[0]
+        d['sonraki_dil'] = 'tr' if h['dil'] == 'en' else 'en'
         ad = f"{gun}-h-{kisalt(h['url'])}.jpg"
         haber_gorseli(h, IG / ad)
         d['bekleyen'].append({'gorsel': ad, 'metin': haber_metni(h), 'tur': 'haber', 'tarih': gun})
@@ -196,9 +217,10 @@ def hazirla():
           and d.get('son_bilgi') != gun):
         kartlar = json.loads((KOK / 'otomasyon' / 'bilgi_kartlari.json').read_text(encoding='utf-8'))
         k = kartlar[d['bilgi_sira'] % len(kartlar)]
-        ad = f"{gun}-b-{d['bilgi_sira'] % len(kartlar):02d}.jpg"
-        bilgi_gorseli(k, IG / ad)
-        d['bekleyen'].append({'gorsel': ad, 'metin': bilgi_metni(k), 'tur': 'bilgi', 'tarih': gun})
+        ad = f"{gun}-b-{d['bilgi_sira'] % len(kartlar):02d}-{istenen}.jpg"
+        bilgi_gorseli(k, IG / ad, istenen)
+        d['bekleyen'].append({'gorsel': ad, 'metin': bilgi_metni(k, istenen), 'tur': 'bilgi', 'tarih': gun})
+        d['sonraki_dil'] = 'tr' if istenen == 'en' else 'en'
         d['bilgi_sira'] += 1
         d['son_bilgi'] = gun
         print('Bilgi kartı hazır:', ad)
@@ -347,8 +369,9 @@ def ornek(klasor):
         (k / f'haber-{i + 1}.txt').write_text(haber_metni(h), encoding='utf-8')
     kartlar = json.loads((KOK / 'otomasyon' / 'bilgi_kartlari.json').read_text(encoding='utf-8'))
     for i, kart in enumerate(kartlar):
-        bilgi_gorseli(kart, k / f'bilgi-{i + 1:02d}.jpg')
-        (k / f'bilgi-{i + 1:02d}.txt').write_text(bilgi_metni(kart), encoding='utf-8')
+        for dil in ('tr', 'en'):
+            bilgi_gorseli(kart, k / f'bilgi-{i + 1:02d}-{dil}.jpg', dil)
+            (k / f'bilgi-{i + 1:02d}-{dil}.txt').write_text(bilgi_metni(kart, dil), encoding='utf-8')
 
 
 if __name__ == '__main__':
