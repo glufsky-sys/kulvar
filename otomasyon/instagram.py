@@ -15,7 +15,8 @@ KOK = pathlib.Path(__file__).resolve().parent.parent
 DURUM = KOK / 'otomasyon' / 'instagram_durum.json'
 IG = KOK / 'ig'
 GORSEL_ADRES = 'https://glufsky-sys.github.io/kulvar/ig/'
-API = 'https://graph.instagram.com'
+API = 'https://graph.instagram.com'          # Instagram girişi anahtarları (IGAA...)
+API_FB = 'https://graph.facebook.com/v27.0'  # Unified giriş (sistem kullanıcısı) anahtarları
 GUNLUK_SINIR = 2
 BILGI_GUNLERI = (1, 3, 5)          # salı, perşembe, cumartesi
 HABER_YASI = 4                     # bu kadar günden eski haber paylaşılmaz
@@ -213,8 +214,8 @@ def hazirla():
 
 
 # ---------- paylaşım ----------
-def istek(yol, veri=None, yontem='GET'):
-    url = API + yol
+def istek(yol, veri=None, yontem='GET', kok=None):
+    url = (kok or API) + yol
     govde = None
     if yontem == 'GET':
         url += '?' + urllib.parse.urlencode(veri or {})
@@ -252,7 +253,7 @@ def token_al(d):
         tok = gizli
     print(f'::add-mask::{tok}')
     son = dt.date.fromisoformat(d.get('token_yenileme') or '2000-01-01')
-    if (bugun() - son).days >= 7:
+    if tok.startswith('IG') and (bugun() - son).days >= 7:
         try:
             y = istek('/refresh_access_token', {'grant_type': 'ig_refresh_token', 'access_token': tok})
             tok = y['access_token']
@@ -286,7 +287,16 @@ def paylas():
         return
     tok = token_al(d)
     durum_yaz(d)
-    ben = istek('/me', {'fields': 'user_id,username', 'access_token': tok})
+    if tok.startswith('IG'):
+        kok = API
+        ben = istek('/me', {'fields': 'user_id,username', 'access_token': tok})
+    else:
+        # Unified girişin anahtarı Facebook sunucusunda çalışır, hesap ayrı sorgulanır
+        kok = API_FB
+        hesaplar = istek('/me/assigned_instagram_accounts', {'fields': 'id,username', 'access_token': tok}, kok=kok).get('data', [])
+        if not hesaplar:
+            raise RuntimeError('Anahtara bağlı Instagram hesabı bulunamadı.')
+        ben = {'user_id': hesaplar[0]['id'], 'username': hesaplar[0].get('username')}
     print('Hesap:', ben.get('username'))
     kalan = []
     gun = bugun().isoformat()
@@ -303,15 +313,15 @@ def paylas():
             kalan.append(b)
             continue
         try:
-            kap = istek(f"/{ben['user_id']}/media", {'image_url': url, 'caption': b['metin'], 'access_token': tok}, 'POST')['id']
+            kap = istek(f"/{ben['user_id']}/media", {'image_url': url, 'caption': b['metin'], 'access_token': tok}, 'POST', kok)['id']
             for _ in range(20):
-                s = istek(f'/{kap}', {'fields': 'status_code', 'access_token': tok}).get('status_code')
+                s = istek(f'/{kap}', {'fields': 'status_code', 'access_token': tok}, kok=kok).get('status_code')
                 if s == 'FINISHED':
                     break
                 if s in ('ERROR', 'EXPIRED'):
                     raise RuntimeError(f'Görsel işlenemedi ({s}).')
                 time.sleep(6)
-            m = istek(f"/{ben['user_id']}/media_publish", {'creation_id': kap, 'access_token': tok}, 'POST')['id']
+            m = istek(f"/{ben['user_id']}/media_publish", {'creation_id': kap, 'access_token': tok}, 'POST', kok)['id']
         except RuntimeError as e:
             uyar(f"{b['gorsel']} paylaşılamadı: {e}")
             kalan.append(b)
