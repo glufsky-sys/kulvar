@@ -55,5 +55,8 @@
  "paylasilan": [],
  "bilgi_sira": 1,
  "gunluk": {},
- "son_bilgi": "2026-12-15"
+ "son_bilgi": "2026-12-15",
+ "token_iz": "867df5008af94f76b19d756bea75b85364cfeb269c90ab77866f109b8ec5f6c2",
+ "token_sifreli": null,
+ "token_yenileme": "2026-12-15"
 }
