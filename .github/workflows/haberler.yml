@@ -37,7 +37,7 @@ jobs:
         if: ${{ vars.INSTAGRAM_ACIK != '' }}
         continue-on-error: true
         run: |
-          pip install --quiet "pillow==11.3.0"
+          pip install --quiet "pillow==11.3.0" "imageio-ffmpeg==0.8.2"
           python3 otomasyon/instagram.py hazirla
       - name: Yeni haberleri depoya yaz
         run: |

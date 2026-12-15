@@ -18,6 +18,7 @@ GORSEL_ADRES = 'https://glufsky-sys.github.io/kulvar/ig/'
 API = 'https://graph.instagram.com'          # Instagram girişi anahtarları (IGAA...)
 API_FB = 'https://graph.facebook.com/v27.0'  # Unified giriş (sistem kullanıcısı) anahtarları
 GUNLUK_SINIR = 2
+REELS = True                      # her gönderi bir de kısa video (Reels) olarak paylaşılır
 BILGI_GUNLERI = (1, 3, 5)          # salı, perşembe, cumartesi
 HABER_YASI = 4                     # bu kadar günden eski haber paylaşılmaz
 AYLAR = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split()
@@ -162,6 +163,22 @@ def bilgi_gorseli(k, yol, dil='tr'):
     im.save(yol, 'JPEG', quality=90, optimize=True)
 
 
+def video_yap(gorsel, video, zemin):
+    """Kartı 9:16 bir zemine yerleştirip 8 saniyelik, sessiz ses izli, hafif yakınlaşan bir video yapar."""
+    import subprocess, imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    sure, fps = 8, 30
+    kare = sure * fps
+    filtre = (f"[0:v]scale=1080:1350:out_range=tv,pad=1080:1920:0:285:color={zemin},"
+              f"scale=2160:3840,zoompan=z='1+0.06*on/{kare}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+              f":d=1:s=1080x1920:fps={fps},fade=t=in:st=0:d=0.4,fade=t=out:st={sure - 0.5}:d=0.5,format=yuv420p[v]")
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-loop', '1', '-framerate', str(fps), '-i', str(gorsel),
+                    '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-filter_complex', filtre,
+                    '-map', '[v]', '-map', '1:a', '-t', str(sure), '-c:v', 'libx264', '-profile:v', 'high',
+                    '-preset', 'medium', '-crf', '23', '-g', str(fps * 2), '-r', str(fps),
+                    '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-movflags', '+faststart', str(video)], check=True)
+
+
 def haber_metni(h):
     t = dt.date.fromisoformat(h['tarih'])
     if h['dil'] == 'en':
@@ -183,6 +200,18 @@ def bilgi_metni(k, dil='tr'):
 
 def kisalt(url):
     return hashlib.sha1(url.encode()).hexdigest()[:10]
+
+
+def video_ekle(oge, zemin):
+    if not REELS:
+        return
+    ad = oge['gorsel'][:-4] + '.mp4'
+    try:
+        video_yap(IG / oge['gorsel'], IG / ad, zemin)
+        oge['video'] = ad
+        print('Reels videosu hazır:', ad)
+    except Exception as e:      # video olmazsa görsel yine paylaşılır
+        uyar(f'Reels videosu yapılamadı: {type(e).__name__}: {e}')
 
 
 def hazirla():
@@ -211,7 +240,9 @@ def hazirla():
         d['sonraki_dil'] = 'tr' if h['dil'] == 'en' else 'en'
         ad = f"{gun}-h-{kisalt(h['url'])}.jpg"
         haber_gorseli(h, IG / ad)
-        d['bekleyen'].append({'gorsel': ad, 'metin': haber_metni(h), 'tur': 'haber', 'tarih': gun})
+        oge = {'gorsel': ad, 'metin': haber_metni(h), 'tur': 'haber', 'tarih': gun}
+        video_ekle(oge, RENK['water'] if h['brans'] == 'kurek' else RENK['lake'])
+        d['bekleyen'].append(oge)
         print('Haber kartı hazır:', ad)
     elif (bugun().weekday() in BILGI_GUNLERI and sayac < GUNLUK_SINIR
           and d.get('son_bilgi') != gun):
@@ -219,7 +250,9 @@ def hazirla():
         k = kartlar[d['bilgi_sira'] % len(kartlar)]
         ad = f"{gun}-b-{d['bilgi_sira'] % len(kartlar):02d}-{istenen}.jpg"
         bilgi_gorseli(k, IG / ad, istenen)
-        d['bekleyen'].append({'gorsel': ad, 'metin': bilgi_metni(k, istenen), 'tur': 'bilgi', 'tarih': gun})
+        oge = {'gorsel': ad, 'metin': bilgi_metni(k, istenen), 'tur': 'bilgi', 'tarih': gun}
+        video_ekle(oge, RENK['mist'])
+        d['bekleyen'].append(oge)
         d['sonraki_dil'] = 'tr' if istenen == 'en' else 'en'
         d['bilgi_sira'] += 1
         d['son_bilgi'] = gun
@@ -229,8 +262,8 @@ def hazirla():
     d['goruldu'] = d['goruldu'][-400:]
     # paylaşılan görseller Instagram'a kopyalandığı için 30 gün sonra depodan silinir
     sinir = (bugun() - dt.timedelta(days=30)).isoformat()
-    for p in IG.glob('*.jpg'):
-        if p.name[:10] < sinir and all(b['gorsel'] != p.name for b in d['bekleyen']):
+    for p in [*IG.glob('*.jpg'), *IG.glob('*.mp4')]:
+        if p.name[:10] < sinir and all(p.name not in (b['gorsel'], b.get('video')) for b in d['bekleyen']):
             p.unlink()
     durum_yaz(d)
 
@@ -302,6 +335,21 @@ def gorsel_hazir_mi(url, bekle=420):
         time.sleep(20)
 
 
+def yayinla(ben, tok, kok, alanlar, deneme, ara):
+    """Kapsayıcı oluşturur, işlenmesini bekler ve yayınlar; yayınlanan medya kimliğini döndürür."""
+    kap = istek(f"/{ben['user_id']}/media", {**alanlar, 'access_token': tok}, 'POST', kok)['id']
+    for _ in range(deneme):
+        s = istek(f'/{kap}', {'fields': 'status_code', 'access_token': tok}, kok=kok).get('status_code')
+        if s == 'FINISHED':
+            break
+        if s in ('ERROR', 'EXPIRED'):
+            raise RuntimeError(f'Instagram dosyayı işleyemedi ({s}).')
+        time.sleep(ara)
+    else:
+        raise RuntimeError('Instagram dosyayı zamanında işleyemedi.')
+    return istek(f"/{ben['user_id']}/media_publish", {'creation_id': kap, 'access_token': tok}, 'POST', kok)['id']
+
+
 def paylas():
     d = durum_oku()
     if not d.get('bekleyen'):
@@ -326,31 +374,38 @@ def paylas():
         if (bugun() - dt.date.fromisoformat(b['tarih'])).days > 2:
             uyar(f"{b['gorsel']} iki günden eski, paylaşılmadan bırakıldı.")
             continue
-        if d['gunluk'].get(gun, 0) >= GUNLUK_SINIR:
-            kalan.append(b)
-            continue
-        url = GORSEL_ADRES + b['gorsel']
-        if not gorsel_hazir_mi(url):
-            uyar(f'{url} henüz yayında değil, sonraki çalışmada denenecek.')
-            kalan.append(b)
-            continue
-        try:
-            kap = istek(f"/{ben['user_id']}/media", {'image_url': url, 'caption': b['metin'], 'access_token': tok}, 'POST', kok)['id']
-            for _ in range(20):
-                s = istek(f'/{kap}', {'fields': 'status_code', 'access_token': tok}, kok=kok).get('status_code')
-                if s == 'FINISHED':
-                    break
-                if s in ('ERROR', 'EXPIRED'):
-                    raise RuntimeError(f'Görsel işlenemedi ({s}).')
-                time.sleep(6)
-            m = istek(f"/{ben['user_id']}/media_publish", {'creation_id': kap, 'access_token': tok}, 'POST', kok)['id']
-        except RuntimeError as e:
-            uyar(f"{b['gorsel']} paylaşılamadı: {e}")
-            kalan.append(b)
-            continue
-        d['gunluk'][gun] = d['gunluk'].get(gun, 0) + 1
-        d['paylasilan'].append({'gorsel': b['gorsel'], 'tur': b['tur'], 'medya': m, 'gun': gun})
-        print('Paylaşıldı:', b['gorsel'])
+        if 'medya' not in b:
+            if d['gunluk'].get(gun, 0) >= GUNLUK_SINIR:
+                kalan.append(b)
+                continue
+            url = GORSEL_ADRES + b['gorsel']
+            if not gorsel_hazir_mi(url):
+                uyar(f'{url} henüz yayında değil, sonraki çalışmada denenecek.')
+                kalan.append(b)
+                continue
+            try:
+                b['medya'] = yayinla(ben, tok, kok, {'image_url': url, 'caption': b['metin']}, 20, 6)
+            except RuntimeError as e:
+                uyar(f"{b['gorsel']} paylaşılamadı: {e}")
+                kalan.append(b)
+                continue
+            d['gunluk'][gun] = d['gunluk'].get(gun, 0) + 1
+            d['paylasilan'].append({'gorsel': b['gorsel'], 'tur': b['tur'], 'medya': b['medya'], 'gun': gun})
+            print('Paylaşıldı:', b['gorsel'])
+        if b.get('video') and 'reel' not in b:
+            url = GORSEL_ADRES + b['video']
+            try:
+                if not gorsel_hazir_mi(url):
+                    raise RuntimeError('video henüz yayında değil')
+                # görsel gönderi zaten akışta olduğu için Reels yalnızca Reels sekmesinde görünür
+                b['reel'] = yayinla(ben, tok, kok, {'media_type': 'REELS', 'video_url': url, 'caption': b['metin'],
+                                                    'share_to_feed': 'false', 'thumb_offset': '2000'}, 60, 10)
+            except RuntimeError as e:
+                uyar(f"{b['video']} Reels olarak paylaşılamadı, sonraki çalışmada denenecek: {e}")
+                kalan.append(b)
+                continue
+            d['paylasilan'].append({'gorsel': b['video'], 'tur': 'reels', 'medya': b['reel'], 'gun': gun})
+            print('Reels paylaşıldı:', b['video'])
     d['bekleyen'] = kalan
     d['paylasilan'] = d['paylasilan'][-200:]
     d['gunluk'] = {k: v for k, v in d['gunluk'].items() if k >= (bugun() - dt.timedelta(days=7)).isoformat()}
