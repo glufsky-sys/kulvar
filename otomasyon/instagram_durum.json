@@ -50,25 +50,24 @@
   "4740333dbc",
   "7be31c88d6"
  ],
- "bekleyen": [
-  {
-   "gorsel": "2026-12-15-h-96a8f38f7f.jpg",
-   "metin": "AKARSU KANO ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ BAŞARIYLA TAMAMLANDI\n\nTürkiye Kano Federasyonu, 14 Aralık 2026. Haberin bağlantısı kulvar.org'daki Haberler bölümünde, profildeki bağlantıdan ulaşabilirsiniz.\n\n#kano #canoesprint",
-   "tur": "haber",
-   "tarih": "2026-12-15"
-  }
- ],
+ "bekleyen": [],
  "paylasilan": [
   {
    "gorsel": "2026-12-15-b-00.jpg",
    "tur": "bilgi",
    "medya": "18096245414214481",
    "gun": "2026-12-15"
+  },
+  {
+   "gorsel": "2026-12-15-h-96a8f38f7f.jpg",
+   "tur": "haber",
+   "medya": "17918143896289989",
+   "gun": "2026-12-15"
   }
  ],
  "bilgi_sira": 1,
  "gunluk": {
-  "2026-12-15": 1
+  "2026-12-15": 2
  },
  "son_bilgi": "2026-12-15",
  "token_iz": "38b64c41217c6094fc358aec1c508aeb02ce44a87edb594162d331583b91497c",
