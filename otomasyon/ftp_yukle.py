@@ -6,7 +6,7 @@ Bilgiler ortam değişkenlerinden okunur, dosyaya yazılmaz:
   FTP_KLASOR                             (isteğe bağlı; boşsa site klasörü kendiliğinden bulunur)
 Sunucudaki hiçbir dosya silinmez; yalnızca sitenin dosyaları yazılır.
 """
-import ftplib, os, pathlib, ssl, sys
+import ftplib, os, pathlib, ssl, sys, time
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 UZANTI = {".html", ".css", ".js"}
@@ -60,10 +60,19 @@ def main():
 
     ayar = ssl.create_default_context()
     ayar.maximum_version = ssl.TLSVersion.TLSv1_2   # veri kanalında oturum paylaşımı için
-    ftp = FTPS(context=ayar, timeout=60, encoding="utf-8")
     sertifika_adi = os.environ.get("FTP_SERTIFIKA_ADI", "").strip() or sunucu
     try:
-        ftp.connect(sunucu, int(kapi or 21))
+        # sunucu ara sıra yanıt vermiyor: bağlantı zaman aşımında üç kez, artan aralıklarla denenir
+        for deneme in range(3):
+            ftp = FTPS(context=ayar, timeout=60, encoding="utf-8")
+            try:
+                ftp.connect(sunucu, int(kapi or 21))
+                break
+            except (TimeoutError, ConnectionError) as e:
+                if deneme == 2:
+                    raise
+                print(f"Bağlantı denemesi {deneme + 1} olmadı ({type(e).__name__}), {30 * (deneme + 1)} sn sonra yeniden.")
+                time.sleep(30 * (deneme + 1))
         ftp.host = sertifika_adi   # bundan sonra sertifika bu ada göre doğrulanır
         ftp.auth()   # şifre ancak bağlantı şifrelendikten sonra gider
         ftp.login(kullanici, sifre)
