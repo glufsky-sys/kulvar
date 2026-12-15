@@ -41,7 +41,7 @@ jobs:
           python3 otomasyon/instagram.py hazirla
       - name: Yeni haberleri depoya yaz
         run: |
-          git add assets/haberler.js ig otomasyon/instagram_durum.json 2>/dev/null || git add assets/haberler.js
+          for f in assets/haberler.js ig otomasyon/instagram_durum.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -101,7 +101,8 @@ jobs:
       - name: Paylaşım durumunu depoya yaz
         if: ${{ always() }}
         run: |
-          git add otomasyon/instagram_durum.json 2>/dev/null || exit 0
+          [ -e otomasyon/instagram_durum.json ] || exit 0
+          git add otomasyon/instagram_durum.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

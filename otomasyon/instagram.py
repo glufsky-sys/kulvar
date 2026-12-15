@@ -283,7 +283,6 @@ def paylas():
     d = durum_oku()
     if not d.get('bekleyen'):
         print('Bekleyen gönderi yok.')
-        durum_yaz(d)
         return
     tok = token_al(d)
     durum_yaz(d)
