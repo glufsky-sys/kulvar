@@ -84,7 +84,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .guide svg{width:100%;height:auto;display:block}
 .g-beach{grid-row:1/3;background:var(--sand)} .g-beach h3{font-size:clamp(3rem,6.5vw,5.8rem)}
 .g-row{background:var(--lake);color:#fff} .g-kayak{background:var(--canal);color:#fff}
-.g-row h3,.g-kayak h3{font-size:clamp(2.4rem,4.2vw,3.8rem)}
+.g-row h3,.g-kayak h3,.g-coast h3,.g-surf h3{font-size:clamp(2.4rem,4.2vw,3.8rem)}
+.guides.two{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.g-coast{background:var(--water-deep);color:#fff} .g-surf{background:#1d4e89;color:#fff}
 
 /* bulgular */
 .finds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2.2rem,4.5vw,4rem) clamp(1.5rem,3.5vw,3.5rem)}
@@ -115,7 +117,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .split>*{min-width:0}
 
 /* branş sayfaları */
-.beach{--accent:#7c4a00} .row{--accent:var(--lake)} .kayak{--accent:var(--canal)}
+.beach{--accent:#7c4a00} .row{--accent:var(--lake)} .kayak{--accent:var(--canal)} .coast{--accent:var(--water-deep)} .surf{--accent:#1d4e89}
 .phead{background:var(--accent);color:#fff;padding-block:clamp(2.5rem,6vw,5rem)}
 .beach .phead{background:var(--sand);color:var(--ink)}
 .phead p{font-size:1.25rem;line-height:1.45;margin:1.4rem 0 0;max-width:58ch}
@@ -179,6 +181,15 @@ footer p{margin:.8rem 0 0;font-size:1rem}
 footer li a{display:inline-flex;min-height:2.75rem;align-items:center}
 .sources li{padding:.55rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 
+/* yedi menü öğesi geniş ekranda bile sığmayınca menü düğmesine geçilir */
+@media(max-width:78rem){
+  .menu{display:block}
+  .ig{margin-left:auto}
+  .lang{margin-left:0}
+  .js .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:.6rem var(--gutter) 1.2rem}
+  .js .nav.open{display:block}
+  .nav ul{flex-direction:column}
+}
 @media(max-width:60rem){
   .hero .intro,.split,.split.even,.tool{grid-template-columns:minmax(0,1fr)}
   .find,.find.wide,.find.mid{grid-column:span 12}
