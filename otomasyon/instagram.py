@@ -344,6 +344,11 @@ def ornek(klasor):
 
 if __name__ == '__main__':
     komut = sys.argv[1] if len(sys.argv) > 1 else ''
+    acik = os.environ.get('INSTAGRAM_ACIK')
+    if komut in ('hazirla', 'paylas') and acik is not None and \
+            acik.strip().casefold() not in ('evet', 'yes', 'true', '1', 'açık', 'acik'):
+        print(f'INSTAGRAM_ACIK "evet" değil ({len(acik)} karakter), paylaşım kapalı.')
+        sys.exit(0)
     try:
         if komut == 'hazirla':
             hazirla()

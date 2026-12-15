@@ -32,7 +32,9 @@ jobs:
         run: python3 otomasyon/haber_topla.py
       - name: Instagram görselini hazırla
         # depo ayarlarında INSTAGRAM_ACIK değişkeni "evet" değilse hiçbir şey yapmaz
-        if: ${{ vars.INSTAGRAM_ACIK == 'evet' }}
+        env:
+          INSTAGRAM_ACIK: ${{ vars.INSTAGRAM_ACIK }}
+        if: ${{ vars.INSTAGRAM_ACIK != '' }}
         continue-on-error: true
         run: |
           pip install --quiet "pillow==11.3.0"
@@ -77,7 +79,7 @@ jobs:
   instagram:
     # yeni haber ya da bilgi kartı varsa Instagram'da @kulvarorg hesabında paylaşır
     needs: yayin
-    if: ${{ !cancelled() && vars.INSTAGRAM_ACIK == 'evet' }}
+    if: ${{ !cancelled() && vars.INSTAGRAM_ACIK != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -91,6 +93,7 @@ jobs:
       - name: Paylaş
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ACIK: ${{ vars.INSTAGRAM_ACIK }}
           INSTAGRAM_KILIT: ${{ secrets.INSTAGRAM_KILIT }}
         run: |
           pip install --quiet "cryptography==45.0.7"
