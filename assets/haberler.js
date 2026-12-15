@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-15T21:18:30Z",
+ "guncelleme": "2026-12-15T21:32:15Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
