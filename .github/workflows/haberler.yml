@@ -30,9 +30,16 @@ jobs:
         # kaynaklara ulaşılamasa bile site eldeki haberlerle yayımlanır
         continue-on-error: true
         run: python3 otomasyon/haber_topla.py
+      - name: Instagram görselini hazırla
+        # depo ayarlarında INSTAGRAM_ACIK değişkeni "evet" değilse hiçbir şey yapmaz
+        if: ${{ vars.INSTAGRAM_ACIK == 'evet' }}
+        continue-on-error: true
+        run: |
+          pip install --quiet "pillow==11.3.0"
+          python3 otomasyon/instagram.py hazirla
       - name: Yeni haberleri depoya yaz
         run: |
-          git add assets/haberler.js
+          git add assets/haberler.js ig otomasyon/instagram_durum.json 2>/dev/null || git add assets/haberler.js
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,3 +73,35 @@ jobs:
           FTP_SIFRE: ${{ secrets.FTP_SIFRE }}
           FTP_KLASOR: ${{ vars.FTP_KLASOR }}
         run: python3 otomasyon/ftp_yukle.py
+
+  instagram:
+    # yeni haber ya da bilgi kartı varsa Instagram'da @kulvarorg hesabında paylaşır
+    needs: yayin
+    if: ${{ !cancelled() && vars.INSTAGRAM_ACIK == 'evet' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: instagram
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Paylaş
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_KILIT: ${{ secrets.INSTAGRAM_KILIT }}
+        run: |
+          pip install --quiet "cryptography==45.0.7"
+          python3 otomasyon/instagram.py paylas
+      - name: Paylaşım durumunu depoya yaz
+        if: ${{ always() }}
+        run: |
+          git add otomasyon/instagram_durum.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Instagram paylaşım durumu"
+          git pull --rebase origin main
+          git push origin HEAD:main
