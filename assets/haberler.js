@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-15T13:14:35Z",
+ "guncelleme": "2026-12-15T17:10:10Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
@@ -85,6 +85,14 @@ window.KULVAR_HABER={
   {
    "baslik": "Road to LA28: Who is leading the Canoe Sprint quota race?",
    "url": "https://paddleworldwide.com/news/road-to-la28-who-is-leading-the-canoe-sprint-quota-race",
+   "tarih": "2026-12-15",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Copenhagen’s canals glow as paddle parade celebrates two decades",
+   "url": "https://paddleworldwide.com/news/copenhagens-canals-glow-as-paddle-parade-celebrates-two-decades",
    "tarih": "2026-12-15",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
@@ -189,14 +197,6 @@ window.KULVAR_HABER={
   {
    "baslik": "Woodward and Natoli to leave lasting legacies across Oceania after stepping down from Paddle Oceania",
    "url": "https://paddleworldwide.com/news/woodward-and-natoli-to-leave-lasting-legacies-across-oceania-after-stepping-down-from-paddle-oceania",
-   "tarih": "2026-12-03",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Marx on a mission to take ‘winning boat’ to LA28 startline",
-   "url": "https://paddleworldwide.com/news/marx-on-a-mission-to-take-winning-boat-to-la28-startline",
    "tarih": "2026-12-03",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
