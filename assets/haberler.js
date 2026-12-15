@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-14T19:39:40Z",
+ "guncelleme": "2026-12-15T13:14:35Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
@@ -81,6 +81,14 @@ window.KULVAR_HABER={
    "kaynak": "World Rowing",
    "dil": "en",
    "brans": "kurek"
+  },
+  {
+   "baslik": "Road to LA28: Who is leading the Canoe Sprint quota race?",
+   "url": "https://paddleworldwide.com/news/road-to-la28-who-is-leading-the-canoe-sprint-quota-race",
+   "tarih": "2026-12-15",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
   },
   {
    "baslik": "Olympic medallist Oblinger-Peters appointed Paddle Worldwide Medical Advisor",
@@ -189,14 +197,6 @@ window.KULVAR_HABER={
   {
    "baslik": "Marx on a mission to take ‘winning boat’ to LA28 startline",
    "url": "https://paddleworldwide.com/news/marx-on-a-mission-to-take-winning-boat-to-la28-startline",
-   "tarih": "2026-12-03",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Oceania stars to chase LA28 ranking points at Continental Championships",
-   "url": "https://paddleworldwide.com/news/oceania-stars-to-chase-la28-ranking-points-at-continental-championships",
    "tarih": "2026-12-03",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
