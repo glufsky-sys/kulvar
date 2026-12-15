@@ -44,17 +44,19 @@
   "48c05a7741",
   "16c6927805"
  ],
- "bekleyen": [
+ "bekleyen": [],
+ "paylasilan": [
   {
    "gorsel": "2026-12-15-b-00.jpg",
-   "metin": "Sekiz kürekçi, bir kürekçiden yalnızca %23 hızlı\n\nThomas McMahon 1971'de tekne hızının kürekçi sayısının 1/9'uncu kuvvetiyle arttığını gösterdi. Bugünkü dünya en iyi dereceleri bunu doğruluyor: 2 kişi 1,09, 4 kişi 1,18, 8 kişi 1,23 kat hızlı.\n\nKaynak: McMahon 1971, Science. Daha fazlası kulvar.org'da.\n\n#kürek #rowing #bilim",
    "tur": "bilgi",
-   "tarih": "2026-12-15"
+   "medya": "18096245414214481",
+   "gun": "2026-12-15"
   }
  ],
- "paylasilan": [],
  "bilgi_sira": 1,
- "gunluk": {},
+ "gunluk": {
+  "2026-12-15": 1
+ },
  "son_bilgi": "2026-12-15",
  "token_iz": "38b64c41217c6094fc358aec1c508aeb02ce44a87edb594162d331583b91497c",
  "token_sifreli": null,
