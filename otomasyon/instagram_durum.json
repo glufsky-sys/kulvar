@@ -48,9 +48,20 @@
   "18f0469f70",
   "727e8eb46f",
   "4740333dbc",
-  "7be31c88d6"
+  "7be31c88d6",
+  "6176a65698",
+  "88b730545f",
+  "c74e3dbd28"
  ],
- "bekleyen": [],
+ "bekleyen": [
+  {
+   "gorsel": "2026-12-16-h-6176a65698.jpg",
+   "metin": "Moments of 2026: The final three\n\nPaddle Worldwide, 16 December 2026. The link to the story is in the News section of kulvar.org (link in bio).\n\n#canoe #canoesprint #paddling",
+   "tur": "haber",
+   "tarih": "2026-12-16",
+   "video": "2026-12-16-h-6176a65698.mp4"
+  }
+ ],
  "paylasilan": [
   {
    "gorsel": "2026-12-15-b-00.jpg",
@@ -72,5 +83,6 @@
  "son_bilgi": "2026-12-15",
  "token_iz": "38b64c41217c6094fc358aec1c508aeb02ce44a87edb594162d331583b91497c",
  "token_sifreli": null,
- "token_yenileme": "2026-12-15"
+ "token_yenileme": "2026-12-15",
+ "sonraki_dil": "tr"
 }

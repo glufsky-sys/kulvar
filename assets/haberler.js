@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-16T00:25:20Z",
+ "guncelleme": "2026-12-16T15:25:40Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
@@ -83,6 +83,22 @@ window.KULVAR_HABER={
    "brans": "kurek"
   },
   {
+   "baslik": "Moments of 2026: The final three",
+   "url": "https://paddleworldwide.com/news/moments-of-2026-the-final-three",
+   "tarih": "2026-12-16",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "QUKO data reveals significant strides for Canoe Sprint development athletes",
+   "url": "https://paddleworldwide.com/news/quko-data-reveals-significant-strides-for-canoe-sprint-development-athletes",
+   "tarih": "2026-12-16",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
    "baslik": "Road to LA28: Who is leading the Canoe Sprint quota race?",
    "url": "https://paddleworldwide.com/news/road-to-la28-who-is-leading-the-canoe-sprint-quota-race",
    "tarih": "2026-12-15",
@@ -93,6 +109,14 @@ window.KULVAR_HABER={
   {
    "baslik": "Copenhagen’s canals glow as paddle parade celebrates two decades",
    "url": "https://paddleworldwide.com/news/copenhagens-canals-glow-as-paddle-parade-celebrates-two-decades",
+   "tarih": "2026-12-15",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Slalom and Sprint Set for Brisbane 2032",
+   "url": "https://paddleworldwide.com/news/slalom-and-sprint-set-for-brisbane-2032",
    "tarih": "2026-12-15",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
@@ -174,30 +198,6 @@ window.KULVAR_HABER={
    "baslik": "Paracanoe stars McGrath and Murphy sparkle in Australia",
    "url": "https://paddleworldwide.com/news/paracanoe-stars-mcgrath-and-murphy-sparkle-in-australia",
    "tarih": "2026-12-08",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Burnett re-elected as Paddle Oceania President as Jones succeeds Woodward as Secretary General",
-   "url": "https://paddleworldwide.com/news/burnett-re-elected-as-paddle-oceania-president-as-jones-succeeds-woodward-as-secretary-general",
-   "tarih": "2026-12-04",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Oceania Canoe Association enters new era as Paddle Oceania",
-   "url": "https://paddleworldwide.com/news/oceania-canoe-association-enters-new-era-as-paddle-oceania",
-   "tarih": "2026-12-04",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Woodward and Natoli to leave lasting legacies across Oceania after stepping down from Paddle Oceania",
-   "url": "https://paddleworldwide.com/news/woodward-and-natoli-to-leave-lasting-legacies-across-oceania-after-stepping-down-from-paddle-oceania",
-   "tarih": "2026-12-03",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
    "brans": "kano"
