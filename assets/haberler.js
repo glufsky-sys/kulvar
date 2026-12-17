@@ -1,7 +1,23 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-17T10:59:14Z",
+ "guncelleme": "2026-12-17T19:45:46Z",
  "haberler": [
+  {
+   "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
+   "url": "https://worldrowing.com/2026/12/17/strong-winds-challenge-competitors-in-jlb-atir-45km-coastal-endurance-race-around-hong-kong-island/",
+   "tarih": "2026-12-17",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "Harderwijk to host 2027 European Rowing Coastal & Beach Sprint Championships",
+   "url": "https://worldrowing.com/2026/12/14/harderwijk-to-host-2027-european-rowing-coastal-beach-sprint-championships/",
+   "tarih": "2026-12-14",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
    "url": "https://worldrowing.com/2026/12/11/eight-teams-confirmed-for-2027-world-rowing-shanghai-sprints/",
@@ -83,6 +99,86 @@ window.KULVAR_HABER={
    "brans": "kurek"
   },
   {
+   "baslik": "HODY celebrates 40 years of dedication to paddlesport",
+   "url": "https://paddleworldwide.com/news/hody-celebrates-40-years-of-dedication-to-paddlesport",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Wildwater Canoeing: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/wildwater-canoeing-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Stand Up Paddling: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/stand-up-paddling-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Freestyle: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-freestyle-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Polo: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-polo-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Slalom: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-slalom-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Why vote for Fernando Pimenta to win Moment of 2026",
+   "url": "https://paddleworldwide.com/news/why-vote-for-fernando-pimenta-to-win-moment-of-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Why vote for Ricardo Coelho to win Moment of 2026",
+   "url": "https://paddleworldwide.com/news/why-vote-for-ricardo-coelho-to-win-moment-of-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Why vote for Cecilia Panato to win Moment of 2026",
+   "url": "https://paddleworldwide.com/news/why-vote-for-cecilia-panato-to-win-moment-of-2026",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Building canoe culture and developing skills at coaching course in Antalya",
+   "url": "https://paddleworldwide.com/news/building-canoe-culture-and-developing-skills-at-coaching-course-in-antalya",
+   "tarih": "2026-12-17",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
    "baslik": "Moments of 2026: The final three",
    "url": "https://paddleworldwide.com/news/moments-of-2026-the-final-three",
    "tarih": "2026-12-16",
@@ -118,86 +214,6 @@ window.KULVAR_HABER={
    "baslik": "Slalom and Sprint Set for Brisbane 2032",
    "url": "https://paddleworldwide.com/news/slalom-and-sprint-set-for-brisbane-2032",
    "tarih": "2026-12-15",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Olympic medallist Oblinger-Peters appointed Paddle Worldwide Medical Advisor",
-   "url": "https://paddleworldwide.com/news/olympic-medallist-oblinger-peters-appointed-paddle-worldwide-medical-advisor",
-   "tarih": "2026-12-14",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Kushwaha elected to Indian Olympic Association Executive Council",
-   "url": "https://paddleworldwide.com/news/kushwaha-elected-to-indian-olympic-association-executive-council",
-   "tarih": "2026-12-14",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "From a broken arm to a nail-biting wait for the World Cup crown",
-   "url": "https://paddleworldwide.com/news/from-a-broken-arm-to-a-nail-biting-wait-for-the-world-cup-crown",
-   "tarih": "2026-12-14",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Paddle Europe marks 33rd anniversary with new identity and website",
-   "url": "https://paddleworldwide.com/news/paddle-europe-marks-33rd-anniversary-with-new-identity-and-website",
-   "tarih": "2026-12-11",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "How Wildwater Canoeing is making waves in Brazil",
-   "url": "https://paddleworldwide.com/news/how-wildwater-canoeing-is-making-waves-in-brazil",
-   "tarih": "2026-12-11",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "How Miimama Pepe turned pain into a paddle toward the Paralympics",
-   "url": "https://paddleworldwide.com/news/how-miimama-pepe-turned-pain-into-a-paddle-toward-the-paralympics",
-   "tarih": "2026-12-11",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Olympic stars have helping hand in Pan American development course",
-   "url": "https://paddleworldwide.com/news/olympic-stars-have-helping-hand-in-pan-american-development-course",
-   "tarih": "2026-12-09",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Drobot and Green dazzle as Oceania’s best battle it out in Adelaide",
-   "url": "https://paddleworldwide.com/news/drobot-and-green-dazzle-as-oceanias-best-battle-it-out-in-adelaide",
-   "tarih": "2026-12-09",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Chinese athletes dominate at Canoe Marathon Asian Cup in Jiangle",
-   "url": "https://paddleworldwide.com/news/chinese-athletes-dominate-at-canoe-marathon-asian-cup-in-jiangle",
-   "tarih": "2026-12-09",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Paracanoe stars McGrath and Murphy sparkle in Australia",
-   "url": "https://paddleworldwide.com/news/paracanoe-stars-mcgrath-and-murphy-sparkle-in-australia",
-   "tarih": "2026-12-08",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
    "brans": "kano"
