@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-16T15:25:40Z",
+ "guncelleme": "2026-12-17T10:59:14Z",
  "haberler": [
   {
    "baslik": "Eight Teams Confirmed for 2027 World Rowing Shanghai Sprints",
@@ -321,6 +321,14 @@ window.KULVAR_HABER={
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
+  },
+  {
+   "baslik": "DENİZ KANOSU TUR LİDERLİĞİ 2027 VİZE SEMİNERİ KATILIMCI LİSTESİ BELİRLENDİ",
+   "url": "https://kano.org.tr/deniz-kanosu-tur-liderligi-2027-vize-semineri-katilimci-listesi-belirlendi",
+   "tarih": "2026-12-16",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
   },
   {
    "baslik": "AKARSU KANO ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ BAŞARIYLA TAMAMLANDI",

@@ -51,7 +51,8 @@
   "7be31c88d6",
   "6176a65698",
   "88b730545f",
-  "c74e3dbd28"
+  "c74e3dbd28",
+  "81d3a76c7a"
  ],
  "bekleyen": [
   {
@@ -60,6 +61,13 @@
    "tur": "haber",
    "tarih": "2026-12-16",
    "video": "2026-12-16-h-6176a65698.mp4"
+  },
+  {
+   "gorsel": "2026-12-17-h-81d3a76c7a.jpg",
+   "metin": "DENİZ KANOSU TUR LİDERLİĞİ 2027 VİZE SEMİNERİ KATILIMCI LİSTESİ BELİRLENDİ\n\nTürkiye Kano Federasyonu, 16 Aralık 2026. Haberin bağlantısı kulvar.org'daki Haberler bölümünde, profildeki bağlantıdan ulaşabilirsiniz.\n\n#kano #canoesprint",
+   "tur": "haber",
+   "tarih": "2026-12-17",
+   "video": "2026-12-17-h-81d3a76c7a.mp4"
   }
  ],
  "paylasilan": [
@@ -84,5 +92,5 @@
  "token_iz": "38b64c41217c6094fc358aec1c508aeb02ce44a87edb594162d331583b91497c",
  "token_sifreli": null,
  "token_yenileme": "2026-12-15",
- "sonraki_dil": "tr"
+ "sonraki_dil": "en"
 }
