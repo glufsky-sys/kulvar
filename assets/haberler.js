@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-18T10:36:07Z",
+ "guncelleme": "2026-12-18T19:47:26Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
@@ -99,6 +99,62 @@ window.KULVAR_HABER={
    "brans": "kurek"
   },
   {
+   "baslik": "A new starting point: Carrington embraces life as a mother and athlete",
+   "url": "https://paddleworldwide.com/news/a-new-starting-point-carrington-embraces-life-as-a-mother-and-athlete",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Dragon Boat: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/dragon-boat-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Marathon: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-marathon-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Paracanoe: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/paracanoe-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Ocean Racing: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-ocean-racing-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Canoe Sprint: Five things we learnt from 2026",
+   "url": "https://paddleworldwide.com/news/canoe-sprint-five-things-we-learnt-from-2026",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Major upgrades set for Oklahoma City's Olympic Canoe Slalom venue ahead of LA28",
+   "url": "https://paddleworldwide.com/news/major-upgrades-set-for-oklahoma-citys-olympic-canoe-slalom-venue-ahead-of-la28",
+   "tarih": "2026-12-18",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
    "baslik": "HODY celebrates 40 years of dedication to paddlesport",
    "url": "https://paddleworldwide.com/news/hody-celebrates-40-years-of-dedication-to-paddlesport",
    "tarih": "2026-12-17",
@@ -158,62 +214,6 @@ window.KULVAR_HABER={
    "baslik": "Why vote for Ricardo Coelho to win Moment of 2026",
    "url": "https://paddleworldwide.com/news/why-vote-for-ricardo-coelho-to-win-moment-of-2026",
    "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Why vote for Cecilia Panato to win Moment of 2026",
-   "url": "https://paddleworldwide.com/news/why-vote-for-cecilia-panato-to-win-moment-of-2026",
-   "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Building canoe culture and developing skills at coaching course in Antalya",
-   "url": "https://paddleworldwide.com/news/building-canoe-culture-and-developing-skills-at-coaching-course-in-antalya",
-   "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Moments of 2026: The final three",
-   "url": "https://paddleworldwide.com/news/moments-of-2026-the-final-three",
-   "tarih": "2026-12-16",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "QUKO data reveals significant strides for Canoe Sprint development athletes",
-   "url": "https://paddleworldwide.com/news/quko-data-reveals-significant-strides-for-canoe-sprint-development-athletes",
-   "tarih": "2026-12-16",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Road to LA28: Who is leading the Canoe Sprint quota race?",
-   "url": "https://paddleworldwide.com/news/road-to-la28-who-is-leading-the-canoe-sprint-quota-race",
-   "tarih": "2026-12-15",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Copenhagen’s canals glow as paddle parade celebrates two decades",
-   "url": "https://paddleworldwide.com/news/copenhagens-canals-glow-as-paddle-parade-celebrates-two-decades",
-   "tarih": "2026-12-15",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Slalom and Sprint Set for Brisbane 2032",
-   "url": "https://paddleworldwide.com/news/slalom-and-sprint-set-for-brisbane-2032",
-   "tarih": "2026-12-15",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
    "brans": "kano"
@@ -337,6 +337,14 @@ window.KULVAR_HABER={
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
+  },
+  {
+   "baslik": "RAFTİNG ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ KATILIMCI LİSTESİ BELİRLENDİ",
+   "url": "https://kano.org.tr/rafting-antrenor-teknik-egitim-ve-gelisim-semineri-katilimci-listesi-belirlendi",
+   "tarih": "2026-12-18",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
   },
   {
    "baslik": "DENİZ KANOSU TUR LİDERLİĞİ 2027 VİZE SEMİNERİ KATILIMCI LİSTESİ BELİRLENDİ",
