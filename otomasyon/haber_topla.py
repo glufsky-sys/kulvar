@@ -123,6 +123,13 @@ def main():
     veri = {"guncelleme": SIMDI.strftime("%Y-%m-%dT%H:%M:%SZ"), "haberler": sonuc}
     metin = json.dumps(veri, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     DOSYA.write_text("// Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.\n" + BAS + metin + ";\n", encoding="utf-8", newline="\n")
+    # tarayıcılar dosyayı bir hafta saklıyor: sayfadaki bağlantıya sürüm ekleyerek yenisini almalarını sağla
+    surum = SIMDI.strftime("%Y%m%d%H%M")
+    for sayfa in (DOSYA.parent.parent / "index.html", DOSYA.parent.parent / "en" / "index.html"):
+        html = sayfa.read_bytes().decode("utf-8")
+        yeni_html = re.sub(r'haberler\.js(\?v=\d+)?"', f'haberler.js?v={surum}"', html)
+        if yeni_html != html:
+            sayfa.write_bytes(yeni_html.encode("utf-8"))
 
 
 if __name__ == "__main__":

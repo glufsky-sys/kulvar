@@ -41,7 +41,7 @@ jobs:
           python3 otomasyon/instagram.py hazirla
       - name: Yeni haberleri depoya yaz
         run: |
-          for f in assets/haberler.js ig otomasyon/instagram_durum.json; do [ -e "$f" ] && git add "$f"; done
+          for f in assets/haberler.js index.html en/index.html ig otomasyon/instagram_durum.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
