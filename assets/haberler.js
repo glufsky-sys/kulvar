@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-20T10:10:53Z",
+ "guncelleme": "2026-12-20T19:21:34Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
@@ -219,6 +219,22 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
+   "baslik": "Türkiye Rowing Federation Statement on Beach Sprint and the Brisbane 2032 Olympic Games",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/turkiye-rowing-federation-statement-on-beach-sprint-and-the-brisbane-2032-olymp",
+   "tarih": "2026-12-20",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Beach Sprint Milli Takım Seçme Yarışları ve 2. Milli Takım Kampı Duyurusu",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-beach-sprint-milli-takim-secme-yarislari-ve-2-milli-takim-kampi-duyurusu",
+   "tarih": "2026-12-20",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
    "baslik": "Klasik Kürek 2027 - Milli Takım Hazırlık Kampı Kamp Kadrosu 14-27 Aralık 2026",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/klasik-kurek-2027-milli-takim-hazirlik-kampi-kamp-kadrosu-14-27-aralik-2026",
    "tarih": "2026-12-12",
@@ -318,22 +334,6 @@ window.KULVAR_HABER={
    "baslik": "Sakarya Mollaköy Kürek Parkuru İçin Tarihi Adım Atıldı",
    "url": "https://www.tkf.gov.tr/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi",
    "tarih": "2026-10-21",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "Başkanımız Erhan Ertürk’ten Sakarya Gençlik ve Spor İl Müdürü Cemil Boz’a Ziyaret",
-   "url": "https://www.tkf.gov.tr/tr/haberler/detay/baskanimiz-erhan-erturkten-sakarya-genclik-ve-spor-il-muduru-cemil-boza-ziyaret",
-   "tarih": "2026-10-08",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "Olimpik Eğitimde Yeni Dönem",
-   "url": "https://www.tkf.gov.tr/tr/haberler/detay/olimpik-egitimde-yeni-donem",
-   "tarih": "2026-07-03",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
