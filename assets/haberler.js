@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-20T19:21:34Z",
+ "guncelleme": "2026-12-21T11:52:30Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
@@ -97,6 +97,14 @@ window.KULVAR_HABER={
    "kaynak": "World Rowing",
    "dil": "en",
    "brans": "kurek"
+  },
+  {
+   "baslik": "Pasqual Maragall (1941–2026): the Olympic Mayor who opened the door to Canoe Slalom at Barcelona 1992",
+   "url": "https://paddleworldwide.com/news/pasqual-maragall-1941-2026-the-olympic-mayor-who-opened-the-door-to-canoe-slalom-at-barcelona-1992",
+   "tarih": "2026-12-21",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
   },
   {
    "baslik": "A new starting point: Carrington embraces life as a mother and athlete",
@@ -205,14 +213,6 @@ window.KULVAR_HABER={
   {
    "baslik": "Why vote for Fernando Pimenta to win Moment of 2026",
    "url": "https://paddleworldwide.com/news/why-vote-for-fernando-pimenta-to-win-moment-of-2026",
-   "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Why vote for Ricardo Coelho to win Moment of 2026",
-   "url": "https://paddleworldwide.com/news/why-vote-for-ricardo-coelho-to-win-moment-of-2026",
    "tarih": "2026-12-17",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
@@ -337,6 +337,14 @@ window.KULVAR_HABER={
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
+  },
+  {
+   "baslik": "STAND UP PADDLE TUR LİDERLİĞİ 2027 VİZE SEMİNERİ BAŞVURULARI BAŞLADI",
+   "url": "https://kano.org.tr/stand-up-paddle-tur-liderligi-2027-vize-semineri-basvurulari-basladi",
+   "tarih": "2026-12-21",
+   "kaynak": "Türkiye Kano Federasyonu",
+   "dil": "tr",
+   "brans": "kano"
   },
   {
    "baslik": "RAFTİNG ANTRENÖR TEKNİK EĞİTİM VE GELİŞİM SEMİNERİ KATILIMCI LİSTESİ BELİRLENDİ",
