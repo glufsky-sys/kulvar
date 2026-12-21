@@ -35,6 +35,7 @@
 <div class="ha-bar">
 <div class="ha-src" role="group" aria-label="Görüntü kaynağı"><button type="button" id="ha-demo" data-src aria-pressed="true">Örnek</button><button type="button" id="ha-cam" data-src aria-pressed="false">Kamera</button><button type="button" id="ha-file-btn" data-src aria-pressed="false">Video yükle</button></div>
 <input type="file" id="ha-file" accept="video/*" hidden>
+<select id="ha-camsel" class="ha-camsel" aria-label="Kamera seçimi"><option value="user">Ön kamera</option><option value="environment">Arka kamera</option></select>
 <label class="ha-h" for="ha-height">Boyunuz <input type="number" id="ha-height" min="120" max="230" step="1" value="175" inputmode="numeric"> cm</label>
 <p class="ha-status" id="ha-status" role="status" aria-live="polite"></p>
 </div>

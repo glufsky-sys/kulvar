@@ -5,6 +5,9 @@
 .ha-src button{min-height:2.75rem;padding:0 1.15rem;border:0;border-radius:99px;background:none;color:#fff;font:600 1rem var(--body);cursor:pointer}
 .ha-src button:hover{background:rgba(255,255,255,.1)}
 .ha-src button[aria-pressed=true]{background:#c8f03c;color:#0a1c27}
+.ha-camsel{min-height:2.75rem;max-width:14rem;padding:0 2.2rem 0 .9rem;border:2px solid rgba(255,255,255,.35);border-radius:99px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .9rem center/.75rem;color:#fff;font:600 1rem var(--body);appearance:none;cursor:pointer;text-overflow:ellipsis}
+.ha-camsel option{color:#0a1c27;background:#fff}
+.ha-camsel:focus-visible{border-color:#c8f03c}
 .ha-h{display:flex;align-items:center;gap:.6rem;font-weight:600}
 .ha-h input{width:5.2rem;min-height:2.75rem;padding:0 .7rem;border:2px solid rgba(255,255,255,.35);border-radius:.6rem;background:transparent;color:#fff;font:700 1.05rem var(--body)}
 .ha-h input:focus-visible{border-color:#c8f03c}

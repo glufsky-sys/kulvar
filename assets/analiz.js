@@ -24,7 +24,8 @@ const T = EN ? {
     modelErr: 'Could not load the pose model. Check your internet connection and try again.',
     noPerson: 'No lifter in view. Head and feet must both be in the frame.'
   },
-  play: 'Play', pause: 'Pause'
+  play: 'Play', pause: 'Pause',
+  front: 'Front camera', back: 'Back camera', cam: i => `Camera ${i}`
 } : {
   view: 'önden görünüm', rep: (i, n) => `tekrar ${i} / ${n}`, noRep: 'ilk tekrar bekleniyor',
   of: (a, b) => `${a} / ${b} sn`, last: a => `son ${a} sn`,
@@ -46,7 +47,8 @@ const T = EN ? {
     modelErr: 'Hareket modeli yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.',
     noPerson: 'Sporcu görünmüyor. Baş ve ayaklar kadrajda olmalı.'
   },
-  play: 'Oynat', pause: 'Durdur'
+  play: 'Oynat', pause: 'Durdur',
+  front: 'Ön kamera', back: 'Arka kamera', cam: i => `Kamera ${i}`
 };
 const LOC = EN ? 'en-GB' : 'tr-TR';
 const nf = {};
@@ -487,18 +489,43 @@ function stopStream() { if (stream) { stream.getTracks().forEach(t => t.stop());
 function pick(btn) { document.querySelectorAll('.ha-src [data-src]').forEach(b => b.setAttribute('aria-pressed', b === btn)); }
 function setVctl(on) { $('#ha-vctl').hidden = !on; }
 
+/* kamera seçimi: "user" / "environment" ya da belirli bir cihaz kimliği */
+const camSel = $('#ha-camsel');
+let camChoice = camSel.value;
+async function listCameras() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId);
+  camSel.querySelectorAll('option[data-dev]').forEach(o => o.remove());
+  if (devs.length > 1) devs.forEach((d, i) => {
+    const o = document.createElement('option'); o.value = 'dev:' + d.deviceId; o.dataset.dev = '';
+    o.textContent = d.label || T.cam(i + 1); camSel.append(o);
+  });
+  camSel.value = camChoice;
+  if (camSel.value !== camChoice) camSel.value = camChoice = 'user';
+}
 async function useCamera(btn) {
   pick(btn); stopStream(); video.pause(); video.removeAttribute('src');
-  source = 'camera'; mirror = true; reset(); lastVT = -1; setVctl(false);
+  source = 'camera'; mirror = false; reset(); lastVT = -1; setVctl(false);
   setStatus('loading');
   try { await getLandmarker(); } catch (e) { setStatus('modelErr'); return; }
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
-  } catch (e) { setStatus('camErr'); return; }
-  if (source !== 'camera') { stopStream(); return; }
+  const want = camChoice;
+  const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+  const vc = want.startsWith('dev:') ? { deviceId: { exact: want.slice(4) }, ...size } : { facingMode: { ideal: want }, ...size };
+  let st;
+  try { st = await navigator.mediaDevices.getUserMedia({ video: vc, audio: false }); }
+  catch (e) { setStatus('camErr'); return; }
+  if (source !== 'camera' || want !== camChoice) { st.getTracks().forEach(t => t.stop()); return; }
+  stopStream(); stream = st;
+  const facing = (st.getVideoTracks()[0].getSettings() || {}).facingMode;
+  mirror = facing ? facing === 'user' : want === 'user';
   video.srcObject = stream; video.muted = true; await video.play().catch(() => {});
   camT0 = performance.now(); reset(); setStatus('camera');
+  listCameras().catch(() => {});
 }
+camSel.addEventListener('change', () => {
+  camChoice = camSel.value;
+  if (source === 'camera') useCamera($('#ha-cam'));
+});
 async function useFile(file, btn) {
   if (!file) return;
   pick(btn); stopStream();
