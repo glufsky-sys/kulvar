@@ -510,10 +510,15 @@ async function useCamera(btn) {
   try { await getLandmarker(); } catch (e) { setStatus('modelErr'); return; }
   const want = camChoice;
   const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
-  const vc = want.startsWith('dev:') ? { deviceId: { exact: want.slice(4) }, ...size } : { facingMode: { ideal: want }, ...size };
-  let st;
-  try { st = await navigator.mediaDevices.getUserMedia({ video: vc, audio: false }); }
-  catch (e) { setStatus('camErr'); return; }
+  // önce kesin istenir; telefon desteklemezse "tercih" olarak yeniden denenir
+  const tries = want.startsWith('dev:')
+    ? [{ deviceId: { exact: want.slice(4) }, ...size }, { deviceId: { exact: want.slice(4) } }]
+    : [{ facingMode: { exact: want }, ...size }, { facingMode: { exact: want } }, { facingMode: want, ...size }];
+  let st = null;
+  for (const vc of tries) {
+    try { st = await navigator.mediaDevices.getUserMedia({ video: vc, audio: false }); break; } catch (e) { /* sonrakini dene */ }
+  }
+  if (!st) { setStatus('camErr'); return; }
   if (source !== 'camera' || want !== camChoice) { st.getTracks().forEach(t => t.stop()); return; }
   stopStream(); stream = st;
   const facing = (st.getVideoTracks()[0].getSettings() || {}).facingMode;
