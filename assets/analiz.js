@@ -107,6 +107,61 @@ const EX = {
     badges: (L, a, b) => [[1, a, 0, -28], [2, { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) }, 0, 0, -30], [3, R(L, 13, 14), 0, 70], [4, Lf(L, 13, 14), 0, -70]]
   }
 };
+
+/* ---------- yandan görünüm ---------- */
+// P: görünen taraftaki noktalar (S omuz, E dirsek, W bilek, H kalça, K diz, A ayak bileği, He topuk, T parmak ucu)
+const deg = x => fmt(x, 0) + '°';
+const cmS = d => x => fmtS(x, d) + ' cm';
+const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+EX['deadlift-side'] = { ...EX.deadlift, side: true, bar: 'W', view: L2('yandan görünüm', 'side view'), centre: 'midfoot',
+  live: [
+    { l: L2('Barın orta ayaktan uzaklığı (+ öne)', 'Bar from midfoot (+ forward)'), v: m => m.off, f: cmS(0), g: x => band(Math.abs(x), 3, 6) },
+    { l: L2('Sırt açısı (yataya göre)', 'Back angle (from horizontal)'), v: m => m.torso, f: deg, g: () => '' },
+    { l: L2('Kalça açısı', 'Hip angle'), v: m => m.hipAng, f: deg, g: () => '' },
+    { l: L2('Diz açısı', 'Knee angle'), v: m => m.kneeAng, f: deg, g: () => '' },
+    { l: L2('Barın yerden yüksekliği', 'Bar above the floor'), v: m => m.h, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+  ],
+  checks: [
+    { l: L2('Bar orta ayağın üstünde', 'Bar over midfoot'), v: m => m.off, agg: 'abs', when: (m, st) => st === 'pull', f: x => fmt(x, 0) + ' cm', s: x => lin(x, 3, 10) },
+    { l: L2('Bar yolu düz (öne–arkaya sapma)', 'Straight bar path (drift)'), v: m => m.off, agg: 'range', when: (m, st) => st === 'pull', f: x => fmt(x, 0) + ' cm', s: x => lin(x, 4, 12) },
+    { l: L2('Kalça erken kalkmıyor', 'Hips not shooting up'), v: (m, c) => c.m0.torso - m.torso, agg: 'max', when: (m, st, c) => st === 'pull' && m.h < c.h0 + 20, f: deg, s: x => lin(x, 6, 16) },
+    { l: L2('Tam kilit (kalça açısı)', 'Full lockout (hip angle)'), v: m => m.hipAng, agg: 'max', when: (m, st) => st === 'lockout', f: deg, s: x => lin(180 - x, 8, 20) }
+  ],
+  badges: P => [[1, P.W, 0, 34], [2, mid(P.S, P.H), 0, 0, -30], [3, P.H, 0, -32], [4, P.K, 0, 34]]
+};
+EX['squat-side'] = { ...EX.squat, side: true, bar: 'S', view: L2('yandan görünüm', 'side view'), centre: 'midfoot',
+  live: [
+    { l: L2('Barın orta ayaktan uzaklığı (+ öne)', 'Bar from midfoot (+ forward)'), v: m => m.off, f: cmS(0), g: x => band(Math.abs(x), 4, 8) },
+    { l: L2('Gövdenin dikle açısı', 'Torso lean from vertical'), v: m => m.lean, f: deg, g: x => band(x, 50, 62) },
+    { l: L2('Diz açısı', 'Knee angle'), v: m => m.kneeAng, f: deg, g: () => '' },
+    { l: L2('Kalçanın dizden yüksekliği', 'Hips above the knees'), v: m => m.depth, f: cmS(0), g: () => '' },
+    { l: L2('Barın yerden yüksekliği', 'Bar above the floor'), v: m => m.h, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+  ],
+  checks: [
+    { l: L2('Bar orta ayağın üstünde', 'Bar over midfoot'), v: m => m.off, agg: 'abs', f: x => fmt(x, 0) + ' cm', s: x => lin(x, 4, 10) },
+    { l: L2('Paralele iniş (kalça diz hizasında)', 'Depth (hips down to the knees)'), v: m => m.depth, agg: 'min', f: cmS(0), s: x => lin(x, 0, 10) },
+    { l: L2('Dipte gövde çok öne eğilmiyor', 'Torso not folding at the bottom'), v: m => m.lean, agg: 'max', when: m => m.depth < 12, f: deg, s: x => lin(x, 50, 65) },
+    { l: L2('Bar yolu düz (öne–arkaya sapma)', 'Straight bar path (drift)'), v: m => m.off, agg: 'range', f: x => fmt(x, 0) + ' cm', s: x => lin(x, 5, 12) }
+  ],
+  badges: P => [[1, P.S, 0, -34], [2, mid(P.S, P.H), 0, 32], [3, P.K, 0, 34], [4, P.H, 0, -34]]
+};
+EX['bench-side'] = { ...EX.bench, side: true, bar: 'W', view: L2('yandan görünüm', 'side view'), centre: 'shoulder', scale: 'torso',
+  live: [
+    { l: L2('Barın omuz hizasından uzaklığı (+ ayağa doğru)', 'Bar from the shoulder (+ towards the feet)'), v: m => m.off, f: cmS(0), g: () => '' },
+    { l: L2('Dirsek açısı', 'Elbow angle'), v: m => m.elbowAng, f: deg, g: () => '' },
+    { l: L2('Ön kolun dikle açısı', 'Forearm from vertical'), v: m => m.foreAng, f: deg, g: x => band(x, 10, 20) },
+    { l: L2('Kol ile gövde arası açı', 'Upper arm to torso angle'), v: m => m.armTorso, f: deg, g: () => '' },
+    { l: L2('Barın en alt noktadan yüksekliği', 'Bar above its lowest point'), v: m => m.hRel, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+  ],
+  checks: [
+    { l: L2('Altta ön kol dik', 'Forearm vertical at the bottom'), v: m => m.foreAng, agg: 'max', when: (m, st) => st === 'bottom', f: deg, s: x => lin(x, 10, 22) },
+    { l: L2('Kilitte bar omuzun üstünde', 'Bar over the shoulder at lockout'), v: m => m.off, agg: 'abs', when: (m, st, c) => m.h > c.h0 - 4, f: x => fmt(x, 0) + ' cm', s: x => lin(x, 4, 10) },
+    { l: L2('Göğse kadar iniş', 'Bar down to the chest'), end: (c, S) => c.hBot - S.hMin, f: x => fmt(x, 0) + ' cm', s: x => lin(x, 2, 8) },
+    { l: L2('Kilitte dirsekler açık', 'Elbows locked out at the top'), v: m => m.elbowAng, agg: 'max', when: (m, st, c) => m.h > c.h0 - 4, f: deg, s: x => lin(180 - x, 10, 25) }
+  ],
+  badges: P => [[1, P.W, 0, 0, -32], [2, P.E, 0, -34], [3, mid(P.E, P.W), 0, 34], [4, P.S, 0, -34]]
+};
+const baseOf = k => k.replace('-side', '');
 const R = (L, i, j) => L[i].x < L[j].x ? L[j] : L[i];
 const Lf = (L, i, j) => L[i].x < L[j].x ? L[i] : L[j];
 
@@ -154,7 +209,13 @@ function analyse(lm, t, W, H) {
     const upright = my(25, 26) - my(23, 24) > 0.85 * (my(27, 28) - my(25, 26));
     const bodyPx = floorY - L[0].y;
     if (upright) S.ref = S.ref == null ? bodyPx : Math.max(bodyPx, S.ref + (bodyPx - S.ref) * 0.01);
-    k = S.ref ? heightCm * 0.915 / S.ref : heightCm * 0.23 / shPx;
+    // yandan bakınca omuz genişliği görünmez: ayakta duruş görülene dek gövde boyu (omuz–kalça, boyun ~%27,5'i)
+    const tPx = Math.max(1, Math.hypot(mx(11, 12) - mx(23, 24), my(11, 12) - my(23, 24)));
+    k = S.ref ? heightCm * 0.915 / S.ref : ex.side ? heightCm * 0.275 / tPx : heightCm * 0.23 / shPx;
+  } else if (ex.scale === 'torso') {
+    const o = S.sideIdx ?? 0, tPx = Math.max(1, Math.hypot(L[11 + o].x - L[23 + o].x, L[11 + o].y - L[23 + o].y));
+    S.ref = S.ref == null ? tPx : S.ref + (tPx - S.ref) * 0.05;
+    k = heightCm * 0.275 / S.ref;
   } else {
     S.ref = S.ref == null ? shPx : S.ref + (shPx - S.ref) * 0.05;
     k = heightCm * 0.23 / S.ref;
@@ -171,7 +232,30 @@ function analyse(lm, t, W, H) {
     grip: Math.abs(L[15].x - L[16].x) / shPx,
     sh: S.base == null ? shRaw : shRaw - S.base, k, feetX, floorY, shX
   };
-  const h = (ex.ref === 'torso' ? my(11, 12) - barY : floorY - barY) * k;
+  let h = (ex.ref === 'torso' ? my(11, 12) - barY : floorY - barY) * k;
+  if (ex.side) {
+    // kameraya yakın taraf: görünürlüğü yüksek olan
+    const vis = i => lm[i].visibility ?? 1;
+    const sc = o => [11, 13, 15, 23, 25, 27].reduce((a, i) => a + vis(i + o), 0);
+    const dv = sc(0) - sc(1);
+    if (S.sideIdx == null || Math.abs(dv) > 0.4) S.sideIdx = dv >= 0 ? 0 : 1;
+    const o = S.sideIdx;
+    const P = { S: L[11 + o], E: L[13 + o], W: L[15 + o], H: L[23 + o], K: L[25 + o], A: L[27 + o], He: L[29 + o], T: L[31 + o] };
+    const a3 = (a, b, c) => { const v1 = Math.atan2(a.y - b.y, a.x - b.x), v2 = Math.atan2(c.y - b.y, c.x - b.x); let d = Math.abs(v1 - v2) * 180 / Math.PI; return d > 180 ? 360 - d : d; };
+    const dir = (ex.centre === 'shoulder' ? Math.sign(P.H.x - P.S.x) : Math.sign(P.T.x - P.He.x)) || 1;
+    const bar = P[ex.bar], midX = (P.He.x + P.T.x) / 2;
+    Object.assign(m, {
+      P, dir, midX, barPt: bar,
+      off: (bar.x - (ex.centre === 'shoulder' ? P.S.x : midX)) * dir * k,
+      barX: bar.x * dir * k,
+      torso: Math.atan2(P.H.y - P.S.y, Math.abs(P.S.x - P.H.x)) * 180 / Math.PI,
+      hipAng: a3(P.S, P.H, P.K), kneeAng: a3(P.H, P.K, P.A), elbowAng: a3(P.S, P.E, P.W),
+      foreAng: Math.atan2(Math.abs(P.W.x - P.E.x), Math.max(0.01, P.E.y - P.W.y)) * 180 / Math.PI,
+      armTorso: a3(P.E, P.S, P.H), depth: (P.K.y - P.H.y) * k
+    });
+    m.lean = 90 - m.torso;
+    h = (ex.ref === 'torso' ? P.S.y - bar.y : floorY - bar.y) * k;
+  }
   const prev = S.hs;
   S.hs = prev == null || dt > 0.6 ? h : prev + (h - prev) * 0.45;
   if (prev != null && dt > 0 && dt <= 0.6) S.v += ((S.hs - prev) / 100 / dt - S.v) * 0.4; else S.v = 0;
@@ -225,7 +309,7 @@ function stepDown(t) {
 function startRep(t, st) {
   S.cur = { n: S.reps.length + 1, rest: t - ((ex.mode === 'up' ? S.floorStart : S.topStart) ?? t), start: t,
             lockAt: null, lowerAt: null, bottomAt: null, upAt: null, end: null,
-            peakV: 0, h0: S.hs, h1: S.hs, hBot: S.hs, acc: ex.checks.map(() => null) };
+            peakV: 0, h0: S.hs, h1: S.hs, hBot: S.hs, acc: ex.checks.map(() => null), m0: { ...S.m }, path: [] };
   S.state = st;
 }
 function track() {
@@ -233,15 +317,17 @@ function track() {
   if (S.state === 'pull' || S.state === 'up') c.peakV = Math.max(c.peakV, m.v);
   c.h1 = Math.max(c.h1, m.h); c.hBot = Math.min(c.hBot, m.h);
   ex.checks.forEach((ck, j) => {
-    if (!ck.v || (ck.when && !ck.when(m, S.state))) return;
-    const x = ck.v(m), a = c.acc[j];
-    c.acc[j] = ck.agg === 'abs' ? Math.max(a ?? 0, Math.abs(x)) : ck.agg === 'min' ? Math.min(a ?? Infinity, x) : Math.max(a ?? -Infinity, x);
+    if (!ck.v || (ck.when && !ck.when(m, S.state, c))) return;
+    const x = ck.v(m, c), a = c.acc[j];
+    c.acc[j] = ck.agg === 'abs' ? Math.max(a ?? 0, Math.abs(x)) : ck.agg === 'min' ? Math.min(a ?? Infinity, x)
+      : ck.agg === 'range' ? [Math.min(a ? a[0] : x, x), Math.max(a ? a[1] : x, x)] : Math.max(a ?? -Infinity, x);
   });
+  if (m.barPt) c.path.push([m.barPt.x, m.barPt.y]);
 }
 function endRep(t) {
   const c = S.cur; if (!c) return;
   c.end = t; c.hEnd = S.hs;
-  c.vals = ex.checks.map((ck, j) => ck.end ? ck.end(c, S) : (c.acc[j] ?? 0));
+  c.vals = ex.checks.map((ck, j) => ck.end ? ck.end(c, S) : ck.agg === 'range' ? (c.acc[j] ? c.acc[j][1] - c.acc[j][0] : 0) : (c.acc[j] ?? 0));
   c.scores = ex.checks.map((ck, j) => ck.s(c.vals[j]));
   c.score = Math.round(c.scores.reduce((a, b) => a + b, 0) / c.scores.length * 100);
   S.reps.push(c); S.cur = null;
@@ -259,7 +345,7 @@ function repNums(c, now) {
     peak: c.upAt ? c.peakV : null,
     avg: c.end && c.upAt ? (c.hEnd - c.hBot) / 100 / (c.end - c.upAt) : null,
     travel: c.h0 - c.hBot,
-    depth: exKey === 'squat' ? c.acc[3] : null
+    depth: exKey === 'squat' ? c.acc[3] : exKey === 'squat-side' ? c.acc[1] : null
   };
 }
 
@@ -271,6 +357,7 @@ const DEMO = {
   squat:    { dur: 24, lead: 1.5, reps: 4, segs: [[1.4, 0, 1], [0.3, 1, 1], [1.0, 1, 0], [1.8, 0, 0]] },
   bench:    { dur: 22, lead: 1.5, reps: 4, segs: [[1.3, 0, 1], [0.5, 1, 1], [0.9, 1, 0], [1.5, 0, 0]] }
 };
+['deadlift', 'squat', 'bench'].forEach(k => { DEMO[k + '-side'] = DEMO[k]; });
 function demoP(t) {
   const d = DEMO[exKey], cyc = d.segs.reduce((a, s) => a + s[0], 0);
   const l = t - d.lead, r = Math.floor(l / cyc);
@@ -280,6 +367,7 @@ function demoP(t) {
   return [0, r];
 }
 function demoPose(t) {
+  if (ex.side) return demoSide(t);
   const [p, r] = demoP(t);
   const n = (i, a = 0.35) => Math.sin(t * 11.3 + i * 1.7) * a + Math.sin(t * 5.1 + i * 3.1) * a * 0.6;
   const Lp = (a, b, q) => a + (b - a) * q;
@@ -332,6 +420,88 @@ function demoPose(t) {
   return Array.from({ length: 33 }, (_, i) => ({
     x: (DEMO.W / 2 + pts[i][0] * DEMO.s) / DEMO.W, y: (DEMO.floor - pts[i][1] * DEMO.s) / DEMO.H, visibility: 1 }));
 }
+
+// yandan örnek: noktalar cm cinsinden, x sporcunun önüne doğru, y yerden yukarı
+function demoSide(t) {
+  const [p, r] = demoP(t), b = baseOf(exKey);
+  const nz = (i, a = 0.3) => Math.sin(t * 11.3 + i * 1.7) * a + Math.sin(t * 5.1 + i * 3.1) * a * 0.6;
+  const lerpP = (A, B, q) => Object.fromEntries(Object.keys(A).map(k => [k, [A[k][0] + (B[k][0] - A[k][0]) * q, A[k][1] + (B[k][1] - A[k][1]) * q]]));
+  let J, X0 = 0;
+  if (b === 'deadlift') {
+    const K0 = { K: [16, 48], H: [-28, 58], S: [10, 82], W: [6, 22.5] };
+    const Km = r === 2 ? { K: [4, 49], H: [-30, 84], S: [20, 100], W: [6, 50] } : { K: [6, 49], H: [-24, 74], S: [12, 106], W: [6, 50] };
+    const K1 = r === 3 ? { K: [4, 50], H: [-8, 90], S: [6, 138], W: [7, 78] } : { K: [2, 50], H: [-2, 93], S: [-3, 142], W: [5, 80] };
+    J = p < 0.45 ? lerpP(K0, Km, p / 0.45) : lerpP(Km, K1, (p - 0.45) / 0.55);
+    if (r === 1) { const f = Math.sin(Math.PI * p) * 8; J.W[0] += f; J.S[0] += f * 0.8; }   // 2. tekrar: bar öne kaçar
+    J.E = [(J.S[0] + J.W[0]) / 2 - 1, (J.S[1] + J.W[1]) / 2];
+    Object.assign(J, { A: [0, 8], He: [-6, 2], T: [18, 1] });
+  } else if (b === 'squat') {
+    const Q0 = { K: [4, 50], H: [3, 93], S: [5, 143] };
+    const Q1 = r === 1 ? { K: [24, 46], H: [-26, 44], S: [16, 76] }      // 2. tekrar: gövde öne yığılır
+      : r === 2 ? { K: [20, 47], H: [-22, 56], S: [6, 94] }              // 3. tekrar: sığ
+      : { K: [24, 46], H: [-26, 44], S: [6, 82] };
+    J = lerpP(Q0, Q1, p);
+    if (r === 3) J.S[0] += Math.sin(Math.PI * p) * 7;                    // 4. tekrar: bar yolu kayar
+    J.W = [J.S[0] - 3, J.S[1] - 2]; J.E = [J.S[0] - 12, J.S[1] - 18];
+    Object.assign(J, { A: [0, 8], He: [-6, 2], T: [18, 1] });
+  } else {
+    X0 = -44;
+    const B0 = r === 2 ? { W: [-9, 108], E: [-4, 80] } : { W: [0, 109], E: [0, 81] };   // 3. tekrar: kilitte bar yüzün üstünde
+    const B1 = r === 1 ? { W: [14, 70], E: [22, 50] }                                     // 2. tekrar: ön kol eğik
+      : r === 3 ? { W: [13, 77], E: [12, 55] } : { W: [14, 70], E: [13, 50] };             // 4. tekrar: göğse inmiyor
+    J = lerpP(B0, B1, p);
+    Object.assign(J, { S: [0, 52], H: [48, 50], K: [84, 56], A: [92, 8], He: [88, 2], T: [104, 1] });
+  }
+  const ux = J.S[0] - J.H[0], uy = J.S[1] - J.H[1], ul = Math.hypot(ux, uy) || 1, u = [ux / ul, uy / ul], f = [u[1], -u[0]];
+  const at = (base, a, c) => [base[0] + u[0] * a + f[0] * c, base[1] + u[1] * a + f[1] * c];
+  J.N = at(J.S, 16, 7);
+  const near = { 0: J.N, 2: at(J.S, 19, 6), 1: at(J.S, 19, 6.5), 3: at(J.S, 19, 5), 7: at(J.S, 17, -2), 9: at(J.S, 13, 6.5),
+    11: J.S, 13: J.E, 15: J.W, 17: J.W, 19: J.W, 21: J.W, 23: J.H, 25: J.K, 27: J.A, 29: J.He, 31: J.T };
+  const out = Array.from({ length: 33 }, () => null);
+  const put = (i, pt, dx, dy, vis) => { out[i] = { x: (DEMO.W / 2 + (pt[0] + X0 + dx + nz(i)) * DEMO.s) / DEMO.W, y: (DEMO.floor - (pt[1] + dy + nz(i + 40)) * DEMO.s) / DEMO.H, visibility: vis }; };
+  Object.entries(near).forEach(([i, pt]) => {
+    i = +i; put(i, pt, 0, 0, 0.99);
+    const far = i === 0 ? null : i <= 3 ? i + 3 : i <= 9 ? i + 1 : i + 1;
+    if (far != null && far < 33 && !out[far]) put(far, pt, -1.5, 0.8, 0.5);
+  });
+  for (let i = 0; i < 33; i++) if (!out[i]) put(i, J.N, 0, 0, 0.5);
+  return out;
+}
+function drawDemoSide(lm) {
+  const W = DEMO.W, H = DEMO.H, s = DEMO.s, b = baseOf(exKey);
+  const g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#26343c'); g.addColorStop(0.62, '#3a4a52'); g.addColorStop(0.63, '#59636a'); g.addColorStop(1, '#2b3237');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,255,255,.05)';
+  for (let x = 30; x < W; x += 150) cx.fillRect(x, 70, 110, 200);
+  const P = i => [lm[i].x * W, lm[i].y * H];
+  const X = x => W / 2 + x * s, Y = y => DEMO.floor - y * s;
+  const line = (a, c, w, col) => { cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(...a); cx.lineTo(...c); cx.stroke(); };
+  if (b === 'bench') {
+    line([X(-52), Y(0)], [X(-52), Y(135)], 12, '#14191d'); line([X(-52), Y(112)], [X(-44), Y(112)], 8, '#14191d');
+    cx.fillStyle = '#7a2d2d'; cx.fillRect(X(-70), Y(45), 95 * s, 9 * s);
+    line([X(-60), Y(36)], [X(-60), Y(0)], 10, '#121619'); line([X(16), Y(36)], [X(16), Y(0)], 10, '#121619');
+  }
+  cx.fillStyle = 'rgba(0,0,0,.28)'; cx.beginPath(); cx.ellipse(W / 2 + (b === 'bench' ? 0 : 6 * s), DEMO.floor + 4, b === 'bench' ? 220 : 120, 12, 0, 0, 7); cx.fill();
+  const body = '#15191c', body2 = '#22282c', skin = '#b88c72', shoe = '#c0392b';
+  const limbs = (o, dark) => {
+    const c1 = dark ? '#0f1214' : body, c2 = dark ? '#191d20' : body2, sk = dark ? '#8f6c58' : skin;
+    line(P(23 + o), P(25 + o), 34, c1); line(P(25 + o), P(27 + o), 28, c1);
+    line(P(29 + o), P(31 + o), 16, shoe); line(P(27 + o), P(29 + o), 14, shoe);
+    line(P(11 + o), P(13 + o), 26, c2); line(P(13 + o), P(15 + o), 20, sk);
+  };
+  limbs(1, true);
+  line(P(11), P(23), 62, body2);
+  const [nx, ny] = P(0), [sx, sy] = P(11);
+  const hx = sx + (nx - sx) * 0.75, hy = sy + (ny - sy) * 0.75;
+  cx.fillStyle = skin; cx.beginPath(); cx.arc(hx, hy, 30, 0, 7); cx.fill();
+  limbs(0, false);
+  // plaka: bar uçtan görünür
+  const [bx, by] = P(b === 'squat' ? 11 : 15);
+  cx.beginPath(); cx.arc(bx, by, 22.5 * s, 0, 7); cx.fillStyle = 'rgba(17,17,17,.94)'; cx.fill();
+  cx.lineWidth = 4; cx.strokeStyle = '#2a6ab0'; cx.stroke();
+  cx.beginPath(); cx.arc(bx, by, 3 * s, 0, 7); cx.fillStyle = '#c9ced1'; cx.fill();
+}
 function drawDemo(lm) {
   const W = DEMO.W, H = DEMO.H, s = DEMO.s, lying = exKey === 'bench';
   const g = cx.createLinearGradient(0, 0, 0, H);
@@ -381,7 +551,54 @@ function drawDemo(lm) {
 
 /* ---------- üst katman ---------- */
 const BONES = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]];
+function drawBadges(list, u) {
+  list.forEach(([nn, p, , ox = 0, oy = 0]) => {
+    const bx = p.x + ox * u, by = p.y + oy * u;
+    if (Math.abs(ox) > 40 || Math.abs(oy) > 20) {
+      cx.strokeStyle = C.lime; cx.lineWidth = 3 * u; cx.beginPath(); cx.moveTo(p.x, p.y);
+      cx.lineTo(bx - Math.sign(ox) * 12 * u, by - Math.sign(oy) * 12 * u); cx.stroke();
+    }
+    badge(nn, bx, by, u);
+  });
+}
+function dashed(lx, y0, y1, label, u) {
+  cx.save();
+  cx.setLineDash([2 * u, 6 * u]); cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 2.2 * u; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(lx, y0); cx.lineTo(lx, y1); cx.stroke();
+  cx.setLineDash([]);
+  cx.font = `600 ${15 * u}px "Sofia Sans",system-ui,sans-serif`; cx.fillStyle = '#fff'; cx.textBaseline = 'bottom';
+  cx.shadowColor = 'rgba(0,0,0,.7)'; cx.shadowBlur = 4 * u;
+  cx.fillText(label, lx + 6 * u, y0 + 16 * u);
+  cx.restore();
+}
+function drawOverlaySide(W) {
+  const m = S.m; if (!m || !m.P) return;
+  const u = W / 960, P = m.P, sh = ex.centre === 'shoulder';
+  if (sh) dashed(P.S.x, Math.min(P.W.y, P.S.y) - 70 * u, P.S.y + 50 * u, L2('omuz hizası', 'shoulder line'), u);
+  else dashed(m.midX, Math.max(20 * u, S.sm[0].y - 90 * u), m.floorY, L2('orta ayak', 'midfoot'), u);
+  // bar yolu: son biten tekrar soluk, süren tekrar parlak
+  const path = (pts, col, w) => {
+    if (!pts || pts.length < 2) return;
+    cx.strokeStyle = col; cx.lineWidth = w * u; cx.lineJoin = 'round'; cx.lineCap = 'round';
+    cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke();
+  };
+  const last = S.reps[S.reps.length - 1];
+  path(last && last.path, 'rgba(63,211,240,.4)', 3);
+  path(S.cur && S.cur.path, C.cyan, 4);
+  cx.strokeStyle = C.lime; cx.lineWidth = 4 * u; cx.lineCap = 'round';
+  cx.beginPath();
+  [['S', 'E'], ['E', 'W'], ['S', 'H'], ['H', 'K'], ['K', 'A'], ['A', 'He'], ['He', 'T'], ['A', 'T']].forEach(([a, b]) => { cx.moveTo(P[a].x, P[a].y); cx.lineTo(P[b].x, P[b].y); });
+  cx.stroke();
+  ['S', 'E', 'W', 'H', 'K', 'A'].forEach(k => {
+    cx.beginPath(); cx.arc(P[k].x, P[k].y, 5.5 * u, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 2 * u; cx.strokeStyle = C.ink; cx.stroke();
+  });
+  const bp = m.barPt;
+  cx.beginPath(); cx.arc(bp.x, bp.y, 22.5 / m.k, 0, 7); cx.strokeStyle = 'rgba(200,240,60,.8)'; cx.lineWidth = 2.5 * u; cx.stroke();
+  cx.beginPath(); cx.arc(bp.x, bp.y, 9 * u, 0, 7); cx.strokeStyle = C.cyan; cx.lineWidth = 3 * u; cx.stroke();
+  drawBadges(ex.badges(P), u);
+}
 function drawOverlay(W) {
+  if (ex.side) return drawOverlaySide(W);
   const L = S.sm, m = S.m; if (!L || !m) return;
   const u = W / 960;
   // merkez çizgisi
@@ -492,7 +709,9 @@ function setLabels() {
   document.querySelectorAll('#ha-phases li').forEach((li, i) => { li.textContent = ex.phases[i]; });
   document.querySelectorAll('#ha-nums dt').forEach((dt, i) => { dt.textContent = ex.nums[i][0]; });
   document.querySelectorAll('#ha-live li > span:nth-child(2)').forEach((sp, i) => { sp.textContent = ex.live[i].l; });
-  document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === exKey));
+  document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === baseOf(exKey)));
+  document.querySelectorAll('.ha-view [data-view]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.view === 'side') === !!ex.side));
+  $('#ha-front').textContent = baseOf(exKey) === 'bench' ? L2('Ayak ucundan', 'From the feet') : L2('Önden', 'Front');
   document.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(exKey); });
 }
 function renderPanel() {
@@ -569,7 +788,7 @@ function frame(now) {
     const t = ((now - demoT0) / 1000) % DEMO[exKey].dur;
     if (S.lastT != null && t < S.lastT) reset();
     const lm = demoPose(t);
-    drawDemo(lm);
+    if (ex.side) drawDemoSide(lm); else drawDemo(lm);
     analyse(lm, t, DEMO.W, DEMO.H);
     drawOverlay(DEMO.W);
   } else if (video.readyState >= 2 && video.videoWidth) {
@@ -687,7 +906,8 @@ function setExercise(k) {
 }
 function syncPlay() { $('#ha-play').textContent = video.paused ? T.play : T.pause; }
 
-document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.addEventListener('click', () => setExercise(b.dataset.ex)));
+document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.addEventListener('click', () => setExercise(b.dataset.ex + (ex.side ? '-side' : ''))));
+document.querySelectorAll('.ha-view [data-view]').forEach(b => b.addEventListener('click', () => setExercise(baseOf(exKey) + (b.dataset.view === 'side' ? '-side' : ''))));
 $('#ha-demo').addEventListener('click', e => useDemo(e.currentTarget));
 $('#ha-cam').addEventListener('click', e => useCamera(e.currentTarget));
 $('#ha-file').addEventListener('change', e => { useFile(e.target.files[0], $('#ha-file-btn')); e.target.value = ''; });

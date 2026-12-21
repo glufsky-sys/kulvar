@@ -103,3 +103,6 @@
 .ha-ex button{font-size:1.05rem;padding:0 1.3rem}
 .ha-ex button[aria-pressed=true]{background:#3fd3f0}
 .ha-help [hidden]{display:none}
+.ha-pick{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-bottom:.9rem}
+.ha-pick .ha-ex{margin-bottom:0}
+.ha-view button[aria-pressed=true]{background:#fff;color:#0a1c27}
