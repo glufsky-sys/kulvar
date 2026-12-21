@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-21T11:52:30Z",
+ "guncelleme": "2026-12-21T19:51:29Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
@@ -101,6 +101,14 @@ window.KULVAR_HABER={
   {
    "baslik": "Pasqual Maragall (1941–2026): the Olympic Mayor who opened the door to Canoe Slalom at Barcelona 1992",
    "url": "https://paddleworldwide.com/news/pasqual-maragall-1941-2026-the-olympic-mayor-who-opened-the-door-to-canoe-slalom-at-barcelona-1992",
+   "tarih": "2026-12-21",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
+  },
+  {
+   "baslik": "Thomas Konietzko's end-of-year message for 2026",
+   "url": "https://paddleworldwide.com/news/thomas-konietzkos-end-of-year-message-for-2026",
    "tarih": "2026-12-21",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
@@ -211,12 +219,12 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
-   "baslik": "Why vote for Fernando Pimenta to win Moment of 2026",
-   "url": "https://paddleworldwide.com/news/why-vote-for-fernando-pimenta-to-win-moment-of-2026",
-   "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
+   "baslik": "Team Türkiye Olimpik Sporcular Zirvesi’ndeyiz!",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/team-turkiye-olimpik-sporcular-zirvesindeyiz",
+   "tarih": "2026-12-21",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
   },
   {
    "baslik": "Türkiye Rowing Federation Statement on Beach Sprint and the Brisbane 2032 Olympic Games",
@@ -326,14 +334,6 @@ window.KULVAR_HABER={
    "baslik": "2026 YILI KULÜPLER TOPLANTISI (KÜREK ŞURASI)",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2026-yili-kulupler-toplantisi-kurek-surasi",
    "tarih": "2026-11-16",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "Sakarya Mollaköy Kürek Parkuru İçin Tarihi Adım Atıldı",
-   "url": "https://www.tkf.gov.tr/tr/haberler/detay/sakarya-mollakoy-kurek-parkuru-icin-tarihi-adim-atildi",
-   "tarih": "2026-10-21",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
