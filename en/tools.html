@@ -28,7 +28,7 @@
 <main id="icerik">
 
 <section class="phead"><div class="wrap"><h1>Tools</h1><p>The formulas and decision table from the guides. Move a slider and the result changes at once. Nothing you enter is saved.</p></div></section>
-<nav class="toc" aria-label="On this page"><div class="wrap"><ul><li><a href="#deniz">Going out or not</a></li><li><a href="#bolgeler">Ergometer zones</a></li><li><a href="#bindirme">Oar overlap</a></li><li><a href="#tempo">Kayak stroke rate</a></li></ul></div></nav>
+<nav class="toc" aria-label="On this page"><div class="wrap"><ul><li><a href="#deniz">Going out or not</a></li><li><a href="#bolgeler">Ergometer zones</a></li><li><a href="#bindirme">Oar overlap</a></li><li><a href="#tempo">Kayak stroke rate</a></li><li><a href="#movement">Movement analysis</a></li></ul></div></nav>
 <section class="band" id="deniz"><div class="wrap"><h2>Are we going out today?</h2><form class="tool" id="hava"><div>
 <div class="field"><label for="ruzgar">Wind (Beaufort)<output id="ruzgar-o" for="ruzgar"></output></label><input type="range" id="ruzgar" min="0" max="9" step="1" value="3"></div><div class="field"><label for="dalga">Breaking wave height<output id="dalga-o" for="dalga"></output></label><input type="range" id="dalga" min="0" max="2" step="0.1" value="0.3"></div>
 <label class="check"><input type="checkbox" id="simsek"><span>30 seconds or less between lightning and thunder</span></label><label class="check"><input type="checkbox" id="gorus"><span>Visibility under 250 metres, or darkness</span></label><label class="check"><input type="checkbox" id="canli"><span>Jellyfish invasion or heavy pollution</span></label></div>
@@ -43,6 +43,8 @@
 
 <section class="band mist" id="tempo"><div class="wrap"><h2>Kayak stroke rate</h2><form class="tool" id="cekis"><div><p class="lead">Your strokes per 100 metres and your rate give your time: 60 × strokes ÷ rate.</p><div class="field"><label for="sayi">Strokes per 100 m<output id="sayi-o" for="sayi"></output></label><input type="range" id="sayi" min="28" max="50" step="1" value="36"></div><div class="field"><label for="tempo-r">Rate (strokes/min)<output id="tempo-r-o" for="tempo-r"></output></label><input type="range" id="tempo-r" min="60" max="170" step="1" value="105"></div></div>
 <div aria-live="polite"><span class="big" id="yuz"></span><p class="lead" id="yuz-p" style="margin-top:1rem"></p><p class="note">36 strokes is close to what the best 1000 m paddlers use in mid-race.</p></div></form></div></section>
+
+<section class="band" id="movement"><div class="wrap split"><div><h2>Movement analysis</h2><p class="lead" style="margin-top:1rem">Lift in front of the camera or upload a video of your deadlift: bar height, bar speed and four technique checks are scored for every rep. The video never leaves your device.</p><p><a class="btn" href="movement-analysis.html">Open the analysis</a></p></div></div></section>
 
 </main>
 <footer><div class="wrap split">

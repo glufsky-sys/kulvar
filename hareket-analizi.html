@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hareket analizi | Kulvar</title>
+<meta name="description" content="Deadlift tekniğini kamerayla ölçün: bar yüksekliği, bar hızı, bar eğimi, kalça ve diz kontrolleri. Analiz tarayıcıda yapılır.">
+<meta name="theme-color" content="#0b647c">
+<meta property="og:title" content="Hareket analizi | Kulvar">
+<meta property="og:description" content="Deadlift tekniğini kamerayla ölçün: bar yüksekliği, bar hızı, bar eğimi, kalça ve diz kontrolleri. Analiz tarayıcıda yapılır.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/analiz.css">
+<script>document.documentElement.className='js'</script>
+<script src="assets/app.js" defer></script>
+<script src="assets/analiz.js" defer></script>
+</head>
+<body class="tools">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Kulvar, ana sayfa"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M0 5h44M0 21h44" stroke="#0b647c" stroke-width="3" stroke-dasharray="3 5"/><path d="M4 13q18-7 36 0q-18 7-36 0" fill="#ff6f32"/></svg>Kulvar</a>
+<a class="ig" href="https://www.instagram.com/kulvarorg/" rel="noopener" aria-label="Kulvar Instagram'da, @kulvarorg" title="@kulvarorg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+<div class="lang" role="group" aria-label="Dil"><a href="hareket-analizi.html" aria-current="true" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="en/movement-analysis.html" lang="en" hreflang="en" aria-label="English">EN</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="nav" id="menu" aria-label="Ana menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-kurek.html">Coastal kürek</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="araclar.html">Araçlar</a></li></ul></nav>
+</div></header>
+<main id="icerik">
+
+<section class="phead"><div class="wrap"><h1>Hareket analizi</h1><p>Deadlift’i önden çekin ya da kameraya kaldırın: iskelet, bar yüksekliği, bar hızı ve dört teknik kontrol her tekrar için puanlanır. Analiz tarayıcıda yapılır, görüntü hiçbir yere gönderilmez.</p></div></section>
+
+<section class="ha-band" id="analiz" aria-label="Deadlift analizi"><div class="wrap">
+<div class="ha-bar">
+<div class="ha-src" role="group" aria-label="Görüntü kaynağı"><button type="button" id="ha-demo" data-src aria-pressed="true">Örnek</button><button type="button" id="ha-cam" data-src aria-pressed="false">Kamera</button><button type="button" id="ha-file-btn" data-src aria-pressed="false">Video yükle</button></div>
+<input type="file" id="ha-file" accept="video/*" hidden>
+<label class="ha-h" for="ha-height">Boyunuz <input type="number" id="ha-height" min="120" max="230" step="1" value="175" inputmode="numeric"> cm</label>
+<p class="ha-status" id="ha-status" role="status" aria-live="polite"></p>
+</div>
+<div class="ha" id="ha">
+<div class="ha-stage"><canvas id="ha-stage" width="960" height="720" role="img" aria-label="Sporcunun görüntüsü ve üzerine çizilen iskelet"></canvas><video id="ha-video" playsinline muted aria-hidden="true"></video>
+<div class="ha-vctl" id="ha-vctl" hidden><button type="button" id="ha-play">Durdur</button><button type="button" id="ha-again">Baştan</button><button type="button" id="ha-slow" aria-pressed="false">0,5×</button><progress id="ha-prog" max="1" value="0" aria-label="Video ilerlemesi"></progress></div></div>
+<aside class="ha-panel" aria-label="Analiz sonuçları">
+<div class="ha-top"><div><h2>DEADLIFT</h2><p id="ha-sub"></p></div><p class="ha-score"><b id="ha-score">–</b><small>/100</small></p></div>
+<ol class="ha-phases" id="ha-phases" aria-label="Hareket evresi"><li>Yerde</li><li>Çekiş</li><li>Kilit</li><li>İniş</li></ol>
+<div class="ha-reps" id="ha-reps"></div>
+<div class="ha-chart-h"><h3>Barın yerden yüksekliği</h3><span id="ha-time"></span></div>
+<canvas id="ha-chart" aria-hidden="true"></canvas>
+<div class="ha-speed" id="ha-speed" data-dir="still"><b id="ha-v">0</b><span class="u">m/s</span><p><span class="ha-tri"></span>anlık bar hızı<br><strong id="ha-dir"></strong></p></div>
+<section class="ha-sec"><header><h3 id="ha-nums-h"></h3></header><dl class="ha-nums" id="ha-nums"><div><dt>Yerde bekleme</dt><dd>–</dd></div><div><dt>Çekiş süresi</dt><dd>–</dd></div><div><dt>En yüksek hız</dt><dd>–</dd></div><div><dt>Ort. kalkış hızı</dt><dd>–</dd></div><div><dt>İniş süresi</dt><dd>–</dd></div><div><dt>Kaldırma boyu</dt><dd>–</dd></div></dl><button type="button" class="ha-next" id="ha-next" aria-label="Sonraki tekrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>
+<section class="ha-sec"><header><h3>Canlı</h3><span id="ha-now"></span></header><ul class="ha-live" id="ha-live"><li><span class="n">1</span><span>Bar eğimi</span><output>–</output></li><li><span class="n">2</span><span>Kalçanın merkezden kayması</span><output>–</output></li><li><span class="n">3</span><span>Omuz eğimi (ayakta duruşa göre)</span><output>–</output></li><li><span class="n">4</span><span>Diz ile ayak genişliği farkı</span><output>–</output></li><li><span class="d"></span><span>Barın yerden yüksekliği</span><output>–</output></li></ul></section>
+<section class="ha-sec"><header><h3 id="ha-checks-h"></h3><span>puanlanır</span></header><ul class="ha-checks" id="ha-checks"></ul></section>
+</aside>
+</div>
+<div class="ha-help">
+<div><h3>Nasıl çekilir</h3><ul><li>Telefonu kalça yüksekliğine, tam karşıya ve sabit koyun.</li><li>3–4 metre geri çekilin: baş, ayaklar ve barın iki ucu kadrajda olsun.</li><li>Boyunuzu girin; santimetre değerleri bu ölçekle hesaplanır.</li><li>Her tekrarda barı yere bırakın. İlk tekrardan önce kısa bir süre ayakta durmak omuz referansını iyileştirir.</li></ul></div>
+<div><h3>Neye bakılır</h3><ul><li><b>Bar eğimi:</b> iki el arasındaki çizginin yataydan sapması.</li><li><b>Kalça:</b> kalça ortasının ayakların ortasından yana kayması.</li><li><b>Omuzlar:</b> omuz çizgisinin ayakta duruşa göre eğilmesi.</li><li><b>Dizler:</b> diz arası ayak bileği arasından dar kalıyorsa dizler içe kaçıyor demektir.</li></ul></div>
+<div><h3>Sınırlar</h3><p>Değerler tek kameradan yapılan tahmindir; bol kıyafet, kötü ışık ve kadrajda başka biri sonuçları bozar. Yandan görünüm gerektiren bar yolu ve sırt açısı ölçülmez. Hareket modeli (MediaPipe Pose) ilk kullanımda Google ve jsDelivr sunucularından indirilir; video yüklenmez.</p></div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap split">
+<div><h2>Kulvar</h2><p>Kürek ve kano üzerine kişisel bir site. İçerik, 2026 tarihli Beach Sprint, olimpik kürek ve sprint kayak rehberlerimden uyarlandı; coastal kürek ve surfski sayfaları World Rowing ve ICF kurallarından derlendi.</p>
+<p>Yarış kurallarında bağlayıcı metin World Rowing ve ICF’nin İngilizce kural kitaplarıdır. Antrenman örneklerini sporcunun yaşına, seviyesine ve sağlığına göre uyarlayın.</p>
+<p><a class="ig-btn" href="https://www.instagram.com/kulvarorg/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram'da takip edin</span><small>@kulvarorg</small></a></p></div>
+<nav aria-label="Alt menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-kurek.html">Coastal kürek</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="araclar.html">Araçlar</a></li><li><a href="index.html#haberler">Haberler</a></li><li><a href="index.html#kaynaklar">Kaynaklar</a></li></ul></nav>
+</div></footer>
+</body>
+</html>

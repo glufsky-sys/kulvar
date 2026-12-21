@@ -28,7 +28,7 @@
 <main id="icerik">
 
 <section class="phead"><div class="wrap"><h1>Araçlar</h1><p>Rehberlerdeki dört formül ve karar tablosu. Değeri kaydırın, sonuç hemen değişir. Hiçbir veri kaydedilmez.</p></div></section>
-<nav class="toc" aria-label="Bu sayfada"><div class="wrap"><ul><li><a href="#deniz">Denize çıkma kararı</a></li><li><a href="#bolgeler">Ergometre bölgeleri</a></li><li><a href="#bindirme">Kürek bindirmesi</a></li><li><a href="#tempo">Kayak temposu</a></li></ul></div></nav>
+<nav class="toc" aria-label="Bu sayfada"><div class="wrap"><ul><li><a href="#deniz">Denize çıkma kararı</a></li><li><a href="#bolgeler">Ergometre bölgeleri</a></li><li><a href="#bindirme">Kürek bindirmesi</a></li><li><a href="#tempo">Kayak temposu</a></li><li><a href="#hareket">Hareket analizi</a></li></ul></div></nav>
 <section class="band" id="deniz"><div class="wrap"><h2>Bugün denize çıkıyor muyuz?</h2><form class="tool" id="hava"><div>
 <div class="field"><label for="ruzgar">Rüzgar (Beaufort)<output id="ruzgar-o" for="ruzgar"></output></label><input type="range" id="ruzgar" min="0" max="9" step="1" value="3"></div><div class="field"><label for="dalga">Kırılan dalga yüksekliği<output id="dalga-o" for="dalga"></output></label><input type="range" id="dalga" min="0" max="2" step="0.1" value="0.3"></div>
 <label class="check"><input type="checkbox" id="simsek"><span>Şimşekle gök gürültüsü arası 30 saniye ya da daha az</span></label><label class="check"><input type="checkbox" id="gorus"><span>Görüş 250 metreden az ya da hava karanlık</span></label><label class="check"><input type="checkbox" id="canli"><span>Denizanası istilası ya da yüksek kirlilik var</span></label></div>
@@ -43,6 +43,8 @@
 
 <section class="band mist" id="tempo"><div class="wrap"><h2>Kayak temposu</h2><form class="tool" id="cekis"><div><p class="lead">100 metredeki çekiş sayınız ve temponuz süreyi verir: 60 × çekiş ÷ tempo.</p><div class="field"><label for="sayi">100 m’deki çekiş sayısı<output id="sayi-o" for="sayi"></output></label><input type="range" id="sayi" min="28" max="50" step="1" value="36"></div><div class="field"><label for="tempo-r">Tempo (çekiş/dk)<output id="tempo-r-o" for="tempo-r"></output></label><input type="range" id="tempo-r" min="60" max="170" step="1" value="105"></div></div>
 <div aria-live="polite"><span class="big" id="yuz"></span><p class="lead" id="yuz-p" style="margin-top:1rem"></p><p class="note">36 çekiş, en iyi 1000 metrecilerin yarış ortasındaki değerine yakındır.</p></div></form></div></section>
+
+<section class="band" id="hareket"><div class="wrap split"><div><h2>Hareket analizi</h2><p class="lead" style="margin-top:1rem">Deadlift’i kameraya kaldırın ya da videosunu yükleyin: bar yüksekliği, bar hızı ve dört teknik kontrol her tekrar için puanlanır. Görüntü cihazınızdan çıkmaz.</p><p><a class="btn" href="hareket-analizi.html">Analizi aç</a></p></div></div></section>
 
 </main>
 <footer><div class="wrap split">
