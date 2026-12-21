@@ -99,3 +99,7 @@
   .ha-panel{overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){.ha-phases li{transition:none}}
+.ha-ex{margin-bottom:.9rem}
+.ha-ex button{font-size:1.05rem;padding:0 1.3rem}
+.ha-ex button[aria-pressed=true]{background:#3fd3f0}
+.ha-help [hidden]{display:none}

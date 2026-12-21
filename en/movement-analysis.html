@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Movement analysis | Kulvar</title>
-<meta name="description" content="Measure your deadlift technique with a camera: bar height, bar speed, bar tilt, hip and knee checks. The analysis runs in your browser.">
+<meta name="description" content="Measure your deadlift, squat and bench press technique with a camera: bar height, bar speed and four technique checks per rep. The analysis runs in your browser.">
 <meta name="theme-color" content="#0b647c">
 <meta property="og:title" content="Movement analysis | Kulvar">
-<meta property="og:description" content="Measure your deadlift technique with a camera: bar height, bar speed, bar tilt, hip and knee checks. The analysis runs in your browser.">
+<meta property="og:description" content="Measure your deadlift, squat and bench press technique with a camera: bar height, bar speed and four technique checks per rep. The analysis runs in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/analiz.css?v=202612212">
+<link rel="stylesheet" href="../assets/analiz.css?v=202612213">
 <script>document.documentElement.className='js'</script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/analiz.js?v=202612212" defer></script>
+<script src="../assets/analiz.js?v=202612213" defer></script>
 </head>
 <body class="tools">
 <a class="skip" href="#icerik">Skip to content</a>
@@ -29,9 +29,10 @@
 </div></header>
 <main id="icerik">
 
-<section class="phead"><div class="wrap"><h1>Movement analysis</h1><p>Film your deadlift from the front or lift in front of the camera: the skeleton, bar height, bar speed and four technique checks are scored for every rep. The analysis runs in your browser and the video is never uploaded.</p></div></section>
+<section class="phead"><div class="wrap"><h1>Movement analysis</h1><p>Film your deadlift, squat or bench press: the skeleton, bar height, bar speed and four technique checks are scored for every rep. The analysis runs in your browser and the video is never uploaded.</p></div></section>
 
-<section class="ha-band" id="analiz" aria-label="Deadlift analysis"><div class="wrap">
+<section class="ha-band" id="analiz" aria-label="Movement analysis"><div class="wrap">
+<div class="ha-src ha-ex" role="group" aria-label="Lift"><button type="button" data-ex="deadlift" aria-pressed="true">Deadlift</button><button type="button" data-ex="squat" aria-pressed="false">Squat</button><button type="button" data-ex="bench" aria-pressed="false">Bench press</button></div>
 <div class="ha-bar">
 <div class="ha-src" role="group" aria-label="Video source"><button type="button" id="ha-demo" data-src aria-pressed="true">Sample</button><button type="button" id="ha-cam" data-src aria-pressed="false">Camera</button><button type="button" id="ha-file-btn" data-src aria-pressed="false">Upload video</button></div>
 <input type="file" id="ha-file" accept="video/*" hidden>
@@ -43,20 +44,20 @@
 <div class="ha-stage"><canvas id="ha-stage" width="960" height="720" role="img" aria-label="The lifter with the detected skeleton drawn on top"></canvas><video id="ha-video" playsinline muted aria-hidden="true"></video>
 <div class="ha-vctl" id="ha-vctl" hidden><button type="button" id="ha-play">Pause</button><button type="button" id="ha-again">Restart</button><button type="button" id="ha-slow" aria-pressed="false">0,5×</button><progress id="ha-prog" max="1" value="0" aria-label="Video progress"></progress></div></div>
 <aside class="ha-panel" aria-label="Analysis results">
-<div class="ha-top"><div><h2>DEADLIFT</h2><p id="ha-sub"></p></div><p class="ha-score"><b id="ha-score">–</b><small>/100</small></p></div>
-<ol class="ha-phases" id="ha-phases" aria-label="Lift phase"><li>Floor</li><li>Pull</li><li>Lockout</li><li>Lower</li></ol>
+<div class="ha-top"><div><h2 id="ha-name">DEADLIFT</h2><p id="ha-sub"></p></div><p class="ha-score"><b id="ha-score">–</b><small>/100</small></p></div>
+<ol class="ha-phases" id="ha-phases" aria-label="Lift phase"><li></li><li></li><li></li><li></li></ol>
 <div class="ha-reps" id="ha-reps"></div>
-<div class="ha-chart-h"><h3>Bar height above the floor</h3><span id="ha-time"></span></div>
+<div class="ha-chart-h"><h3 id="ha-chart-t"></h3><span id="ha-time"></span></div>
 <canvas id="ha-chart" aria-hidden="true"></canvas>
 <div class="ha-speed" id="ha-speed" data-dir="still"><b id="ha-v">0</b><span class="u">m/s</span><p><span class="ha-tri"></span>bar speed now<br><strong id="ha-dir"></strong></p></div>
-<section class="ha-sec"><header><h3 id="ha-nums-h"></h3></header><dl class="ha-nums" id="ha-nums"><div><dt>Still on the floor</dt><dd>–</dd></div><div><dt>Pull time</dt><dd>–</dd></div><div><dt>Peak speed</dt><dd>–</dd></div><div><dt>Avg speed up</dt><dd>–</dd></div><div><dt>Lowering time</dt><dd>–</dd></div><div><dt>Lift height</dt><dd>–</dd></div></dl><button type="button" class="ha-next" id="ha-next" aria-label="Next rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>
-<section class="ha-sec"><header><h3>Live</h3><span id="ha-now"></span></header><ul class="ha-live" id="ha-live"><li><span class="n">1</span><span>Bar tilt</span><output>–</output></li><li><span class="n">2</span><span>Hips off the centre line</span><output>–</output></li><li><span class="n">3</span><span>Shoulder tilt vs standing</span><output>–</output></li><li><span class="n">4</span><span>Knees vs feet width</span><output>–</output></li><li><span class="d"></span><span>Bar above the floor</span><output>–</output></li></ul></section>
+<section class="ha-sec"><header><h3 id="ha-nums-h"></h3></header><dl class="ha-nums" id="ha-nums"><div><dt></dt><dd>–</dd></div><div><dt></dt><dd>–</dd></div><div><dt></dt><dd>–</dd></div><div><dt></dt><dd>–</dd></div><div><dt></dt><dd>–</dd></div><div><dt></dt><dd>–</dd></div></dl><button type="button" class="ha-next" id="ha-next" aria-label="Next rep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></section>
+<section class="ha-sec"><header><h3>Live</h3><span id="ha-now"></span></header><ul class="ha-live" id="ha-live"><li><span class="n">1</span><span></span><output>–</output></li><li><span class="n">2</span><span></span><output>–</output></li><li><span class="n">3</span><span></span><output>–</output></li><li><span class="n">4</span><span></span><output>–</output></li><li><span class="d"></span><span></span><output>–</output></li></ul></section>
 <section class="ha-sec"><header><h3 id="ha-checks-h"></h3><span>scored</span></header><ul class="ha-checks" id="ha-checks"></ul></section>
 </aside>
 </div>
 <div class="ha-help">
-<div><h3>How to film</h3><ul><li>Put the phone at hip height, straight in front of you and still.</li><li>Step back 3–4 metres: head, feet and both ends of the bar must be in the frame.</li><li>Enter your height; the centimetre values are scaled from it.</li><li>Set the bar down on every rep. Standing tall for a moment before the first rep improves the shoulder reference.</li></ul></div>
-<div><h3>What is checked</h3><ul><li><b>Bar tilt:</b> how far the line between the hands is off level.</li><li><b>Hips:</b> how far the middle of the hips shifts sideways from the centre of the feet.</li><li><b>Shoulders:</b> tilt of the shoulder line compared with standing.</li><li><b>Knees:</b> if the knees are narrower than the ankles, they are caving in.</li></ul></div>
+<div><h3>How to film</h3><ul data-for="deadlift squat"><li>Put the phone at hip height, straight in front of you and still.</li><li>Step back 3–4 metres: head, feet and both ends of the bar must be in the frame.</li><li>Enter your height; the centimetre values are scaled from it.</li><li>Stand tall for a moment before the first rep: the height scale and shoulder reference are taken then.</li></ul><ul data-for="bench"><li>Put the phone at the foot end of the bench, at bench height, looking towards the head.</li><li>Both arms, both elbows and both ends of the bar must be in the frame.</li><li>Enter your height; the scale is estimated from your shoulder width.</li><li>A lying body is harder for the model to find; good light and a plain background help.</li></ul></div>
+<div><h3>What is checked</h3><ul data-for="deadlift"><li><b>Bar tilt:</b> how far the line between the hands is off level.</li><li><b>Hips:</b> how far the middle of the hips shifts sideways from the centre of the feet.</li><li><b>Shoulders:</b> tilt of the shoulder line compared with standing.</li><li><b>Knees:</b> if the knees are narrower than the ankles, they are caving in.</li></ul><ul data-for="squat"><li><b>Bar tilt:</b> the bar dipping to one side often means one leg is doing more work.</li><li><b>Hips:</b> how far the hips shift sideways from the centre of the feet on the way down and up.</li><li><b>Knees:</b> if the knees are narrower than the ankles, they are caving in.</li><li><b>Depth:</b> at the bottom the hip joint should reach knee level or below. Seen from the front, this is an estimate.</li></ul><ul data-for="bench"><li><b>Bar tilt:</b> whether both arms press evenly.</li><li><b>Bar centred:</b> how far the middle of the bar is from the middle of the shoulders, i.e. a symmetric grip.</li><li><b>Forearms:</b> with the bar on the chest, each wrist should sit right above its elbow.</li><li><b>Range:</b> on every rep the bar should come down as far as on the deepest rep.</li></ul></div>
 <div><h3>Limits</h3><p>The values are estimates from a single camera; loose clothing, poor light and other people in the frame spoil them. Bar path and back angle need a side view and are not measured. The pose model (MediaPipe Pose) is downloaded from Google and jsDelivr servers the first time; your video is not uploaded.</p></div>
 </div>
 </div></section>

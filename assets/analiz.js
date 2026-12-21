@@ -1,58 +1,114 @@
-/* Kulvar: hareket analizi (deadlift, önden görünüm).
+/* Kulvar: hareket analizi (deadlift, squat, bench press).
    Görüntü cihazdan çıkmaz; iskelet MediaPipe Pose ile tarayıcıda bulunur. */
 (() => {
 'use strict';
 const EN = document.documentElement.lang === 'en';
-const T = EN ? {
-  view: 'front view', rep: (i, n) => `rep ${i} of ${n}`, noRep: 'waiting for the first rep',
-  of: (a, b) => `${a} of ${b} s`, last: a => `last ${a} s`,
-  up: 'bar rising', down: 'bar lowering', still: 'bar still', none: 'no lifter in view',
-  nums: i => i ? `Rep ${i} numbers` : 'Rep numbers',
-  numL: ['Still on the floor', 'Pull time', 'Peak speed', 'Avg speed up', 'Lowering time', 'Lift height'],
-  live: ['Bar tilt', 'Hips off the centre line', 'Shoulder tilt vs standing', 'Knees vs feet width', 'Bar above the floor'],
-  checks: i => i ? `Rep ${i} checks` : 'Rep checks',
-  checkL: ['Bar level in the pull', 'Shoulders level vs standing', 'Hips over the centre line', 'Knees not caving in'],
-  noChecks: 'Checks appear when a rep is finished.',
-  centre: 'centre of the feet', s: 's', repBtn: i => `Rep ${i}`,
+const L2 = (tr, en) => EN ? en : tr;
+const T = {
+  rep: (i, n) => L2(`tekrar ${i} / ${n}`, `rep ${i} of ${n}`), noRep: L2('ilk tekrar bekleniyor', 'waiting for the first rep'),
+  of: (a, b) => L2(`${a} / ${b} sn`, `${a} of ${b} s`), last: a => L2(`son ${a} sn`, `last ${a} s`),
+  up: L2('bar kalkıyor', 'bar rising'), down: L2('bar iniyor', 'bar lowering'), still: L2('bar sabit', 'bar still'), none: L2('sporcu görünmüyor', 'no lifter in view'),
+  nums: i => i ? L2(`Tekrar ${i} değerleri`, `Rep ${i} numbers`) : L2('Tekrar değerleri', 'Rep numbers'),
+  checks: i => i ? L2(`Tekrar ${i} kontrolleri`, `Rep ${i} checks`) : L2('Tekrar kontrolleri', 'Rep checks'),
+  noChecks: L2('Kontroller tekrar bitince çıkar.', 'Checks appear when a rep is finished.'),
+  s: L2('sn', 's'), now: L2('şimdi', 'now'), repBtn: i => L2(`Tekrar ${i}`, `Rep ${i}`),
   st: {
-    demo: 'Sample lift drawn in the browser. Choose Camera or Upload video to analyse your own lift.',
-    loading: 'Loading the pose model (about 10 MB, first time only)…',
-    camera: 'Camera on. Face the camera, feet and head in the frame.',
-    file: 'Analysing the video. It never leaves your device.',
-    ended: 'Video finished. Tap a rep to see its numbers.',
-    camErr: 'Could not open the camera: permission was refused or there is no camera.',
-    modelErr: 'Could not load the pose model. Check your internet connection and try again.',
-    noPerson: 'No lifter in view. Head and feet must both be in the frame.'
+    demo: L2('Tarayıcıda çizilen örnek kaldırış. Kendi kaldırışınız için Kamera ya da Video yükle seçin.', 'Sample lift drawn in the browser. Choose Camera or Upload video to analyse your own lift.'),
+    loading: L2('Hareket modeli yükleniyor (yaklaşık 10 MB, yalnız ilk seferde)…', 'Loading the pose model (about 10 MB, first time only)…'),
+    camera: L2('Kamera açık. Baş, ayaklar ve barın iki ucu kadrajda olsun.', 'Camera on. Keep head, feet and both ends of the bar in the frame.'),
+    file: L2('Video analiz ediliyor. Görüntü cihazınızdan çıkmaz.', 'Analysing the video. It never leaves your device.'),
+    ended: L2('Video bitti. Ayrıntı için bir tekrara dokunun.', 'Video finished. Tap a rep to see its numbers.'),
+    camErr: L2('Kamera açılamadı: izin verilmedi ya da kamera yok.', 'Could not open the camera: permission was refused or there is no camera.'),
+    modelErr: L2('Hareket modeli yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.', 'Could not load the pose model. Check your internet connection and try again.'),
+    noPerson: L2('Sporcu görünmüyor. Bütün beden kadrajda olmalı.', 'No lifter in view. The whole body must be in the frame.')
   },
-  play: 'Play', pause: 'Pause',
-  front: 'Front camera', back: 'Back camera', cam: i => `Camera ${i}`
-} : {
-  view: 'önden görünüm', rep: (i, n) => `tekrar ${i} / ${n}`, noRep: 'ilk tekrar bekleniyor',
-  of: (a, b) => `${a} / ${b} sn`, last: a => `son ${a} sn`,
-  up: 'bar kalkıyor', down: 'bar iniyor', still: 'bar sabit', none: 'sporcu görünmüyor',
-  nums: i => i ? `Tekrar ${i} değerleri` : 'Tekrar değerleri',
-  numL: ['Yerde bekleme', 'Çekiş süresi', 'En yüksek hız', 'Ort. kalkış hızı', 'İniş süresi', 'Kaldırma boyu'],
-  live: ['Bar eğimi', 'Kalçanın merkezden kayması', 'Omuz eğimi (ayakta duruşa göre)', 'Diz ile ayak genişliği farkı', 'Barın yerden yüksekliği'],
-  checks: i => i ? `Tekrar ${i} kontrolleri` : 'Tekrar kontrolleri',
-  checkL: ['Çekişte bar dengesi', 'Omuzlar ayakta duruştaki gibi düz', 'Kalça merkez çizgisinde', 'Dizler içe kaçmıyor'],
-  noChecks: 'Kontroller tekrar bitince çıkar.',
-  centre: 'ayakların ortası', s: 'sn', repBtn: i => `Tekrar ${i}`,
-  st: {
-    demo: 'Tarayıcıda çizilen örnek kaldırış. Kendi kaldırışınız için Kamera ya da Video yükle seçin.',
-    loading: 'Hareket modeli yükleniyor (yaklaşık 10 MB, yalnız ilk seferde)…',
-    camera: 'Kamera açık. Kameraya dönük durun; baş ve ayaklar kadrajda olsun.',
-    file: 'Video analiz ediliyor. Görüntü cihazınızdan çıkmaz.',
-    ended: 'Video bitti. Ayrıntı için bir tekrara dokunun.',
-    camErr: 'Kamera açılamadı: izin verilmedi ya da kamera yok.',
-    modelErr: 'Hareket modeli yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.',
-    noPerson: 'Sporcu görünmüyor. Baş ve ayaklar kadrajda olmalı.'
-  },
-  play: 'Oynat', pause: 'Durdur',
-  front: 'Ön kamera', back: 'Arka kamera', cam: i => `Kamera ${i}`
+  play: L2('Oynat', 'Play'), pause: L2('Durdur', 'Pause'), cam: i => L2(`Kamera ${i}`, `Camera ${i}`)
 };
 const LOC = EN ? 'en-GB' : 'tr-TR';
 const nf = {};
 const fmt = (v, d = 1) => (nf[d] ||= new Intl.NumberFormat(LOC, { minimumFractionDigits: d, maximumFractionDigits: d })).format(Math.abs(v) < Math.pow(10, -d) / 2 ? 0 : v);
+const fmtS = (v, d) => (v > Math.pow(10, -d) / 2 ? '+' : '') + fmt(v, d);
+const lin = (x, good, bad) => x <= good ? 1 : x >= bad ? 0 : 1 - (x - good) / (bad - good);
+const band = (x, ok, warn) => x <= ok ? 'ok' : x <= warn ? 'warn' : 'bad';
+
+/* ---------- hareketler ---------- */
+// mode "up": yerden başlar (deadlift). mode "down": üstten başlar (squat, bench).
+const EX = {
+  deadlift: {
+    name: 'DEADLIFT', view: L2('önden görünüm', 'front view'), mode: 'up', scale: 'upright', ref: 'floor', centre: 'feet',
+    phases: L2(['Yerde', 'Çekiş', 'Kilit', 'İniş'], ['Floor', 'Pull', 'Lockout', 'Lower']),
+    chart: L2('Barın yerden yüksekliği', 'Bar height above the floor'),
+    live: [
+      { l: L2('Bar eğimi', 'Bar tilt'), v: m => m.tilt, f: x => fmt(x, 1) + '°', g: x => band(Math.abs(x), 2, 5) },
+      { l: L2('Kalçanın merkezden kayması', 'Hips off the centre line'), v: m => m.hip, f: x => fmt(x, 1) + ' cm', g: x => band(Math.abs(x), 2.5, 5) },
+      { l: L2('Omuz eğimi (ayakta duruşa göre)', 'Shoulder tilt vs standing'), v: m => m.sh, f: x => fmt(x, 1) + '°', g: x => band(Math.abs(x), 2, 5) },
+      { l: L2('Diz ile ayak genişliği farkı', 'Knees vs feet width'), v: m => m.knee, f: x => fmt(x, 0) + ' cm', g: x => band(-x, 3, 7) },
+      { l: L2('Barın yerden yüksekliği', 'Bar above the floor'), v: m => m.h, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+    ],
+    checks: [
+      { l: L2('Çekişte bar dengesi', 'Bar level in the pull'), v: m => m.tilt, agg: 'abs', f: x => fmt(x, 1) + '°', s: x => lin(x, 1.5, 6) },
+      { l: L2('Omuzlar ayakta duruştaki gibi düz', 'Shoulders level vs standing'), v: m => m.sh, agg: 'abs', f: x => fmt(x, 1) + '°', s: x => lin(x, 2, 7) },
+      { l: L2('Kalça merkez çizgisinde', 'Hips over the centre line'), v: m => m.hip, agg: 'abs', f: x => fmt(x, 1) + ' cm', s: x => lin(x, 2, 7) },
+      { l: L2('Dizler içe kaçmıyor', 'Knees not caving in'), v: m => m.knee, agg: 'min', f: x => fmt(x, 0) + ' cm', s: x => lin(-x, 3, 9) }
+    ],
+    nums: [
+      [L2('Yerde bekleme', 'Still on the floor'), 'floor', 's'], [L2('Çekiş süresi', 'Pull time'), 'pull', 's'],
+      [L2('En yüksek hız', 'Peak speed'), 'peak', 'v'], [L2('Ort. kalkış hızı', 'Avg speed up'), 'avg', 'v'],
+      [L2('İniş süresi', 'Lowering time'), 'lower', 's'], [L2('Kaldırma boyu', 'Lift height'), 'travel', 'cm']
+    ],
+    badges: (L, a) => [[1, a, 0, -28], [2, R(L, 23, 24), 0, 26], [3, Lf(L, 11, 12), 0, -24], [4, R(L, 25, 26), 0, 70]]
+  },
+  squat: {
+    name: 'SQUAT', view: L2('önden görünüm', 'front view'), mode: 'down', scale: 'upright', ref: 'floor', centre: 'feet', travel: 22,
+    phases: L2(['Ayakta', 'İniş', 'Dip', 'Kalkış'], ['Standing', 'Down', 'Bottom', 'Up']),
+    chart: L2('Barın yerden yüksekliği', 'Bar height above the floor'),
+    live: [
+      { l: L2('Bar eğimi', 'Bar tilt'), v: m => m.tilt, f: x => fmt(x, 1) + '°', g: x => band(Math.abs(x), 2, 5) },
+      { l: L2('Kalçanın merkezden kayması', 'Hips off the centre line'), v: m => m.hip, f: x => fmt(x, 1) + ' cm', g: x => band(Math.abs(x), 2.5, 5) },
+      { l: L2('Diz ile ayak genişliği farkı', 'Knees vs feet width'), v: m => m.knee, f: x => fmt(x, 0) + ' cm', g: x => band(-x, 3, 7) },
+      { l: L2('Kalçanın dizden yüksekliği', 'Hips above the knees'), v: m => m.depth, f: x => fmtS(x, 0) + ' cm', g: () => '' },
+      { l: L2('Barın yerden yüksekliği', 'Bar above the floor'), v: m => m.h, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+    ],
+    checks: [
+      { l: L2('Bar dengesi', 'Bar level'), v: m => m.tilt, agg: 'abs', f: x => fmt(x, 1) + '°', s: x => lin(x, 1.5, 6) },
+      { l: L2('Kalça merkez çizgisinde', 'Hips over the centre line'), v: m => m.hip, agg: 'abs', f: x => fmt(x, 1) + ' cm', s: x => lin(x, 2, 7) },
+      { l: L2('Dizler içe kaçmıyor (alt yarıda)', 'Knees not caving in (lower half)'), v: m => m.knee, agg: 'min', when: m => m.depth < 20, f: x => fmt(x, 0) + ' cm', s: x => lin(-x, 3, 9) },
+      { l: L2('Paralele iniş (kalça diz hizasında)', 'Depth (hips down to the knees)'), v: m => m.depth, agg: 'min', f: x => fmtS(x, 0) + ' cm', s: x => lin(x, 0, 12) }
+    ],
+    nums: [
+      [L2('İniş süresi', 'Lowering time'), 'down', 's'], [L2('Dipte kalış', 'Time at the bottom'), 'bottom', 's'],
+      [L2('Kalkış süresi', 'Time up'), 'up', 's'], [L2('En yüksek kalkış hızı', 'Peak speed up'), 'peak', 'v'],
+      [L2('Ort. kalkış hızı', 'Avg speed up'), 'avg', 'v'], [L2('Derinlik (kalça – diz)', 'Depth (hips – knees)'), 'depth', 'cm+']
+    ],
+    badges: (L, a) => [[1, a, 0, -28], [2, R(L, 23, 24), 0, 26], [3, R(L, 25, 26), 0, 70], [4, Lf(L, 25, 26), 0, -70]]
+  },
+  bench: {
+    name: 'BENCH PRESS', view: L2('ayak ucundan görünüm', 'view from the feet'), mode: 'down', scale: 'shoulders', ref: 'torso', centre: 'torso', travel: 15,
+    phases: L2(['Kilit', 'İniş', 'Göğüste', 'İtiş'], ['Lockout', 'Down', 'On chest', 'Press']),
+    chart: L2('Barın en alt noktadan yüksekliği', 'Bar height above its lowest point'),
+    live: [
+      { l: L2('Bar eğimi', 'Bar tilt'), v: m => m.tilt, f: x => fmt(x, 1) + '°', g: x => band(Math.abs(x), 2, 5) },
+      { l: L2('Barın gövde ortasından kayması', 'Bar off the body centre'), v: m => m.barOff, f: x => fmt(x, 1) + ' cm', g: x => band(Math.abs(x), 2.5, 5) },
+      { l: L2('Ön kolun dikten sapması', 'Forearm off vertical'), v: m => m.fore, f: x => fmt(x, 0) + ' cm', g: x => band(x, 4, 8) },
+      { l: L2('Tutuş genişliği (omuz genişliğine göre)', 'Grip width vs shoulder width'), v: m => m.grip, f: x => fmt(x, 1) + '×', g: () => '' },
+      { l: L2('Barın en alt noktadan yüksekliği', 'Bar above its lowest point'), v: m => m.hRel, f: x => fmt(x, 0) + ' cm', g: () => 'h' }
+    ],
+    checks: [
+      { l: L2('Bar dengesi', 'Bar level'), v: m => m.tilt, agg: 'abs', f: x => fmt(x, 1) + '°', s: x => lin(x, 1.5, 6) },
+      { l: L2('Bar gövdenin ortasında', 'Bar centred on the body'), v: m => m.barOff, agg: 'abs', f: x => fmt(x, 1) + ' cm', s: x => lin(x, 2, 7) },
+      { l: L2('Altta ön kollar dik', 'Forearms vertical at the bottom'), v: m => m.fore, agg: 'max', when: (m, st) => st === 'bottom', f: x => fmt(x, 0) + ' cm', s: x => lin(x, 4, 12) },
+      { l: L2('Göğse kadar iniş', 'Bar down to the chest'), end: (c, S) => c.hBot - S.hMin, f: x => fmt(x, 0) + ' cm', s: x => lin(x, 2, 8) }
+    ],
+    nums: [
+      [L2('İniş süresi', 'Lowering time'), 'down', 's'], [L2('Göğüste bekleme', 'Pause on the chest'), 'bottom', 's'],
+      [L2('İtiş süresi', 'Press time'), 'up', 's'], [L2('En yüksek hız', 'Peak speed'), 'peak', 'v'],
+      [L2('Ort. itiş hızı', 'Avg press speed'), 'avg', 'v'], [L2('Bar yolu', 'Bar travel'), 'travel', 'cm']
+    ],
+    badges: (L, a, b) => [[1, a, 0, -28], [2, { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) }, 0, 0, -30], [3, R(L, 13, 14), 0, 70], [4, Lf(L, 13, 14), 0, -70]]
+  }
+};
+const R = (L, i, j) => L[i].x < L[j].x ? L[j] : L[i];
+const Lf = (L, i, j) => L[i].x < L[j].x ? L[i] : L[j];
 
 const $ = s => document.querySelector(s);
 const root = $('#ha');
@@ -61,21 +117,22 @@ const cv = $('#ha-stage'), cx = cv.getContext('2d');
 const chart = $('#ha-chart'), gx = chart.getContext('2d');
 const video = $('#ha-video');
 const statusEl = $('#ha-status');
-const C = { lime: '#c8f03c', cyan: '#3fd3f0', pink: '#ff4f8b', amber: '#ffb238', red: '#ff5a4f', ink: '#0a1c27' };
+const C = { lime: '#c8f03c', cyan: '#3fd3f0', pink: '#ff4f8b', ink: '#0a1c27' };
+
+let exKey = EX[location.hash.slice(1)] ? location.hash.slice(1) : 'deadlift';
+let ex = EX[exKey];
 
 /* ---------- durum ---------- */
-let S;
+let S, tileKey = null, checkKey = null;
 function reset() {
-  S = { reps: [], cur: null, state: 'setup', hMin: Infinity, sm: null, hs: null, v: 0, lastT: null,
-        ref: null, base: null, m: null, samples: [], sel: null, floorStart: null, seenAt: -1 };
+  S = { reps: [], cur: null, state: 'setup', hMin: Infinity, hMax: -Infinity, sm: null, hs: null, v: 0, lastT: null,
+        ref: null, base: null, m: null, samples: [], sel: null, floorStart: null, topStart: null, seenAt: -1 };
   tileKey = checkKey = null;
 }
-let tileKey = null, checkKey = null;
 reset();
 
 let source = 'demo', heightCm = 175, mirror = false, stream = null, landmarker = null, loading = null;
-let demoT0 = performance.now(), camT0 = 0, lastVT = -1;
-
+let demoT0 = null, camT0 = 0, lastVT = -1;
 function setStatus(k) { statusEl.textContent = T.st[k] || ''; statusEl.dataset.k = k; }
 
 /* ---------- ölçüm ---------- */
@@ -87,167 +144,235 @@ function analyse(lm, t, W, H) {
   if (!S.sm || dt > 0.6) S.sm = lm.map(p => ({ x: fx(p), y: p.y * H }));
   else lm.forEach((p, i) => { const q = S.sm[i]; q.x += (fx(p) - q.x) * 0.6; q.y += (p.y * H - q.y) * 0.6; });
   const L = S.sm;
+  const my = (i, j) => (L[i].y + L[j].y) / 2, mx = (i, j) => (L[i].x + L[j].x) / 2;
   const floorY = Math.max(L[29].y, L[30].y, L[31].y, L[32].y);
-  // ölçek: ayakta duruşta burun–yer mesafesi boyun ~%91,5'i. Ayakta duruş, uyluğun dik
-  // görünmesinden anlaşılır; o güne kadar omuz genişliği (~boyun %23'ü) kullanılır.
-  const my = (i, j) => (L[i].y + L[j].y) / 2;
-  const upright = my(25, 26) - my(23, 24) > 0.85 * (my(27, 28) - my(25, 26));
-  const bodyPx = floorY - L[0].y;
-  if (upright) S.ref = S.ref == null ? bodyPx : Math.max(bodyPx, S.ref + (bodyPx - S.ref) * 0.01);
-  const k = S.ref ? heightCm * 0.915 / S.ref : heightCm * 0.23 / Math.max(1, Math.abs(L[11].x - L[12].x));
-
+  const shPx = Math.max(1, Math.abs(L[11].x - L[12].x));
+  // ölçek. Ayakta: burun–yer mesafesi boyun ~%91,5'i (uyluk dik görününce ölçülür).
+  // Yatarak (bench) ya da ayakta duruş görülmeden önce: omuz genişliği boyun ~%23'ü.
+  let k;
+  if (ex.scale === 'upright') {
+    const upright = my(25, 26) - my(23, 24) > 0.85 * (my(27, 28) - my(25, 26));
+    const bodyPx = floorY - L[0].y;
+    if (upright) S.ref = S.ref == null ? bodyPx : Math.max(bodyPx, S.ref + (bodyPx - S.ref) * 0.01);
+    k = S.ref ? heightCm * 0.915 / S.ref : heightCm * 0.23 / shPx;
+  } else {
+    S.ref = S.ref == null ? shPx : S.ref + (shPx - S.ref) * 0.05;
+    k = heightCm * 0.23 / S.ref;
+  }
   const ang = (i, j) => { const [a, b] = L[i].x < L[j].x ? [L[i], L[j]] : [L[j], L[i]]; return Math.atan2(a.y - b.y, b.x - a.x) * 180 / Math.PI; };
-  const tilt = ang(15, 16);
+  const barY = my(15, 16), feetX = mx(27, 28), shX = mx(11, 12);
   const shRaw = ang(11, 12);
-  const feetX = (L[27].x + L[28].x) / 2;
-  const hip = ((L[23].x + L[24].x) / 2 - feetX) * k;
-  const knee = (Math.abs(L[25].x - L[26].x) - Math.abs(L[27].x - L[28].x)) * k;
-  const h = (floorY - (L[15].y + L[16].y) / 2) * k;
-
+  const m = {
+    tilt: ang(15, 16), hip: (mx(23, 24) - feetX) * k,
+    knee: (Math.abs(L[25].x - L[26].x) - Math.abs(L[27].x - L[28].x)) * k,
+    depth: (my(25, 26) - my(23, 24)) * k,
+    barOff: (mx(15, 16) - shX) * k,
+    fore: Math.max(Math.abs(L[15].x - L[13].x), Math.abs(L[16].x - L[14].x)) * k,
+    grip: Math.abs(L[15].x - L[16].x) / shPx,
+    sh: S.base == null ? shRaw : shRaw - S.base, k, feetX, floorY, shX
+  };
+  const h = (ex.ref === 'torso' ? my(11, 12) - barY : floorY - barY) * k;
   const prev = S.hs;
   S.hs = prev == null || dt > 0.6 ? h : prev + (h - prev) * 0.45;
   if (prev != null && dt > 0 && dt <= 0.6) S.v += ((S.hs - prev) / 100 / dt - S.v) * 0.4; else S.v = 0;
-  const hs = S.hs, v = S.v;
+  const hs = S.hs;
   if (hs < S.hMin) { if (S.state === 'floor' && S.hMin - hs > 3) S.floorStart = t; S.hMin = hs; }
-  const sh = S.base == null ? shRaw : shRaw - S.base;
-  S.m = { tilt, sh, hip, knee, h: hs, v, k, feetX, floorY };
-
-  const low = S.hMin + 6;
+  if (hs > S.hMax) { if (S.state === 'top' && hs - S.hMax > 3) S.topStart = t; S.hMax = hs; }
+  m.h = hs; m.v = S.v; m.hRel = hs - S.hMin;
+  S.m = m;
+  if (ex.mode === 'up') stepUp(t); else stepDown(t);
+  // omuz eğimi referansı: ayakta duruş
+  const standing = ex.mode === 'up' ? (S.state === 'lockout' || (S.state === 'setup' && hs > S.hMin + 30)) : (S.state === 'top' || S.state === 'setup');
+  if (standing) S.base = S.base == null ? shRaw : S.base + (shRaw - S.base) * 0.1;
+  S.samples.push({ t, h: hs, v: S.v });
+  if (source === 'camera') while (S.samples.length && S.samples[0].t < t - 40) S.samples.shift();
+}
+function stepUp(t) {
+  const hs = S.hs, v = S.v, low = S.hMin + 6;
   switch (S.state) {
-    case 'setup':
-      if (hs < low && Math.abs(v) < 0.05) { S.state = 'floor'; S.floorStart = t; }
-      break;
-    case 'floor':
-      if (v > 0.08 && hs > S.hMin + 3) startRep(t);
-      break;
+    case 'setup': if (hs < low && Math.abs(v) < 0.05) { S.state = 'floor'; S.floorStart = t; } break;
+    case 'floor': if (v > 0.08 && hs > S.hMin + 3) startRep(t, 'pull'); break;
     case 'pull':
       track();
       if (hs > S.hMin + 25 && v < 0.05) { S.state = 'lockout'; S.cur.lockAt = t; }
       else if (v < -0.1 && hs < S.hMin + 20) { S.cur = null; S.state = 'floor'; S.floorStart = t; }
       break;
-    case 'lockout':
-      track();
-      if (v < -0.08) { S.state = 'lower'; S.cur.lowerAt = t; }
-      break;
+    case 'lockout': track(); if (v < -0.08) { S.state = 'lower'; S.cur.lowerAt = t; } break;
     case 'lower':
       if (hs < low) { endRep(t); S.state = 'floor'; S.floorStart = t; }
-      else if (v > 0.1 && hs < S.hMin + 15) { endRep(t); S.floorStart = t; startRep(t); }
+      else if (v > 0.1 && hs < S.hMin + 15) { endRep(t); S.floorStart = t; startRep(t, 'pull'); }
       break;
   }
-  // omuz eğimi için referans: ayakta (kilit) duruş
-  if (S.state === 'lockout' || (S.state === 'setup' && hs > S.hMin + 30)) S.base = S.base == null ? shRaw : S.base + (shRaw - S.base) * 0.1;
-
-  S.samples.push({ t, h: hs, v });
-  if (source === 'camera') while (S.samples.length && S.samples[0].t < t - 40) S.samples.shift();
 }
-function startRep(t) {
-  S.cur = { n: S.reps.length + 1, floorStart: S.floorStart ?? t, start: t, lockAt: null, lowerAt: null, end: null,
-            peakV: 0, h0: S.hs, h1: S.hs, tilt: 0, sh: 0, hip: 0, knee: 0 };
-  S.state = 'pull';
+function stepDown(t) {
+  const hs = S.hs, v = S.v, top = S.hMax - 8, deep = S.hMax - ex.travel;
+  switch (S.state) {
+    case 'setup': if (hs > top && Math.abs(v) < 0.05) { S.state = 'top'; S.topStart = t; } break;
+    case 'top': if (v < -0.08 && hs < S.hMax - 3) startRep(t, 'down'); break;
+    case 'down':
+      track();
+      if (hs < deep && v > -0.03) { S.state = 'bottom'; S.cur.bottomAt = t; }
+      else if (v > 0.1 && hs > deep) { S.cur = null; S.state = 'top'; S.topStart = t; }
+      break;
+    case 'bottom': track(); if (v > 0.08) { S.state = 'up'; S.cur.upAt = t; } break;
+    case 'up':
+      track();
+      if (hs > top && v < 0.05) { endRep(t); S.state = 'top'; S.topStart = t; }
+      else if (v < -0.1 && hs < deep) { S.state = 'bottom'; }
+      break;
+  }
+}
+function startRep(t, st) {
+  S.cur = { n: S.reps.length + 1, rest: t - ((ex.mode === 'up' ? S.floorStart : S.topStart) ?? t), start: t,
+            lockAt: null, lowerAt: null, bottomAt: null, upAt: null, end: null,
+            peakV: 0, h0: S.hs, h1: S.hs, hBot: S.hs, acc: ex.checks.map(() => null) };
+  S.state = st;
 }
 function track() {
   const c = S.cur, m = S.m;
-  c.peakV = Math.max(c.peakV, m.v); c.h1 = Math.max(c.h1, m.h);
-  c.tilt = Math.max(c.tilt, Math.abs(m.tilt)); c.sh = Math.max(c.sh, Math.abs(m.sh));
-  c.hip = Math.max(c.hip, Math.abs(m.hip)); c.knee = Math.min(c.knee, m.knee);
+  if (S.state === 'pull' || S.state === 'up') c.peakV = Math.max(c.peakV, m.v);
+  c.h1 = Math.max(c.h1, m.h); c.hBot = Math.min(c.hBot, m.h);
+  ex.checks.forEach((ck, j) => {
+    if (!ck.v || (ck.when && !ck.when(m, S.state))) return;
+    const x = ck.v(m), a = c.acc[j];
+    c.acc[j] = ck.agg === 'abs' ? Math.max(a ?? 0, Math.abs(x)) : ck.agg === 'min' ? Math.min(a ?? Infinity, x) : Math.max(a ?? -Infinity, x);
+  });
 }
-const lin = (x, good, bad) => x <= good ? 1 : x >= bad ? 0 : 1 - (x - good) / (bad - good);
 function endRep(t) {
   const c = S.cur; if (!c) return;
-  c.end = t;
-  c.scores = [lin(c.tilt, 1.5, 6), lin(c.sh, 2, 7), lin(c.hip, 2, 7), lin(-c.knee, 3, 9)];
-  c.score = Math.round(c.scores.reduce((a, b) => a + b, 0) / 4 * 100);
+  c.end = t; c.hEnd = S.hs;
+  c.vals = ex.checks.map((ck, j) => ck.end ? ck.end(c, S) : (c.acc[j] ?? 0));
+  c.scores = ex.checks.map((ck, j) => ck.s(c.vals[j]));
+  c.score = Math.round(c.scores.reduce((a, b) => a + b, 0) / c.scores.length * 100);
   S.reps.push(c); S.cur = null;
 }
 function repNums(c, now) {
-  const pullEnd = c.lockAt ?? (c.end ? null : now);
-  return {
-    floor: c.start - c.floorStart,
-    pull: c.lockAt ? c.lockAt - c.start : null,
-    peak: c.peakV,
+  if (ex.mode === 'up') return {
+    floor: c.rest, pull: c.lockAt ? c.lockAt - c.start : null, peak: c.peakV,
     avg: c.lockAt ? (c.h1 - c.h0) / 100 / (c.lockAt - c.start) : null,
-    lower: c.lowerAt ? (c.end ?? now) - c.lowerAt : null,
-    height: c.h1 - c.h0,
-    _live: pullEnd
+    lower: c.lowerAt ? (c.end ?? now) - c.lowerAt : null, travel: c.h1 - c.h0
+  };
+  return {
+    down: (c.bottomAt ?? (c.end ? null : now)) - c.start,
+    bottom: c.bottomAt ? (c.upAt ?? (c.end ?? now)) - c.bottomAt : null,
+    up: c.upAt ? (c.end ?? now) - c.upAt : null,
+    peak: c.upAt ? c.peakV : null,
+    avg: c.end && c.upAt ? (c.hEnd - c.hBot) / 100 / (c.end - c.upAt) : null,
+    travel: c.h0 - c.hBot,
+    depth: exKey === 'squat' ? c.acc[3] : null
   };
 }
 
-/* ---------- örnek kaldırış ---------- */
-const DEMO = { dur: 33, start: 1.2, cycle: 6.5, reps: 4, W: 960, H: 720, s: 2.85, floor: 690 };
+/* ---------- örnek kaldırışlar ---------- */
 const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const DEMO = {
+  W: 960, H: 720, s: 2.85, floor: 690,
+  deadlift: { dur: 33, lead: 1.2, reps: 4, segs: [[1.5, 0, 0], [0.8, 0, 1], [1.1, 1, 1], [1.6, 1, 0], [1.5, 0, 0]] },
+  squat:    { dur: 24, lead: 1.5, reps: 4, segs: [[1.4, 0, 1], [0.3, 1, 1], [1.0, 1, 0], [1.8, 0, 0]] },
+  bench:    { dur: 22, lead: 1.5, reps: 4, segs: [[1.3, 0, 1], [0.5, 1, 1], [0.9, 1, 0], [1.5, 0, 0]] }
+};
 function demoP(t) {
-  const l = t - DEMO.start, r = Math.floor(l / DEMO.cycle);
-  if (l < 0 || r >= DEMO.reps) return [0, -1];
-  const u = l - r * DEMO.cycle;
-  if (u < 1.5) return [0, r];
-  if (u < 2.3) return [ease((u - 1.5) / 0.8), r];
-  if (u < 3.4) return [1, r];
-  if (u < 5.0) return [1 - ease((u - 3.4) / 1.6), r];
+  const d = DEMO[exKey], cyc = d.segs.reduce((a, s) => a + s[0], 0);
+  const l = t - d.lead, r = Math.floor(l / cyc);
+  if (l < 0 || r >= d.reps) return [0, -1];
+  let u = l - r * cyc;
+  for (const [len, a, b] of d.segs) { if (u < len) return [a + (b - a) * ease(u / len), r]; u -= len; }
   return [0, r];
 }
 function demoPose(t) {
   const [p, r] = demoP(t);
-  const kp = ease(Math.min(1, p * 1.6)), f = Math.sin(Math.PI * Math.min(1, p * 1.25));
-  const L = (a, b, q) => a + (b - a) * q;
   const n = (i, a = 0.35) => Math.sin(t * 11.3 + i * 1.7) * a + Math.sin(t * 5.1 + i * 3.1) * a * 0.6;
-  const tilt = r === 1 ? 4.5 * f : 0.3 * f;           // 2. tekrarda bar bir yana yatar
-  const cave = r === 2 ? 7 * f : 0;                   // 3. tekrarda dizler içe kaçar
-  const shift = r === 3 ? 4.5 * f : 0;                // 4. tekrarda kalça yana kayar
-  const shT = r === 3 ? 3.2 * f : 0;
-  const hy = L(62, 92, p), sy = L(86, 142, p), ny = L(100, 160, p), wy = L(22.5, 80, p), ey = L(54, 111, p);
+  const Lp = (a, b, q) => a + (b - a) * q;
   const pts = {};
   const set = (i, x, y) => { pts[i] = [x + n(i), y + n(i + 40)]; };
-  const side = (iL, iR, dx, y, dyL = 0, cx0 = 0) => { set(iL, cx0 + dx, y + dyL); set(iR, cx0 - dx, y - dyL); };
-  set(0, shift * 0.6, ny);
-  side(2, 5, 3.2, ny + 3.5); side(1, 4, 2.2, ny + 3.6); side(3, 6, 4.4, ny + 3.4);
-  side(7, 8, 7.5, ny + 1.5); side(9, 10, 2.5, ny - 4);
-  const bw = 24, dTilt = Math.tan(tilt * Math.PI / 180) * bw;
-  side(11, 12, 20, sy, Math.tan(shT * Math.PI / 180) * 20, shift * 0.5);
-  side(13, 14, 24, ey, dTilt * 0.6, shift * 0.2);
-  side(15, 16, bw, wy, dTilt);
-  side(17, 18, bw + 1, wy - 3, dTilt); side(19, 20, bw + 0.5, wy - 4, dTilt); side(21, 22, bw - 1.5, wy - 2.5, dTilt);
-  side(23, 24, 10, hy, 0, shift);
-  side(25, 26, 16 + 2 * (1 - kp) - cave, L(47, 50, kp), 0, shift * 0.25);
-  side(27, 28, 14, 8); side(29, 30, 14, 2); side(31, 32, 17.5, 1);
+  const side = (iL, iR, dx, y, dyL = 0, x0 = 0) => { set(iL, x0 + dx, y + dyL); set(iR, x0 - dx, y - dyL); };
+  const tiltY = (deg, half) => Math.tan(deg * Math.PI / 180) * half;
+  const head = (ny, sh = 0, sc = 1) => {
+    set(0, sh, ny);
+    side(2, 5, 3.2 * sc, ny + 3.5 * sc, 0, sh); side(1, 4, 2.2 * sc, ny + 3.6 * sc, 0, sh); side(3, 6, 4.4 * sc, ny + 3.4 * sc, 0, sh);
+    side(7, 8, 7.5 * sc, ny + 1.5 * sc, 0, sh); side(9, 10, 2.5 * sc, ny - 4 * sc, 0, sh);
+  };
+  const hands = (bw, wy, dT, x0 = 0) => { side(17, 18, bw + 1, wy - 3, dT, x0); side(19, 20, bw + 0.5, wy - 4, dT, x0); side(21, 22, bw - 1.5, wy - 2.5, dT, x0); };
+  if (exKey === 'deadlift') {
+    const kp = ease(Math.min(1, p * 1.6)), f = Math.sin(Math.PI * Math.min(1, p * 1.25));
+    const tilt = r === 1 ? 4.5 * f : 0.3 * f, cave = r === 2 ? 7 * f : 0, shift = r === 3 ? 4.5 * f : 0, shT = r === 3 ? 3.2 * f : 0;
+    const hy = Lp(62, 92, p), sy = Lp(86, 142, p), ny = Lp(100, 160, p), wy = Lp(22.5, 80, p), ey = Lp(54, 111, p);
+    const bw = 24, dT = tiltY(tilt, bw);
+    head(ny, shift * 0.6);
+    side(11, 12, 20, sy, tiltY(shT, 20), shift * 0.5);
+    side(13, 14, 24, ey, dT * 0.6, shift * 0.2);
+    side(15, 16, bw, wy, dT); hands(bw, wy, dT);
+    side(23, 24, 10, hy, 0, shift);
+    side(25, 26, 16 + 2 * (1 - kp) - cave, Lp(47, 50, kp), 0, shift * 0.25);
+    side(27, 28, 14, 8); side(29, 30, 14, 2); side(31, 32, 17.5, 1);
+  } else if (exKey === 'squat') {
+    const q = p;
+    const tilt = r === 2 ? 4 * q : 0.3 * q, cave = r === 1 ? 7 * q : 0, shift = r === 2 ? 4.5 * q : 0;
+    const hy = Lp(92, r === 3 ? 59 : 45, q), sy = Lp(142, r === 3 ? 108 : 100, q);
+    const bw = 32, dT = tiltY(tilt, bw);
+    head(sy + 18, shift * 0.4);
+    side(11, 12, 20, sy, dT * 0.6, shift * 0.4);
+    side(13, 14, 30, sy - 14, dT * 0.6, shift * 0.4);
+    side(15, 16, bw, sy + 3, dT, shift * 0.4); hands(bw, sy + 3, dT, shift * 0.4);
+    side(23, 24, 10 + 3 * q, hy, 0, shift);
+    side(25, 26, 16 + 5 * q - cave, Lp(50, 46, q), 0, shift * 0.3);
+    side(27, 28, 17, 8); side(29, 30, 17, 2); side(31, 32, 21, 1);
+  } else {
+    // bench: kamera sehpanın ayak ucunda; görüntüde "yukarı" tavana doğrudur
+    const q = p, shY = 95;
+    const tilt = r === 1 ? 4 * Math.sin(Math.PI * q) + 1.5 * q : 0.3 * q, shift = r === 2 ? 5 * q : 0;
+    const flare = r === 3 ? 9 : 0, hb = Lp(52, r === 3 ? 14 : 8, q);
+    const bw = 42, dT = tiltY(tilt, bw);
+    head(shY + 9, 0, 0.8);
+    side(11, 12, 20, shY);
+    side(13, 14, Lp(31, 44 + flare, q), shY + Lp(26, -4, q), dT * 0.5, shift * 0.5);
+    side(15, 16, bw, shY + hb, dT, shift); hands(bw, shY + hb, dT, shift);
+    side(23, 24, 12, 42); side(25, 26, 27, 24); side(27, 28, 38, 6); side(29, 30, 37, 3); side(31, 32, 41, 0);
+  }
   return Array.from({ length: 33 }, (_, i) => ({
     x: (DEMO.W / 2 + pts[i][0] * DEMO.s) / DEMO.W, y: (DEMO.floor - pts[i][1] * DEMO.s) / DEMO.H, visibility: 1 }));
 }
 function drawDemo(lm) {
-  const W = DEMO.W, H = DEMO.H, s = DEMO.s;
+  const W = DEMO.W, H = DEMO.H, s = DEMO.s, lying = exKey === 'bench';
   const g = cx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#26343c'); g.addColorStop(0.62, '#3a4a52'); g.addColorStop(0.63, '#59636a'); g.addColorStop(1, '#2b3237');
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-  // salon: duvar panoları ve kafes
   cx.fillStyle = 'rgba(255,255,255,.05)';
   for (let x = 30; x < W; x += 150) cx.fillRect(x, 70, 110, 200);
-  cx.strokeStyle = 'rgba(15,22,27,.55)'; cx.lineWidth = 9;
-  [[70, 120, 70, 600], [170, 120, 170, 600], [790, 120, 790, 600], [890, 120, 890, 600], [60, 140, 180, 140], [780, 140, 900, 140]]
-    .forEach(([a, b, c, d]) => { cx.beginPath(); cx.moveTo(a, b); cx.lineTo(c, d); cx.stroke(); });
-  cx.fillStyle = 'rgba(0,0,0,.28)'; cx.beginPath(); cx.ellipse(W / 2, DEMO.floor + 4, 150, 14, 0, 0, 7); cx.fill();
+  const line = (a, b, c, d, w, col) => { cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(c, d); cx.stroke(); };
+  const Y = y => DEMO.floor - y * s, X = x => W / 2 + x * s;
+  if (lying) {
+    // sehpa ve sehpanın baş ucundaki dikmeler
+    [-62, 62].forEach(x => { line(X(x), Y(60), X(x), Y(175), 12, '#14191d'); line(X(x), Y(150), X(x) - Math.sign(x) * 14, Y(150), 8, '#14191d'); });
+    cx.fillStyle = '#121619'; cx.beginPath();
+    cx.moveTo(X(-26), Y(-4)); cx.lineTo(X(26), Y(-4)); cx.lineTo(X(17), Y(100)); cx.lineTo(X(-17), Y(100)); cx.closePath(); cx.fill();
+    cx.fillStyle = '#7a2d2d'; cx.beginPath();
+    cx.moveTo(X(-22), Y(10)); cx.lineTo(X(22), Y(10)); cx.lineTo(X(15), Y(102)); cx.lineTo(X(-15), Y(102)); cx.closePath(); cx.fill();
+  } else {
+    [[70, 120, 70, 600], [170, 120, 170, 600], [790, 120, 790, 600], [890, 120, 890, 600], [60, 140, 180, 140], [780, 140, 900, 140]]
+      .forEach(([a, b, c, d]) => line(a, b, c, d, 9, 'rgba(15,22,27,.55)'));
+    cx.fillStyle = 'rgba(0,0,0,.28)'; cx.beginPath(); cx.ellipse(W / 2, DEMO.floor + 4, 150, 14, 0, 0, 7); cx.fill();
+  }
   const P = i => [lm[i].x * W, lm[i].y * H];
-  const limb = (a, b, w, col) => { cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(...P(a)); cx.lineTo(...P(b)); cx.stroke(); };
-  const body = '#15191c', body2 = '#22282c', skin = '#b88c72';
-  // bacaklar ve ayakkabılar
-  [[23, 25], [25, 27], [24, 26], [26, 28]].forEach(([a, b]) => limb(a, b, 15 * s * 0.42 * 2, body));
-  [[29, 31], [30, 32]].forEach(([a, b]) => limb(a, b, 18, '#c0392b'));
-  limb(27, 29, 16, '#c0392b'); limb(28, 30, 16, '#c0392b');
-  // gövde
+  const limb = (a, b, w, col) => { const [x1, y1] = P(a), [x2, y2] = P(b); line(x1, y1, x2, y2, w, col); };
+  const body = '#15191c', body2 = '#22282c', skin = '#b88c72', shoe = '#c0392b';
+  [[23, 25], [25, 27], [24, 26], [26, 28]].forEach(([a, b]) => limb(a, b, 36, body));
+  limb(27, 29, 16, shoe); limb(28, 30, 16, shoe); limb(29, 31, 18, shoe); limb(30, 32, 18, shoe);
   cx.fillStyle = body2; cx.beginPath();
   const [s1, s2, h2, h1] = [P(11), P(12), P(24), P(23)];
   cx.moveTo(s1[0] + 8, s1[1] - 4); cx.lineTo(s2[0] - 8, s2[1] - 4); cx.lineTo(h2[0] - 14, h2[1] + 10); cx.lineTo(h1[0] + 14, h1[1] + 10); cx.closePath(); cx.fill();
-  // kollar
+  const [nx, ny] = P(0), hs = lying ? 0.8 : 1;
+  cx.fillStyle = skin; cx.beginPath(); cx.ellipse(nx, ny - 8 * hs, 30 * hs, 38 * hs, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#3b2a20'; cx.beginPath(); cx.ellipse(nx, ny - 30 * hs, 31 * hs, 20 * hs, 0, Math.PI, 0); cx.fill();
   [[11, 13], [13, 15], [12, 14], [14, 16]].forEach(([a, b], i) => limb(a, b, i % 2 ? 22 : 28, i % 2 ? skin : body2));
-  // baş
-  const [nx, ny] = P(0); cx.fillStyle = skin; cx.beginPath(); cx.ellipse(nx, ny - 8, 30, 38, 0, 0, 7); cx.fill();
-  cx.fillStyle = '#3b2a20'; cx.beginPath(); cx.ellipse(nx, ny - 30, 31, 20, 0, Math.PI, 0); cx.fill();
   // bar ve plakalar
   const [lx, ly] = P(15), [rx, ry] = P(16), mx = (lx + rx) / 2, my = (ly + ry) / 2;
-  const a = Math.atan2(ly - ry, lx - rx);
-  cx.save(); cx.translate(mx, my); cx.rotate(a);
+  cx.save(); cx.translate(mx, my); cx.rotate(Math.atan2(ly - ry, lx - rx));
   cx.fillStyle = '#9aa3a8'; cx.fillRect(-110 * s, -3, 220 * s, 6);
   for (const sg of [-1, 1]) {
-    cx.fillStyle = '#111'; cx.fillRect(sg * 88 * s - (sg < 0 ? 9 * s : 0), -22.5 * s, 9 * s, 45 * s);
-    cx.fillStyle = '#2a6ab0'; cx.fillRect(sg * 88 * s - (sg < 0 ? 9 * s : 0) + 2, -22.5 * s + 2, 3, 45 * s - 4);
+    const x0 = sg * 88 * s - (sg < 0 ? 9 * s : 0);
+    cx.fillStyle = '#111'; cx.fillRect(x0, -22.5 * s, 9 * s, 45 * s);
+    cx.fillStyle = '#2a6ab0'; cx.fillRect(x0 + 2, -22.5 * s + 2, 3, 45 * s - 4);
     cx.fillStyle = '#c9ced1'; cx.fillRect(sg * 79 * s - (sg < 0 ? 3 * s : 0), -5, 3 * s, 10);
   }
   cx.restore();
@@ -256,22 +381,24 @@ function drawDemo(lm) {
 
 /* ---------- üst katman ---------- */
 const BONES = [[11, 12], [11, 23], [12, 24], [23, 24], [11, 13], [13, 15], [12, 14], [14, 16], [23, 25], [25, 27], [24, 26], [26, 28]];
-function drawOverlay(W, H) {
+function drawOverlay(W) {
   const L = S.sm, m = S.m; if (!L || !m) return;
   const u = W / 960;
-  // ayakların ortası
+  // merkez çizgisi
+  let lx, y0, y1, label;
+  if (ex.centre === 'feet') { lx = m.feetX; y0 = Math.max(20 * u, L[0].y - 90 * u); y1 = m.floorY; label = L2('ayakların ortası', 'centre of the feet'); }
+  else { lx = m.shX; y0 = Math.max(20 * u, Math.min(L[15].y, L[16].y, L[0].y) - 60 * u); y1 = (L[23].y + L[24].y) / 2; label = L2('gövdenin ortası', 'centre of the body'); }
   cx.save();
   cx.setLineDash([2 * u, 6 * u]); cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 2.2 * u; cx.lineCap = 'round';
-  const top = Math.max(20 * u, L[0].y - 90 * u);
-  cx.beginPath(); cx.moveTo(m.feetX, top); cx.lineTo(m.feetX, m.floorY); cx.stroke();
+  cx.beginPath(); cx.moveTo(lx, y0); cx.lineTo(lx, y1); cx.stroke();
   cx.setLineDash([]);
   cx.font = `600 ${15 * u}px "Sofia Sans",system-ui,sans-serif`; cx.fillStyle = '#fff'; cx.textBaseline = 'bottom';
   cx.shadowColor = 'rgba(0,0,0,.7)'; cx.shadowBlur = 4 * u;
-  cx.fillText(T.centre, m.feetX + 6 * u, top + 16 * u);
+  cx.fillText(label, lx + 6 * u, y0 + 16 * u);
   cx.restore();
   // bar çizgisi
   const [a, b] = L[15].x < L[16].x ? [L[15], L[16]] : [L[16], L[15]];
-  const dx = b.x - a.x, dy = b.y - a.y, ext = Math.max(2.2, 260 * u / Math.max(dx, 1));
+  const dx = b.x - a.x, dy = b.y - a.y, ext = Math.min(4, Math.max(1.2, 260 * u / Math.max(dx, 1)));
   cx.strokeStyle = C.lime; cx.lineWidth = 3 * u; cx.lineCap = 'round';
   cx.beginPath(); cx.moveTo(a.x - dx * ext, a.y - dy * ext); cx.lineTo(b.x + dx * ext, b.y + dy * ext); cx.stroke();
   // iskelet
@@ -280,17 +407,17 @@ function drawOverlay(W, H) {
   [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28].forEach(i => {
     cx.beginPath(); cx.arc(L[i].x, L[i].y, 5.5 * u, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 2 * u; cx.strokeStyle = C.ink; cx.stroke();
   });
-  // kalça ortası
-  const hx = (L[23].x + L[24].x) / 2, hy = (L[23].y + L[24].y) / 2;
-  cx.beginPath(); cx.arc(hx, hy, 12 * u, 0, 7); cx.strokeStyle = C.cyan; cx.lineWidth = 3 * u; cx.stroke();
-  // numaralı işaretler
-  const leftOf = (i, j) => L[i].x < L[j].x ? L[i] : L[j], rightOf = (i, j) => L[i].x < L[j].x ? L[j] : L[i];
-  const shL = leftOf(11, 12), hipR = rightOf(23, 24), kneeR = rightOf(25, 26);
-  badge(1, a.x - 28 * u, a.y, u);
-  badge(2, hipR.x + 26 * u, hipR.y, u);
-  badge(3, shL.x - 24 * u, shL.y, u);
-  cx.strokeStyle = C.lime; cx.lineWidth = 3 * u; cx.beginPath(); cx.moveTo(kneeR.x, kneeR.y); cx.lineTo(kneeR.x + 58 * u, kneeR.y); cx.stroke();
-  badge(4, kneeR.x + 70 * u, kneeR.y, u);
+  const rx = ex.centre === 'feet' ? (L[23].x + L[24].x) / 2 : (a.x + b.x) / 2, ry = ex.centre === 'feet' ? (L[23].y + L[24].y) / 2 : (a.y + b.y) / 2;
+  cx.beginPath(); cx.arc(rx, ry, 12 * u, 0, 7); cx.strokeStyle = C.cyan; cx.lineWidth = 3 * u; cx.stroke();
+  // numaralı işaretler: [no, nokta, (yok), yatay kayma, dikey kayma]; |yatay| > 40 ise çizgiyle bağlanır
+  ex.badges(L, a, b).forEach(([nn, p, , ox = 0, oy = 0]) => {
+    const bx = p.x + ox * u, by = p.y + oy * u;
+    if (Math.abs(ox) > 40 || Math.abs(oy) > 20) {
+      cx.strokeStyle = C.lime; cx.lineWidth = 3 * u; cx.beginPath(); cx.moveTo(p.x, p.y);
+      cx.lineTo(bx - Math.sign(ox) * 12 * u, by - Math.sign(oy) * 12 * u); cx.stroke();
+    }
+    badge(nn, bx, by, u);
+  });
 }
 function badge(n, x, y, u) {
   cx.beginPath(); cx.arc(x, y, 13 * u, 0, 7); cx.fillStyle = C.lime; cx.fill();
@@ -307,7 +434,7 @@ function fitCanvas(c) {
   return d;
 }
 function span() {
-  if (source === 'demo') return [0, DEMO.dur];
+  if (source === 'demo') return [0, DEMO[exKey].dur];
   if (source === 'file') return [0, video.duration || Math.max(10, S.lastT || 0)];
   const t1 = Math.max(30, S.lastT || 0); return [t1 - 30, t1];
 }
@@ -316,15 +443,18 @@ function drawChart() {
   gx.clearRect(0, 0, W, H);
   const pl = 30 * d, pr = 4 * d, pt = 10 * d, hH = H * 0.66, vTop = hH + 8 * d, vH = H - vTop - 2 * d;
   const [t0, t1] = span();
+  const off = ex.ref === 'torso' && isFinite(S.hMin) ? S.hMin : 0;
+  const top = Math.max(60, Math.ceil(((isFinite(S.hMax) ? S.hMax - off : 0) + 8) / 10) * 10);
+  const lo = Math.min(0, Math.floor((isFinite(S.hMin) ? S.hMin - off - 5 : 0) / 10) * 10);
   const X = t => pl + (t - t0) / (t1 - t0) * (W - pl - pr);
-  const hMax = 100, base = isFinite(S.hMin) ? Math.min(0, S.hMin - 10) : 0;
-  const Y = h => pt + (1 - (h - base) / (hMax - base)) * (hH - pt);
+  const Y = h => pt + (1 - (h - off - lo) / (top - lo)) * (hH - pt);
   const V = v => vTop + vH / 2 - Math.max(-1, Math.min(1, v / 1.4)) * vH / 2;
+  const gl = top - 10;
   gx.font = `600 ${11 * d}px "Sofia Sans",system-ui,sans-serif`; gx.fillStyle = 'rgba(255,255,255,.55)'; gx.textBaseline = 'middle';
-  gx.fillText('90', 4 * d, Y(90)); gx.fillText('0', 4 * d, Y(0)); gx.fillText('m/s', 2 * d, vTop + vH / 2);
+  gx.fillText(String(gl), 4 * d, Y(gl + off)); gx.fillText('0', 4 * d, Y(off)); gx.fillText('m/s', 2 * d, vTop + vH / 2);
   gx.strokeStyle = 'rgba(255,255,255,.12)'; gx.lineWidth = 1 * d;
-  gx.beginPath(); gx.moveTo(pl, Y(90)); gx.lineTo(W - pr, Y(90)); gx.moveTo(pl, Y(0)); gx.lineTo(W - pr, Y(0)); gx.moveTo(pl, vTop + vH / 2); gx.lineTo(W - pr, vTop + vH / 2); gx.stroke();
-  // tekrar alanları
+  gx.beginPath(); gx.moveTo(pl, Y(gl + off)); gx.lineTo(W - pr, Y(gl + off)); gx.moveTo(pl, Y(off)); gx.lineTo(W - pr, Y(off));
+  gx.moveTo(pl, vTop + vH / 2); gx.lineTo(W - pr, vTop + vH / 2); gx.stroke();
   const all = S.cur ? [...S.reps, S.cur] : S.reps;
   all.forEach((r, i) => {
     const a = X(Math.max(t0, r.start - 0.25)), b = X(r.end ?? S.lastT);
@@ -337,14 +467,12 @@ function drawChart() {
   });
   const sm = S.samples.filter(p => p.t >= t0);
   if (sm.length > 1) {
-    // hız
     for (const sgn of [1, -1]) {
       gx.fillStyle = sgn > 0 ? C.cyan : C.pink;
       gx.beginPath(); gx.moveTo(X(sm[0].t), V(0));
       sm.forEach(p => gx.lineTo(X(p.t), V(sgn > 0 ? Math.max(0, p.v) : Math.min(0, p.v))));
       gx.lineTo(X(sm[sm.length - 1].t), V(0)); gx.closePath(); gx.fill();
     }
-    // yükseklik
     gx.strokeStyle = C.cyan; gx.lineWidth = 2 * d; gx.lineJoin = 'round';
     gx.beginPath(); sm.forEach((p, i) => i ? gx.lineTo(X(p.t), Y(p.h)) : gx.moveTo(X(p.t), Y(p.h))); gx.stroke();
     const last = sm[sm.length - 1];
@@ -356,9 +484,17 @@ function drawChart() {
 }
 
 /* ---------- panel ---------- */
-const PH = { floor: 0, pull: 1, lockout: 2, lower: 3 };
-const grade = (x, ok, warn) => x <= ok ? 'ok' : x <= warn ? 'warn' : 'bad';
+const PH = { floor: 0, pull: 1, lockout: 2, lower: 3, top: 0, down: 1, bottom: 2, up: 3 };
 const sgrade = s => s >= 0.85 ? 'ok' : s >= 0.5 ? 'warn' : 'bad';
+function setLabels() {
+  $('#ha-name').textContent = ex.name;
+  $('#ha-chart-t').textContent = ex.chart;
+  document.querySelectorAll('#ha-phases li').forEach((li, i) => { li.textContent = ex.phases[i]; });
+  document.querySelectorAll('#ha-nums dt').forEach((dt, i) => { dt.textContent = ex.nums[i][0]; });
+  document.querySelectorAll('#ha-live li > span:nth-child(2)').forEach((sp, i) => { sp.textContent = ex.live[i].l; });
+  document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === exKey));
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(exKey); });
+}
 function renderPanel() {
   const n = S.reps.length, now = S.lastT ?? 0;
   const lost = S.lastT == null || (source !== 'demo' && now - S.seenAt > 1);
@@ -368,67 +504,56 @@ function renderPanel() {
   const selIdx = S.sel != null ? S.sel : (S.cur ? n : n - 1);
   const shown = S.sel != null ? S.reps[S.sel] : (S.cur || S.reps[n - 1] || null);
   const total = n + (S.cur ? 1 : 0);
-  $('#ha-sub').textContent = `${T.view}, ${total ? T.rep(selIdx + 1, total) : T.noRep}`;
+  $('#ha-sub').textContent = `${ex.view}, ${total ? T.rep(selIdx + 1, total) : T.noRep}`;
   const ph = PH[S.state] ?? -1;
   document.querySelectorAll('#ha-phases li').forEach((li, i) => li.toggleAttribute('data-on', i === ph));
 
-  // tekrar kutuları
   const key = S.reps.map(r => r.score).join(',') + '|' + (S.cur ? 'c' : '') + '|' + S.sel;
   if (key !== tileKey) {
     tileKey = key;
     const box = $('#ha-reps'); box.textContent = '';
-    const cells = Math.max(4, total);
-    for (let i = 0; i < cells; i++) {
+    for (let i = 0; i < Math.max(4, total); i++) {
       const r = S.reps[i], b = document.createElement('button');
       b.type = 'button'; b.className = 'ha-rep';
-      const on = i === selIdx && total > 0;
-      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-pressed', i === selIdx && total > 0);
       b.innerHTML = `<span class="i">${i + 1}</span><b>${r ? r.score : '–'}</b><span class="bars">${
         [0, 1, 2, 3].map(j => `<i data-g="${r ? sgrade(r.scores[j]) : ''}"></i>`).join('')}</span>`;
       b.setAttribute('aria-label', T.repBtn(i + 1) + (r ? `: ${r.score}/100` : ''));
-      if (r) b.onclick = () => { S.sel = S.sel === i ? null : i; tileKey = ''; renderPanel(); };
+      if (r) b.onclick = () => { S.sel = S.sel === i ? null : i; tileKey = null; renderPanel(); };
       else b.disabled = true;
       box.append(b);
     }
   }
 
-  // anlık hız
   const m = S.m, v = lost || !m ? 0 : m.v;
   $('#ha-v').textContent = fmt(Math.abs(v), 2);
   const dir = lost ? 'none' : v > 0.06 ? 'up' : v < -0.06 ? 'down' : 'still';
   $('#ha-dir').textContent = T[dir]; $('#ha-speed').dataset.dir = dir;
 
-  // tekrar değerleri
   $('#ha-nums-h').textContent = T.nums(shown ? shown.n : 0);
-  const R = shown ? repNums(shown, now) : {};
-  const sec = x => x == null ? '–' : fmt(x, 1) + ' ' + T.s, mps = x => x == null ? '–' : fmt(x, 2) + ' m/s';
-  const vals = [sec(R.floor), sec(R.pull), shown ? mps(R.peak) : '–', mps(R.avg), sec(R.lower), shown ? fmt(R.height, 0) + ' cm' : '–'];
-  document.querySelectorAll('#ha-nums dd').forEach((dd, i) => { dd.textContent = vals[i]; });
+  const Rn = shown ? repNums(shown, now) : {};
+  const show = (x, kind) => x == null || !isFinite(x) ? '–' : kind === 's' ? fmt(x, 1) + ' ' + T.s : kind === 'v' ? fmt(x, 2) + ' m/s' : kind === 'cm+' ? fmtS(x, 0) + ' cm' : fmt(x, 0) + ' cm';
+  document.querySelectorAll('#ha-nums dd').forEach((dd, i) => { const [, f, kind] = ex.nums[i]; dd.textContent = shown ? show(Rn[f], kind) : '–'; });
 
-  // canlı
-  const live = m && !lost ? [
-    [fmt(m.tilt, 1) + '°', grade(Math.abs(m.tilt), 2, 5)],
-    [fmt(m.hip, 1) + ' cm', grade(Math.abs(m.hip), 2.5, 5)],
-    [fmt(m.sh, 1) + '°', grade(Math.abs(m.sh), 2, 5)],
-    [fmt(m.knee, 0) + ' cm', grade(-m.knee, 3, 7)],
-    [fmt(m.h, 0) + ' cm', 'h']
-  ] : Array(5).fill(['–', '']);
-  document.querySelectorAll('#ha-live li').forEach((li, i) => { const o = li.querySelector('output'); o.textContent = live[i][0]; o.dataset.g = live[i][1]; });
-  $('#ha-now').textContent = lost ? T.none : (EN ? 'now' : 'şimdi');
+  document.querySelectorAll('#ha-live li').forEach((li, i) => {
+    const o = li.querySelector('output'), it = ex.live[i];
+    if (!m || lost) { o.textContent = '–'; o.dataset.g = ''; return; }
+    const x = it.v(m); o.textContent = it.f(x); o.dataset.g = it.g(x);
+  });
+  $('#ha-now').textContent = lost ? T.none : T.now;
 
-  // kontroller
   const done = shown && shown.scores ? shown : (S.sel == null ? S.reps[n - 1] : null);
-  const ck = done ? done.n + ':' + done.score : '';
+  const ck = done ? exKey + done.n + ':' + done.score : exKey;
   $('#ha-checks-h').textContent = T.checks(done ? done.n : 0);
   if (ck !== checkKey) {
     checkKey = ck;
     const ul = $('#ha-checks'); ul.textContent = '';
     if (!done) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = T.noChecks; ul.append(li); }
-    else [[done.tilt, '°', 1], [done.sh, '°', 1], [done.hip, ' cm', 1], [done.knee, ' cm', 0]].forEach(([x, unit, dg], j) => {
+    else ex.checks.forEach((c, j) => {
       const li = document.createElement('li');
       li.innerHTML = `<i data-g="${sgrade(done.scores[j])}"></i><span></span><output></output>`;
-      li.querySelector('span').textContent = T.checkL[j];
-      li.querySelector('output').textContent = fmt(x, dg) + unit;
+      li.querySelector('span').textContent = c.l;
+      li.querySelector('output').textContent = c.f(done.vals[j]);
       ul.append(li);
     });
   }
@@ -440,12 +565,13 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (source === 'demo') {
     if (cv.width !== DEMO.W) { cv.width = DEMO.W; cv.height = DEMO.H; }
-    const t = ((now - demoT0) / 1000) % DEMO.dur;
+    if (demoT0 == null) demoT0 = now;
+    const t = ((now - demoT0) / 1000) % DEMO[exKey].dur;
     if (S.lastT != null && t < S.lastT) reset();
     const lm = demoPose(t);
     drawDemo(lm);
     analyse(lm, t, DEMO.W, DEMO.H);
-    drawOverlay(DEMO.W, DEMO.H);
+    drawOverlay(DEMO.W);
   } else if (video.readyState >= 2 && video.videoWidth) {
     const W = video.videoWidth, H = video.videoHeight;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -462,7 +588,7 @@ function frame(now) {
       if (lost && statusEl.dataset.k !== 'loading') setStatus('noPerson');
       else if (!lost && statusEl.dataset.k === 'noPerson') setStatus(source === 'file' ? (video.ended ? 'ended' : 'file') : 'camera');
     }
-    if (S.lastT != null && (source === 'file' ? Math.abs(vt - S.lastT) < 0.5 : true)) drawOverlay(W, H);
+    if (S.lastT != null && (source === 'file' ? Math.abs(vt - S.lastT) < 0.5 : true)) drawOverlay(W);
     if (source === 'file') $('#ha-prog').value = video.duration ? vt / video.duration : 0;
   }
   drawChart();
@@ -548,10 +674,20 @@ async function useFile(file, btn) {
 }
 function useDemo(btn) {
   pick(btn); stopStream(); video.pause(); video.removeAttribute('src'); video.load();
-  source = 'demo'; mirror = false; demoT0 = performance.now(); reset(); setVctl(false); setStatus('demo');
+  source = 'demo'; mirror = false; demoT0 = null; reset(); setVctl(false); setStatus('demo');
+}
+function setExercise(k) {
+  if (!EX[k]) return;
+  exKey = k; ex = EX[k];
+  history.replaceState(null, '', '#' + k);
+  setLabels();
+  if (source === 'demo') demoT0 = null;
+  if (source === 'file') { video.currentTime = 0; lastVT = -1; }
+  reset(); renderPanel();
 }
 function syncPlay() { $('#ha-play').textContent = video.paused ? T.play : T.pause; }
 
+document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.addEventListener('click', () => setExercise(b.dataset.ex)));
 $('#ha-demo').addEventListener('click', e => useDemo(e.currentTarget));
 $('#ha-cam').addEventListener('click', e => useCamera(e.currentTarget));
 $('#ha-file').addEventListener('change', e => { useFile(e.target.files[0], $('#ha-file-btn')); e.target.value = ''; });
@@ -563,14 +699,20 @@ $('#ha-slow').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', on); video.playbackRate = on ? 0.5 : 1;
 });
 video.addEventListener('play', syncPlay); video.addEventListener('pause', syncPlay);
-video.addEventListener('ended', () => { syncPlay(); if (S.state === 'lower') { endRep(S.lastT); S.state = 'floor'; } setStatus('ended'); });
+video.addEventListener('ended', () => {
+  syncPlay();
+  if (S.state === 'lower' || S.state === 'up') { endRep(S.lastT); S.state = ex.mode === 'up' ? 'floor' : 'top'; }
+  setStatus('ended');
+});
 $('#ha-next').addEventListener('click', () => {
   if (!S.reps.length) return;
-  S.sel = S.sel == null ? 0 : (S.sel + 1) % S.reps.length; tileKey = ''; renderPanel();
+  S.sel = S.sel == null ? 0 : (S.sel + 1) % S.reps.length; tileKey = null; renderPanel();
 });
 const hIn = $('#ha-height');
 hIn.addEventListener('input', () => { const v = +hIn.value; if (v >= 120 && v <= 230) heightCm = v; });
+window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (EX[k] && k !== exKey) setExercise(k); });
 
+setLabels();
 setStatus('demo');
 requestAnimationFrame(frame);
 })();
