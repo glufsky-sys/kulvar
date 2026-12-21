@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-21T19:51:29Z",
+ "guncelleme": "2026-12-21T20:00:42Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
