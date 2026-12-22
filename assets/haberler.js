@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-22T14:14:55Z",
+ "guncelleme": "2026-12-22T19:16:30Z",
  "haberler": [
   {
    "baslik": "Szeged Dates Confirmed as 2027 World Rowing Calendar Takes Shape",
