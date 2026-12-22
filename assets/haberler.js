@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-22T13:52:54Z",
+ "guncelleme": "2026-12-22T14:12:13Z",
  "haberler": [
   {
    "baslik": "Szeged Dates Confirmed as 2027 World Rowing Calendar Takes Shape",
@@ -105,6 +105,14 @@ window.KULVAR_HABER={
    "kaynak": "World Rowing",
    "dil": "en",
    "brans": "kurek"
+  },
+  {
+   "baslik": "Keeping the memory of Antonio Toto Marino alive",
+   "url": "https://paddleworldwide.com/news/keeping-the-memory-of-antonio-toto-marino-alive",
+   "tarih": "2026-12-22",
+   "kaynak": "Paddle Worldwide",
+   "dil": "en",
+   "brans": "kano"
   },
   {
    "baslik": "Pasqual Maragall (1941–2026): the Olympic Mayor who opened the door to Canoe Slalom at Barcelona 1992",
@@ -213,14 +221,6 @@ window.KULVAR_HABER={
   {
    "baslik": "Canoe Polo: Five things we learnt from 2026",
    "url": "https://paddleworldwide.com/news/canoe-polo-five-things-we-learnt-from-2026",
-   "tarih": "2026-12-17",
-   "kaynak": "Paddle Worldwide",
-   "dil": "en",
-   "brans": "kano"
-  },
-  {
-   "baslik": "Canoe Slalom: Five things we learnt from 2026",
-   "url": "https://paddleworldwide.com/news/canoe-slalom-five-things-we-learnt-from-2026",
    "tarih": "2026-12-17",
    "kaynak": "Paddle Worldwide",
    "dil": "en",
