@@ -1,7 +1,15 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-22T11:40:05Z",
+ "guncelleme": "2026-12-22T13:52:54Z",
  "haberler": [
+  {
+   "baslik": "Szeged Dates Confirmed as 2027 World Rowing Calendar Takes Shape",
+   "url": "https://worldrowing.com/2026/12/22/szeged-dates-confirmed-as-2027-world-rowing-calendar-takes-shape/",
+   "tarih": "2026-12-22",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
    "url": "https://worldrowing.com/2026/12/17/strong-winds-challenge-competitors-in-jlb-atir-45km-coastal-endurance-race-around-hong-kong-island/",
