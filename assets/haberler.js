@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-21T22:38:49Z",
+ "guncelleme": "2026-12-22T11:40:05Z",
  "haberler": [
   {
    "baslik": "Strong Winds Challenge Competitors in JLB ATIR – 45km Coastal Endurance Race Around Hong Kong Island",
@@ -219,6 +219,14 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
+   "baslik": "2027 Türkiye Salon Kürek Şampiyonası – Isınma Ergometreleri Hakkında",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda",
+   "tarih": "2026-12-22",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
    "baslik": "Team Türkiye Olimpik Sporcular Zirvesi’ndeyiz!",
    "url": "https://www.tkf.gov.tr/tr/haberler/detay/team-turkiye-olimpik-sporcular-zirvesindeyiz",
    "tarih": "2026-12-21",
@@ -325,14 +333,6 @@ window.KULVAR_HABER={
   {
    "baslik": "2027 Antrenör Gelişim Semineri",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-antrenor-gelisim-semineri",
-   "tarih": "2026-11-16",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "2026 YILI KULÜPLER TOPLANTISI (KÜREK ŞURASI)",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2026-yili-kulupler-toplantisi-kurek-surasi",
    "tarih": "2026-11-16",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
