@@ -1,4 +1,4 @@
-/* Kulvar: hareket analizi (deadlift, squat, bench press, kayak K1, kano C1).
+/* Kulvar: hareket analizi (deadlift, squat, bench press, kayak K1, kano C1, kürek).
    Görüntü cihazdan çıkmaz; iskelet MediaPipe Pose ile tarayıcıda bulunur. */
 (() => {
 'use strict';
@@ -273,6 +273,36 @@ EX['kano-side'] = {
   nums: sideNums,
   badges: m => [[1, m.top, 0, -32], [2, mid(m.P.S, m.P.H), 0, 0, -32], [3, m.L[13 + m.li], 0, 0, 32], [4, mid(m.low, m.top), 0, 34]]
 };
+/* ---------- kürek (ergometre ya da tekne, yalnız yandan) ----------
+   Kürek kolu görünür olmasa da eller birlikte hareket eder. Çekiş, ellerin ayak bileğine (ayaklığa) göre konumundan izlenir:
+   en ileri = yakalama, en geri = bitiş. Sürüş yakalamadan bitişe, geri dönüş bitişten sonraki yakalamaya sürer. */
+const layS = x => x < 8 ? lin(8 - x, 0, 10) : lin(x - 28, 0, 12);
+EX['kurek-side'] = {
+  name: L2('KÜREK', 'ROWING'), view: L2('yandan görünüm', 'side view'), mode: 'paddle', side: true, row: true, det: 'peak', amp: 30, sig: m => m.hk,
+  phases: L2(['Yakalama', 'Sürüş', 'Bitiş', 'Geri dönüş'], ['Catch', 'Drive', 'Finish', 'Recovery']),
+  chart: L2('Ellerin ayak bileğine göre konumu', 'Hands relative to the ankle'),
+  live: [
+    { l: L2('Gövdenin dikle açısı (+ öne)', 'Body angle from vertical (+ forward)'), v: m => m.lean, f: deg, g: () => '' },
+    { l: L2('Diz açısı', 'Knee angle'), v: m => m.kneeAng, f: deg, g: () => '' },
+    { l: L2('Dirsek açısı', 'Elbow angle'), v: m => m.elbowAng, f: deg, g: () => '' },
+    { l: L2('Kaval kemiğinin dikle açısı', 'Shin angle from vertical'), v: m => m.shin, f: x => fmtS(x, 0) + '°', g: () => '' },
+    { l: L2('Ellerin ayak bileğine göre konumu', 'Hands relative to the ankle'), v: m => m.hk, f: cmS(0), g: () => 'h' }
+  ],
+  checks: [
+    { l: L2('Yakalamada kaval kemiği dik', 'Vertical shins at the catch'), end: c => c.mc ? Math.abs(c.mc.shin) : 0, f: deg, s: x => lin(x, 8, 22) },
+    { l: L2('Yakalamada gövde öne eğik', 'Body forward at the catch'), end: c => c.mc ? c.mc.lean : 0, f: deg, s: x => x < 15 ? lin(15 - x, 0, 12) : lin(x - 35, 0, 12) },
+    { l: L2('Sürüşte önce bacaklar (kollar düz)', 'Legs first in the drive (straight arms)'), v: m => m.elbowAng, agg: 'min', when: (m, ph) => inWater(ph) && m.kneeAng < 150, f: deg, s: x => lin(160 - x, 0, 30) },
+    { l: L2('Bitişte geriye yatma', 'Layback at the finish'), end: c => c.me ? -c.me.lean : 0, f: deg, s: layS }
+  ],
+  nums: [
+    [L2('Tempo', 'Stroke rate'), 'tempo', 'spm'], [L2('Çekiş süresi', 'Stroke time'), 'dur', 's'],
+    [L2('Sürüş', 'Drive'), 'pull', 's'], [L2('Geri dönüş', 'Recovery'), 'air', 's'],
+    [L2('Sürüş : geri dönüş', 'Drive : recovery'), 'ratio', 'x'], [L2('Gövde salınımı', 'Body swing'), 'swing', 'deg']
+  ],
+  badges: m => [[1, m.P.K, 0, -34], [2, mid(m.P.S, m.P.H), 0, 0, -32], [3, m.P.E, 0, 34], [4, m.P.S, 0, -34]]
+};
+EX.kurek = EX['kurek-side'];
+const SIDE_ONLY = { kurek: 1 };
 const baseOf = k => k.replace('-side', '');
 const R = (L, i, j) => L[i].x < L[j].x ? L[j] : L[i];
 const Lf = (L, i, j) => L[i].x < L[j].x ? L[i] : L[j];
@@ -287,6 +317,7 @@ const statusEl = $('#ha-status');
 const C = { lime: '#c8f03c', cyan: '#3fd3f0', pink: '#ff4f8b', ink: '#0a1c27' };
 
 let exKey = EX[location.hash.slice(1)] ? location.hash.slice(1) : 'deadlift';
+if (SIDE_ONLY[exKey]) exKey += '-side';
 let ex = EX[exKey];
 
 /* ---------- durum ---------- */
@@ -406,7 +437,9 @@ function analysePaddle(lm, L, t, dt) {
     Object.assign(m, { P, dir,
       r: (low.x - P.H.x) * dir * k,
       lean: Math.atan2((P.S.x - P.H.x) * dir, Math.max(0.01, P.H.y - P.S.y)) * 180 / Math.PI,
-      kneeAng: a3(P.H, P.K, P.A), elbowLow: a3(L[11 + li], L[13 + li], L[15 + li]) });
+      kneeAng: a3(P.H, P.K, P.A), elbowLow: a3(L[11 + li], L[13 + li], L[15 + li]),
+      // kürek: ellerin ayak bileğinden (ayaklıktan) uzaklığı, kaval kemiği (+ diz ayak bileğinin önünde), görünen kolun dirseği
+      hk: (P.W.x - P.A.x) * dir * k, shin: Math.atan2((P.K.x - P.A.x) * dir, Math.max(0.01, P.A.y - P.K.y)) * 180 / Math.PI, elbowAng: a3(P.S, P.E, P.W) });
   } else {
     // ölçek: omuz genişliği (boyun ~%23'ü); gövde dönünce daralır, bu yüzden görülen en geniş değer kullanılır
     const w = Math.max(1, Math.abs(L[11].x - L[12].x));
@@ -442,6 +475,8 @@ function newStroke(t) {
 function stepPeak(t, s) {
   const A = ex.amp, P = S.pk || (S.pk = { st: 'rise', hi: { s, t }, lo: { s, t } });
   if (P.st === 'rise') {
+    // tepe kaçırıldıysa (ör. görüntü yakalamada başlarsa) yükseliş bir sonraki çukurdan yeniden sayılır
+    if (s < P.lo.s) { P.lo = { s, t }; P.hi = { s, t }; }
     if (s > P.hi.s) P.hi = { s, t };
     if (P.hi.s - s > A * 0.25 && P.hi.s - P.lo.s > A) {
       if (S.cur) endRep(P.hi.t);
@@ -477,7 +512,7 @@ function trackPaddle() {
     c.acc[j] = ck.agg === 'abs' ? Math.max(a ?? 0, Math.abs(x)) : ck.agg === 'min' ? Math.min(a ?? Infinity, x)
       : ck.agg === 'range' ? [Math.min(a ? a[0] : x, x), Math.max(a ? a[1] : x, x)] : Math.max(a ?? -Infinity, x);
   });
-  if (ex.side && inWater(S.ph)) c.path.push([m.low.x, m.low.y]);
+  if (ex.side && inWater(S.ph)) { const p = ex.row ? m.P.W : m.low; c.path.push([p.x, p.y]); }
 }
 function stepUp(t) {
   const hs = S.hs, v = S.v, low = S.hMin + 6;
@@ -546,7 +581,9 @@ function repNums(c, now) {
     return { tempo: dur ? 60 / dur : null, dur: dur ?? now - c.start,
       water: dur && c.exitT ? (c.exitT - c.start) / dur * 100 : null, air: c.end && c.exitT ? c.end - c.exitT : null,
       pull: c.exitT ? c.exitT - c.start : null, reach: c.sCatch, exit: c.sExit,
-      amax: c.x.amax, rot: c.x.rot, sway: c.x.sway, asym: c.vals ? c.vals[2] : null, shaftV: c.mc ? c.mc.shaftV : null };
+      amax: c.x.amax, rot: c.x.rot, sway: c.x.sway, asym: c.vals ? c.vals[2] : null, shaftV: c.mc ? c.mc.shaftV : null,
+      ratio: dur && c.exitT && c.exitT > c.start ? (c.end - c.exitT) / (c.exitT - c.start) : null,
+      swing: c.mc && c.me && c.mc.lean != null && c.me.lean != null ? c.mc.lean - c.me.lean : null };
   }
   if (ex.mode === 'up') return {
     floor: c.rest, pull: c.lockAt ? c.lockAt - c.start : null, peak: c.peakV,
@@ -582,6 +619,7 @@ function demoP(t) {
   return [0, r];
 }
 function demoPose(t) {
+  if (ex.row) return demoRow(t);
   if (PAD()) return demoPaddle(t);
   if (ex.side) return demoSide(t);
   const [p, r] = demoP(t);
@@ -880,6 +918,88 @@ function demoPaddle(t) {
     return { x: (x + n(i)) / DEMO.W, y: (y + n(i + 40)) / DEMO.H, visibility: ex.side && i % 2 === 1 ? 0.55 : 0.99 };
   });
 }
+/* ---------- örnek kürek çekişi (ergometre, yandan) ----------
+   cm; x sporcunun baktığı yöne (volana), y yerden yukarı. 8 çekiş, son çekiş yarıda kalır; bazılarında bilerek hata var. */
+const RW = { T: 2.5, dq: 0.34, lead: 1.0, n: 8, A: [62, 30], hy: 72,
+  f: { 1: { flat: 1 }, 3: { arms: 1 }, 5: { over: 1 }, 6: { lay: 1 } } };
+DEMO['kurek-side'] = DEMO.kurek = { dur: RW.lead + RW.T * (RW.n - 1) + RW.T * 0.5 };
+function ik2(P0, P1, a, b, sg) {
+  let dx = P1[0] - P0[0], dy = P1[1] - P0[1], d = Math.hypot(dx, dy);
+  if (d > a + b - 0.3) { const q = (a + b - 0.3) / d; P1 = [P0[0] + dx * q, P0[1] + dy * q]; dx *= q; dy *= q; d = a + b - 0.3; }
+  const ux = dx / d, uy = dy / d, x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x));
+  return [P0[0] + ux * x - uy * h * sg, P0[1] + uy * x + ux * h * sg];
+}
+const rwP = i => { const f = RW.f[i] || {}; return { cx: f.over ? 40 : 25, lean: f.flat ? 7 : 25, lay: f.lay ? 36 : 16, arms: !!f.arms }; };
+function rowPose(hx, lean, armQ) {
+  const r = lean * Math.PI / 180, H = [hx, 48], S = [H[0] + 52 * Math.sin(r), H[1] + 52 * Math.cos(r)];
+  const st = [S[0] + Math.sqrt(Math.max(0, 56.7 * 56.7 - (S[1] - RW.hy) ** 2)), RW.hy];
+  const ux = (S[0] - H[0]) / 52, uy = (S[1] - H[1]) / 52, fin = [S[0] - ux * 22 + uy * 12, S[1] - uy * 22 - ux * 12];
+  const W = [st[0] + (fin[0] - st[0]) * armQ, st[1] + (fin[1] - st[1]) * armQ];
+  return { H, S, W, E: ik2(S, W, 30, 27, -1), K: ik2(H, RW.A, 45, 45, 1), A: RW.A };
+}
+function demoRow(t) {
+  const l = t - RW.lead, i = Math.max(0, Math.min(RW.n - 1, Math.floor(l / RW.T))), u = l < 0 ? 0.999 : l / RW.T - i;
+  const a = rwP(i), b = rwP(i + 1), fx = 62 - Math.sqrt(89 * 89 - 18 * 18);
+  const seg = (q, s0, s1) => ease((q - s0) / (s1 - s0));
+  let hx, lean, armQ;
+  if (l < 0) { hx = a.cx; lean = a.lean; armQ = 0; }
+  else if (u < RW.dq) {                                  // sürüş: bacak, gövde, kol
+    const q = u / RW.dq;
+    hx = a.cx + (fx - a.cx) * seg(q, 0, 0.6);
+    lean = a.lean + (-a.lay - a.lean) * seg(q, 0.35, 0.85);
+    armQ = a.arms ? 0.55 * seg(q, 0.05, 0.45) + 0.45 * seg(q, 0.6, 1) : seg(q, 0.6, 1);
+  } else {                                               // geri dönüş: kol, gövde, sürgü
+    const q = (u - RW.dq) / (1 - RW.dq);
+    armQ = 1 - seg(q, 0, 0.2);
+    lean = -a.lay + (b.lean + a.lay) * seg(q, 0.15, 0.45);
+    hx = fx + (b.cx - fx) * seg(q, 0.4, 1);
+  }
+  const J = rowPose(hx, lean, armQ);
+  const nz = (k, amp = 0.3) => Math.sin(t * 11.3 + k * 1.7) * amp + Math.sin(t * 5.1 + k * 3.1) * amp * 0.6;
+  const ux = (J.S[0] - J.H[0]) / 52, uy = (J.S[1] - J.H[1]) / 52, at = (p, a1, c1) => [p[0] + ux * a1 + uy * c1, p[1] + uy * a1 - ux * c1];
+  const N = at(J.S, 16, 7);
+  const near = { 0: N, 2: at(J.S, 19, 6), 1: at(J.S, 19, 6.5), 3: at(J.S, 19, 5), 7: at(J.S, 17, -2), 9: at(J.S, 13, 6.5),
+    11: J.S, 13: J.E, 15: J.W, 17: J.W, 19: J.W, 21: J.W, 23: J.H, 25: J.K, 27: J.A, 29: [J.A[0] - 6, J.A[1] - 4], 31: [J.A[0] + 14, J.A[1] + 6] };
+  const X0 = -40, sc = 3.5, out = Array.from({ length: 33 }, () => null);
+  const put = (k, p, dx, dy, vis) => { out[k] = { x: (DEMO.W / 2 + (p[0] + X0 + dx + nz(k)) * sc) / DEMO.W, y: (DEMO.floor - (p[1] + dy + nz(k + 40)) * sc) / DEMO.H, visibility: vis }; };
+  Object.entries(near).forEach(([k, p]) => {
+    k = +k; put(k, p, 0, 0, 0.99);
+    const far = k === 0 ? null : k <= 3 ? k + 3 : k + 1;
+    if (far != null && far < 33 && !out[far]) put(far, p, -1.5, 0.8, 0.5);
+  });
+  for (let k = 0; k < 33; k++) if (!out[k]) put(k, N, 0, 0, 0.5);
+  return out;
+}
+function drawDemoRow(lm) {
+  const W = DEMO.W, H = DEMO.H, X = x => W / 2 + (x - 40) * 3.5, Y = y => DEMO.floor - y * 3.5;
+  const g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#26343c'); g.addColorStop(0.7, '#3a4a52'); g.addColorStop(0.71, '#59636a'); g.addColorStop(1, '#2b3237');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,255,255,.05)'; for (let x = 30; x < W; x += 150) cx.fillRect(x, 60, 110, 180);
+  const P = k => [lm[k].x * W, lm[k].y * H];
+  const line = (a, c, w, col) => { cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(...a); cx.lineTo(...c); cx.stroke(); };
+  // ergometre: ray, ayaklık, volan
+  cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(X(30), DEMO.floor + 4, 330, 12, 0, 0, 7); cx.fill();
+  line([X(-70), Y(30)], [X(95), Y(30)], 12, '#1b2024'); line([X(-70), Y(30)], [X(-70), Y(2)], 10, '#14181b'); line([X(110), Y(14)], [X(110), Y(2)], 10, '#14181b');
+  line([X(58), Y(22)], [X(72), Y(52)], 9, '#2a3136');
+  cx.fillStyle = '#1b2024'; cx.beginPath(); cx.arc(X(116), Y(52), 30 * 3.5 / 2.2, 0, 7); cx.fill();
+  cx.strokeStyle = '#2f6ea0'; cx.lineWidth = 5; cx.stroke();
+  cx.fillStyle = '#c9ced1'; cx.beginPath(); cx.arc(X(116), Y(52), 9, 0, 7); cx.fill();
+  const [wx, wy] = P(15); line([wx, wy], [X(104), Y(56)], 2.5, '#9aa3a8');
+  const [hx, hy] = P(23); cx.fillStyle = '#2a3136'; cx.fillRect(hx - 40, Y(38) - 4, 80, 18);
+  const body = '#15191c', body2 = '#1f4e6b', skin = '#b88c72', shoe = '#c0392b';
+  const limbs = (o, dark) => {
+    const c1 = dark ? '#0f1214' : body, c2 = dark ? '#173a50' : body2, sk = dark ? '#8f6c58' : skin;
+    line(P(23 + o), P(25 + o), 32, c1); line(P(25 + o), P(27 + o), 26, c1);
+    line(P(29 + o), P(31 + o), 14, shoe); line(P(11 + o), P(13 + o), 24, c2); line(P(13 + o), P(15 + o), 18, sk);
+  };
+  limbs(1, true);
+  line(P(11), P(23), 58, body2);
+  const [nx, ny] = P(0), [sx, sy] = P(11);
+  cx.fillStyle = skin; cx.beginPath(); cx.arc(sx + (nx - sx) * 0.75, sy + (ny - sy) * 0.75, 28, 0, 7); cx.fill();
+  limbs(0, false);
+  line([wx, wy - 14], [wx, wy + 14], 9, '#20262a');
+}
 let demoPad = null;
 function padProj() {
   const W = DEMO.W, k1 = demoPad && demoPad.k1;
@@ -948,7 +1068,8 @@ function drawDemoPaddle(lm) {
 function drawOverlayPaddle(W) {
   const m = S.m, L = S.sm; if (!m || !L) return;
   const u = W / 960;
-  if (ex.side) dashed(m.P.H.x, Math.max(20 * u, L[0].y - 80 * u), m.P.H.y + 60 * u, L2('kalça hizası', 'hip line'), u);
+  if (ex.row) dashed(m.P.A.x, Math.max(20 * u, L[0].y - 80 * u), m.P.A.y + 20 * u, L2('ayaklık', 'foot stretcher'), u);
+  else if (ex.side) dashed(m.P.H.x, Math.max(20 * u, L[0].y - 80 * u), m.P.H.y + 60 * u, L2('kalça hizası', 'hip line'), u);
   else dashed(m.cx, Math.max(20 * u, L[0].y - 110 * u), (L[23].y + L[24].y) / 2, L2('orta çizgi', 'centre line'), u);
   if (ex.side) {
     const path = (pts, col, w) => {
@@ -960,9 +1081,9 @@ function drawOverlayPaddle(W) {
     path(last && last.path, 'rgba(63,211,240,.4)', 3);
     path(S.cur && S.cur.path, C.cyan, 4);
   }
-  // sap çizgisi
+  // sap çizgisi (kürekte yok)
   const a = m.top, b = m.low, dx = b.x - a.x, dy = b.y - a.y, k1 = baseOf(exKey) === 'kayak';
-  cx.strokeStyle = 'rgba(200,240,60,.75)'; cx.lineWidth = 2.5 * u; cx.lineCap = 'round';
+  cx.strokeStyle = ex.row ? 'rgba(0,0,0,0)' : 'rgba(200,240,60,.75)'; cx.lineWidth = 2.5 * u; cx.lineCap = 'round';
   cx.beginPath(); cx.moveTo(a.x - dx * (k1 ? 0.8 : 0.1), a.y - dy * (k1 ? 0.8 : 0.1)); cx.lineTo(b.x + dx * (k1 ? 0.8 : 1.4), b.y + dy * (k1 ? 0.8 : 1.4)); cx.stroke();
   cx.strokeStyle = C.lime; cx.lineWidth = 4 * u;
   const o = S.sideIdx ?? 0;
@@ -971,7 +1092,8 @@ function drawOverlayPaddle(W) {
   cx.beginPath(); bones.forEach(([i, j]) => { cx.moveTo(L[i].x, L[i].y); cx.lineTo(L[j].x, L[j].y); }); cx.stroke();
   const dots = ex.side ? [11, 12, 13, 14, 15, 16, 23 + o, 25 + o, 27 + o] : [11, 12, 13, 14, 15, 16, 23, 24].concat(k1f ? [] : [25, 26, 27, 28]);
   dots.forEach(i => { cx.beginPath(); cx.arc(L[i].x, L[i].y, 5.5 * u, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 2 * u; cx.strokeStyle = C.ink; cx.stroke(); });
-  cx.beginPath(); cx.arc(m.low.x, m.low.y, 11 * u, 0, 7); cx.strokeStyle = C.cyan; cx.lineWidth = 3 * u; cx.stroke();
+  const hp = ex.row ? m.P.W : m.low;
+  cx.beginPath(); cx.arc(hp.x, hp.y, 11 * u, 0, 7); cx.strokeStyle = C.cyan; cx.lineWidth = 3 * u; cx.stroke();
   drawBadges(ex.badges(m), u);
 }
 
@@ -1139,6 +1261,7 @@ function setLabels() {
   document.querySelectorAll('.ha-ex [data-ex]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ex === baseOf(exKey)));
   document.querySelectorAll('.ha-view [data-view]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.view === 'side') === !!ex.side));
   $('#ha-front').textContent = baseOf(exKey) === 'bench' ? L2('Ayak ucundan', 'From the feet') : L2('Önden', 'Front');
+  $('#ha-front').disabled = !!SIDE_ONLY[baseOf(exKey)];
   $('#ha-vl').textContent = PAD() ? T.p.speed : L2('anlık bar hızı', 'bar speed now');
   $('#ha-vu').textContent = PAD() ? T.p.unit : 'm/s';
   document.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(exKey); });
@@ -1149,8 +1272,8 @@ function renderPanel() {
   const score = n ? Math.round(S.reps.reduce((a, r) => a + r.score, 0) / n) : null;
   $('#ha-score').textContent = score ?? '–';
   $('#ha-score').dataset.g = score == null ? '' : sgrade(score / 100);
-  const selIdx = S.sel != null ? S.sel : (S.cur ? n : n - 1);
-  const shown = S.sel != null ? S.reps[S.sel] : (S.cur || S.reps[n - 1] || null);
+  const selIdx = S.sel != null ? S.sel : (S.cur && !(PAD() && n) ? n : n - 1);
+  const shown = S.sel != null ? S.reps[S.sel] : (PAD() && n ? S.reps[n - 1] : S.cur || S.reps[n - 1] || null);
   const total = n + (S.cur ? 1 : 0);
   $('#ha-sub').textContent = `${ex.view}, ${total ? TX('rep')(selIdx + 1, total) : TX('noRep')}`;
   const ph = PAD() ? S.ph : PH[S.state] ?? -1;
@@ -1188,7 +1311,7 @@ function renderPanel() {
 
   $('#ha-nums-h').textContent = TX('nums')(shown ? shown.n : 0);
   const Rn = shown ? repNums(shown, now) : {};
-  const show = (x, kind) => x == null || !isFinite(x) ? '–' : kind === 's' ? fmt(x, 1) + ' ' + T.s : kind === 'v' ? fmt(x, 2) + ' m/s' : kind === 'cm+' ? fmtS(x, 0) + ' cm' : kind === 'spm' ? fmt(x, 0) + ' ' + T.p.unit : kind === '%' ? fmt(x, 0) + ' %' : kind === 'deg' ? deg(x) : fmt(x, 0) + ' cm';
+  const show = (x, kind) => x == null || !isFinite(x) ? '–' : kind === 's' ? fmt(x, 1) + ' ' + T.s : kind === 'v' ? fmt(x, 2) + ' m/s' : kind === 'cm+' ? fmtS(x, 0) + ' cm' : kind === 'spm' ? fmt(x, 0) + ' ' + T.p.unit : kind === '%' ? fmt(x, 0) + ' %' : kind === 'x' ? '1 : ' + fmt(x, 1) : kind === 'deg' ? deg(x) : fmt(x, 0) + ' cm';
   document.querySelectorAll('#ha-nums dd').forEach((dd, i) => { const [, f, kind] = ex.nums[i]; dd.textContent = shown ? show(Rn[f], kind) : '–'; });
 
   document.querySelectorAll('#ha-live li').forEach((li, i) => {
@@ -1225,7 +1348,7 @@ function frame(now) {
     const t = ((now - demoT0) / 1000) % DEMO[exKey].dur;
     if (S.lastT != null && t < S.lastT) reset();
     const lm = demoPose(t);
-    if (PAD()) drawDemoPaddle(lm); else if (ex.side) drawDemoSide(lm); else drawDemo(lm);
+    if (ex.row) drawDemoRow(lm); else if (PAD()) drawDemoPaddle(lm); else if (ex.side) drawDemoSide(lm); else drawDemo(lm);
     analyse(lm, t, DEMO.W, DEMO.H);
     drawOverlay(DEMO.W);
   } else if (video.readyState >= 2 && video.videoWidth) {
@@ -1287,7 +1410,7 @@ async function listCameras() {
 }
 async function useCamera(btn) {
   pick(btn); stopStream(); video.pause(); video.removeAttribute('src');
-  source = 'camera'; mirror = false; reset(); lastVT = -1; setVctl(false);
+  source = 'camera'; mirror = false; reset(); lastVT = -1; setVctl(false); dispatchEvent(new Event('ha:reset'));
   setStatus('loading');
   try { await getLandmarker(); } catch (e) { setStatus('modelErr'); return; }
   const want = camChoice;
@@ -1316,7 +1439,7 @@ camSel.addEventListener('change', () => {
 async function useFile(file, btn) {
   if (!file) return;
   pick(btn); stopStream();
-  source = 'file'; mirror = false; reset(); lastVT = -1;
+  source = 'file'; mirror = false; reset(); lastVT = -1; dispatchEvent(new Event('ha:reset'));
   if (video.dataset.url) URL.revokeObjectURL(video.dataset.url);
   video.dataset.url = URL.createObjectURL(file);
   video.src = video.dataset.url; video.muted = true; video.loop = false;
@@ -1330,9 +1453,10 @@ async function useFile(file, btn) {
 }
 function useDemo(btn) {
   pick(btn); stopStream(); video.pause(); video.removeAttribute('src'); video.load();
-  source = 'demo'; mirror = false; demoT0 = null; reset(); setVctl(false); setStatus('demo');
+  source = 'demo'; mirror = false; demoT0 = null; reset(); setVctl(false); setStatus('demo'); dispatchEvent(new Event('ha:reset'));
 }
 function setExercise(k) {
+  if (SIDE_ONLY[k]) k += '-side';
   if (!EX[k]) return;
   exKey = k; ex = EX[k];
   history.replaceState(null, '', '#' + k);
@@ -1340,6 +1464,7 @@ function setExercise(k) {
   if (source === 'demo') demoT0 = null;
   if (source === 'file') { video.currentTime = 0; lastVT = -1; }
   reset(); renderPanel();
+  dispatchEvent(new Event('ha:ex'));
 }
 function syncPlay() { $('#ha-play').textContent = video.paused ? T.play : T.pause; }
 
@@ -1360,6 +1485,7 @@ video.addEventListener('ended', () => {
   syncPlay();
   if (!PAD() && (S.state === 'lower' || S.state === 'up')) { endRep(S.lastT); S.state = ex.mode === 'up' ? 'floor' : 'top'; }
   setStatus('ended');
+  dispatchEvent(new Event('ha:end'));
 });
 $('#ha-next').addEventListener('click', () => {
   if (!S.reps.length) return;
@@ -1369,6 +1495,8 @@ const hIn = $('#ha-height');
 hIn.addEventListener('input', () => { const v = +hIn.value; if (v >= 120 && v <= 230) heightCm = v; });
 window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (EX[k] && k !== exKey) setExercise(k); });
 
+// teknik rapor (analiz-rapor.js) değerleri buradan okur
+window.HA = { st: () => S, ex: () => ex, key: () => exKey, h: () => heightCm, nums: repNums, src: () => source };
 setLabels();
 setStatus('demo');
 requestAnimationFrame(frame);
