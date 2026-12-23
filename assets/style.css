@@ -214,3 +214,12 @@ footer li a{display:inline-flex;min-height:2.75rem;align-items:center}
   .cycle{font-size:.9rem}.cycle span{padding:0 .5rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.legal-link{margin-top:.4rem!important;font-size:.92rem!important}
+.legal-link a{display:inline-flex;align-items:center;min-height:2.75rem;color:#fff;opacity:.85}
+.legal-link a:hover,.legal-link a:focus-visible{opacity:1}
+.legal-text>*{max-width:46rem}
+.legal-text h2{font-size:1.7rem;margin:2rem 0 .6rem}
+.legal-text h2:first-child{margin-top:0}
+.legal-text p,.legal-text li{line-height:1.6}
+.legal-text ul{list-style:disc;padding-left:1.3rem;margin:.5rem 0 1rem}
+.legal-text li{margin:.2rem 0}
