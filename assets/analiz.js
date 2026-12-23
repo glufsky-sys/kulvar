@@ -948,7 +948,7 @@ function demoRow(t) {
     hx = a.cx + (fx - a.cx) * seg(q, 0, 0.6);
     lean = a.lean + (-a.lay - a.lean) * seg(q, 0.35, 0.85);
     armQ = a.arms ? 0.55 * seg(q, 0.05, 0.45) + 0.45 * seg(q, 0.6, 1) : seg(q, 0.6, 1);
-  } else {                                               // geri dönüş: kol, gövde, sürgü
+  } else {                                               // geri dönüş: kol, gövde, oturak
     const q = (u - RW.dq) / (1 - RW.dq);
     armQ = 1 - seg(q, 0, 0.2);
     lean = -a.lay + (b.lean + a.lay) * seg(q, 0.15, 0.45);
