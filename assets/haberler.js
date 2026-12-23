@@ -1,7 +1,15 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-22T20:52:18Z",
+ "guncelleme": "2026-12-23T11:31:09Z",
  "haberler": [
+  {
+   "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
+   "url": "https://worldrowing.com/2026/12/23/six-ergs-and-big-ambition-building-rowings-future-across-the-pacific/",
+   "tarih": "2026-12-23",
+   "kaynak": "World Rowing",
+   "dil": "en",
+   "brans": "kurek"
+  },
   {
    "baslik": "Szeged Dates Confirmed as 2027 World Rowing Calendar Takes Shape",
    "url": "https://worldrowing.com/2026/12/22/szeged-dates-confirmed-as-2027-world-rowing-calendar-takes-shape/",
