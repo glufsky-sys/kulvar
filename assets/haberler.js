@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-24T11:31:47Z",
+ "guncelleme": "2026-12-24T20:40:35Z",
  "haberler": [
   {
    "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
@@ -243,6 +243,14 @@ window.KULVAR_HABER={
    "brans": "kurek"
   },
   {
+   "baslik": "Federasyonumuzdan TBMM’de Önemli Ziyaret",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/federasyonumuzdan-tbmmde-onemli-ziyaret",
+   "tarih": "2026-12-24",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
    "baslik": "2027 Türkiye Salon Kürek Şampiyonası – Isınma Ergometreleri Hakkında",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-turkiye-salon-kurek-sampiyonasi-isinma-ergometreleri-hakkinda",
    "tarih": "2026-12-22",
@@ -342,14 +350,6 @@ window.KULVAR_HABER={
    "baslik": "2027 Yılı Taslak Faaliyet Takvimi",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi",
    "tarih": "2026-11-25",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "Marmaris 1. Beach Sprint Milli Takım Hazırlık Kampı",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/marmaris-1-beach-sprint-milli-takim-hazirlik-kampi",
-   "tarih": "2026-11-18",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
