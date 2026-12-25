@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-25T11:34:42Z",
+ "guncelleme": "2026-12-25T20:35:20Z",
  "haberler": [
   {
    "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
@@ -363,7 +363,7 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
-   "baslik": "STAND UP PADDLE TUR LİDERLİĞİ 2027 VİZE SEMİNERİ BAŞVURULARI BAŞLADI",
+   "baslik": "STAND UP PADDLE TUR LİDERLİĞİ GELİŞİM VE VİZE SEMİNERİ BAŞVURULARI BAŞLADI",
    "url": "https://kano.org.tr/stand-up-paddle-tur-liderligi-2027-vize-semineri-basvurulari-basladi",
    "tarih": "2026-12-21",
    "kaynak": "Türkiye Kano Federasyonu",
