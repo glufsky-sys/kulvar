@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekip uyumu | Kulvar</title>
+<meta name="description" content="Kürek ekibinin videosundan kimin hamlacıya göre erken ya da geç girdiğini bulun. Araç kürekleri kendisi işaretler; video cihazınızda işlenir.">
+<meta name="theme-color" content="#0b647c">
+<meta property="og:title" content="Ekip uyumu | Kulvar">
+<meta property="og:description" content="Kürek ekibinin videosundan kimin hamlacıya göre erken ya da geç girdiğini bulun. Araç kürekleri kendisi işaretler; video cihazınızda işlenir.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=202612250">
+<link rel="stylesheet" href="assets/uyum.css?v=202612260">
+<script>document.documentElement.className='js'</script>
+<script src="assets/app.js" defer></script>
+<script src="assets/fx.js?v=202612250" defer></script>
+<script src="assets/uyum.js?v=202612260" defer></script>
+</head>
+<body class="tools">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Kulvar, ana sayfa"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M0 5h44M0 21h44" stroke="#0b647c" stroke-width="3" stroke-dasharray="3 5"/><path d="M4 13q18-7 36 0q-18 7-36 0" fill="#ff6f32"/></svg>Kulvar</a>
+<a class="ig" href="https://www.instagram.com/kulvarorg/" rel="noopener" aria-label="Kulvar Instagram'da, @kulvarorg" title="@kulvarorg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+<div class="lang" role="group" aria-label="Dil"><a href="ekip-uyumu.html" aria-current="true" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="en/crew-sync.html" lang="en" hreflang="en" aria-label="English">EN</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+<nav class="nav" id="menu" aria-label="Ana menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-kurek.html">Coastal kürek</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="araclar.html">Araçlar</a></li></ul></nav>
+</div></header>
+<main id="icerik">
+
+<section class="phead"><div class="wrap"><h1>Ekip uyumu</h1><p>Kim erken, kim geç giriyor? Ekibi yandan çekin ya da videosunu açın, bir kez çevreleyin. Araç kürekleri kendisi işaretler ve her sporcuyu hamlacıyla karşılaştırır.</p></div></section>
+
+<section class="uy" aria-label="Ekip uyumu aracı"><div class="wrap">
+<div class="uy-r uy-np"><button id="live" class="uy-go" type="button">Canlı çek</button><label class="uy-file">Video aç<input id="file" type="file" accept="video/*"></label><label class="uy-file" id="nativeBox" hidden>Telefon kamerasını aç<input id="native" type="file" accept="video/*" capture="environment"></label><button id="saveVid" type="button" hidden>Çekimi kaydet</button><button id="demo" type="button">Deneme sahnesi</button></div>
+<p id="msg" class="uy-np" role="status"></p>
+<div class="uy-w">
+<div>
+<canvas id="view" width="960" height="540" role="img" aria-label="Video karesi"></canvas>
+<div class="uy-np">
+<input id="seek" type="range" min="0" max="0" value="0" aria-label="Kare">
+<div class="uy-r"><button id="back" type="button">Önceki kare</button><button id="next" type="button">Sonraki kare</button><button id="playBtn" type="button">Oynat</button><select id="speed" aria-label="Oynatma hızı"><option value="1">Normal hız</option><option value="0.5">Yarım hız</option><option value="0.25">Çeyrek hız</option></select><span id="clock" class="note"></span></div>
+<div class="uy-r" style="margin-top:.6rem"><button id="autoBtn" class="uy-go" type="button">Otomatik işaretle</button><button id="prevS" type="button">Önceki kürek</button><button id="nextS" type="button">Sonraki kürek</button><button id="zOut" type="button" aria-label="Uzaklaştır">−</button><button id="zIn" type="button" aria-label="Yakınlaştır">+</button><span id="zoomTxt" class="note"></span></div>
+<progress id="prog" max="1" value="0" hidden aria-label="İşaretleme ilerlemesi"></progress>
+<details id="hand"><summary>İşaretleri elle düzelt</summary><div class="uy-m">
+<p class="note">Bir işareti kaydırmak için doğru kareye gidip sporcunun numarasına basın. Yakındaki eski işaretin yerini alır. Aynı karede yeniden basarsanız silinir.</p>
+<div class="uy-r" role="group" aria-label="İşaret türü"><button id="kIn" type="button" aria-pressed="true">Suya giriş</button><button id="kOut" type="button" aria-pressed="false">Sudan çıkış</button></div>
+<div class="uy-r" id="marks"></div>
+<div class="uy-r"><button id="undo" type="button">Son işareti sil</button><span id="count2" class="note" role="status"></span></div>
+</div></details>
+</div>
+<canvas id="lanes" width="960" height="200" role="img" aria-label="Sporcuların suya giriş ve çıkış zaman çizgisi"></canvas>
+</div>
+<div class="uy-s uy-np"><h2>Ekip</h2>
+<p class="note" id="seatNote"></p>
+<div class="uy-f"><label for="count">Sporcu sayısı</label><select id="count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="uy-n" id="names"></div>
+<div class="uy-f"><label for="stern">Hamlacı görüntüde</label><select id="stern"><option value="0">Araç bulsun</option><option value="-1">Solda</option><option value="1">Sağda</option></select></div>
+<div class="uy-f"><label for="fps">Çekim hızı (kare/sn)</label><input id="fps" type="number" min="10" max="480" value="60"></div>
+<p class="note" id="fpsNote">Ağır çekim videoda telefonun çekim hızını yazın, örneğin 120.</p>
+<details><summary>Videonun yalnızca bir bölümünü incele</summary>
+<p class="note">Bu düğmeler kürek işaretlemez; yalnızca incelenecek bölümü kısaltır.</p>
+<div class="uy-r" style="margin:.6rem 0"><button id="setA" type="button">Bölüm bu karede başlasın</button><button id="setB" type="button">Bölüm bu karede bitsin</button></div>
+<p class="note" id="range"></p></details>
+</div>
+</div>
+<div id="report" hidden>
+<div class="uy-h"><div><label for="team">Ekip</label><input id="team" type="text" maxlength="60"></div><div><label for="date">Çekim tarihi</label><input id="date" type="date"></div><div><label for="by">Antrenör</label><input id="by" type="text" maxlength="60"></div></div>
+<p class="lead" id="lead"></p>
+<div class="tbl" tabindex="0" role="region" aria-label="Zamanlama sonuçları"><table><thead><tr><th scope="col">Sporcu</th><th scope="col">Suya giriş</th><th scope="col">Kürekten küreğe değişim</th><th scope="col">Sudan çıkış</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="detail" hidden><h2>Her kürekte suya giriş farkı</h2><div class="tbl" tabindex="0" role="region" aria-label="Her kürekte fark"><table><thead id="dHead"></thead><tbody id="dRows"></tbody></table></div></div>
+<p class="note" id="method"></p>
+<div><label for="coach"><strong>Değerlendirme</strong></label><textarea id="coach"></textarea></div>
+<div><label for="drill"><strong>Önerilen çalışmalar</strong></label><textarea id="drill"></textarea></div>
+<div class="uy-r uy-np"><button id="print" class="uy-go" type="button">Yazdır veya PDF kaydet</button><span class="note">Hiçbir şey saklanmaz. Sayfayı kapatmadan önce raporu ve çekimi kaydedin.</span></div>
+</div>
+</div></section>
+
+<section class="band mist uy-help-b"><div class="wrap uy-help">
+<div><h2>Nasıl çekilir</h2><ul><li>Tekneyle paralel giderek ya da kıyıdan, tam yandan çekin.</li><li>Telefonu yan tutun. Bütün ekip kadrajda ve olabildiğince büyük olsun.</li><li>Ekip 20-30 saniye aynı tempoda kürek çeksin. Mümkünse 60 kare/sn seçin.</li><li>Sporculardan, 18 yaşından küçükler için velilerinden izin alın.</li></ul></div>
+<div><h2>Ne ölçer</h2><p>Her sporcunun öne uzanıp geri dönmeye başladığı anı bulur, suya giriş anını buradan tahmin eder ve hamlacıya göre farkı milisaniye olarak verir. Tekne ya da görüntü değişince bozulan kürekleri dışarıda bırakır.</p></div>
+<div><h2>Sınırlar</h2><p>Araç deneme aşamasındadır. Palayı doğrudan görmez; gövdesi zamanında, palası geç olan sporcuyu kaçırabilir. 70 ms’den küçük farkları güvenle ayıramaz. Önemli bir sonucu videoda gözle doğrulayın. Video cihazınızda işlenir, hiçbir yere gönderilmez.</p></div>
+</div></section>
+
+</main>
+<div id="cam" class="uy-cam" role="dialog" aria-modal="true" aria-label="Canlı çekim" hidden><video id="camV" playsinline muted autoplay></video><div id="frame"></div><p id="camMsg" role="status"></p><div id="camBar"><button id="camCancel" type="button">Vazgeç</button><button id="rec" class="uy-go" type="button">Kaydı başlat</button></div></div>
+<footer><div class="wrap split">
+<div><h2>Kulvar</h2><p>Kürek ve kano üzerine kişisel bir site. İçerik, 2026 tarihli Beach Sprint, olimpik kürek ve sprint kayak rehberlerimden uyarlandı; coastal kürek ve surfski sayfaları World Rowing ve ICF kurallarından derlendi.</p>
+<p>Yarış kurallarında bağlayıcı metin World Rowing ve ICF’nin İngilizce kural kitaplarıdır. Antrenman örneklerini sporcunun yaşına, seviyesine ve sağlığına göre uyarlayın.</p>
+<p><a class="ig-btn" href="https://www.instagram.com/kulvarorg/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram'da takip edin</span><small>@kulvarorg</small></a></p>
+<p class="legal-link contact-link">İletişim: <a href="mailto:admin@kulvar.org">admin@kulvar.org</a></p>
+<p class="legal-link"><a href="kvkk.html">KVKK aydınlatma metni</a></p></div>
+<nav aria-label="Alt menü"><ul><li><a href="index.html">Ana sayfa</a></li><li><a href="beach-sprint.html">Beach Sprint</a></li><li><a href="olimpik-kurek.html">Olimpik kürek</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-kurek.html">Coastal kürek</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="araclar.html">Araçlar</a></li><li><a href="index.html#haberler">Haberler</a></li><li><a href="index.html#kaynaklar">Kaynaklar</a></li></ul></nav>
+</div></footer>
+</body>
+</html>

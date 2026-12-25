@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crew sync | Kulvar</title>
+<meta name="description" content="Find out from a video which rowers are early or late compared with stroke seat. The tool marks the strokes itself and the video stays on your device.">
+<meta name="theme-color" content="#0b647c">
+<meta property="og:title" content="Crew sync | Kulvar">
+<meta property="og:description" content="Find out from a video which rowers are early or late compared with stroke seat. The tool marks the strokes itself and the video stays on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b647c'/%3E%3Cpath d='M3 16q13-9 26 0q-13 9-26 0' fill='%23ff6f32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=202612250">
+<link rel="stylesheet" href="../assets/uyum.css?v=202612260">
+<script>document.documentElement.className='js'</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/fx.js?v=202612250" defer></script>
+<script src="../assets/uyum.js?v=202612260" defer></script>
+</head>
+<body class="tools">
+<a class="skip" href="#icerik">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Kulvar, home"><svg viewBox="0 0 44 26" aria-hidden="true"><path d="M0 5h44M0 21h44" stroke="#0b647c" stroke-width="3" stroke-dasharray="3 5"/><path d="M4 13q18-7 36 0q-18 7-36 0" fill="#ff6f32"/></svg>Kulvar</a>
+<a class="ig" href="https://www.instagram.com/kulvarorg/" rel="noopener" aria-label="Kulvar on Instagram, @kulvarorg" title="@kulvarorg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+<div class="lang" role="group" aria-label="Language"><a href="../ekip-uyumu.html" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="crew-sync.html" aria-current="true" lang="en" hreflang="en" aria-label="English">EN</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="nav" id="menu" aria-label="Main menu"><ul><li><a href="index.html">Home</a></li><li><a href="beach-sprint.html">Beach sprint</a></li><li><a href="rowing.html">Olympic rowing</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-rowing.html">Coastal rowing</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="tools.html">Tools</a></li></ul></nav>
+</div></header>
+<main id="icerik">
+
+<section class="phead"><div class="wrap"><h1>Crew sync</h1><p>Who is early, who is late? Film the crew from the side or open a video and drag one box around it. The tool marks the strokes itself and compares every rower with stroke seat.</p></div></section>
+
+<section class="uy" aria-label="Crew sync tool"><div class="wrap">
+<div class="uy-r uy-np"><button id="live" class="uy-go" type="button">Record live</button><label class="uy-file">Open video<input id="file" type="file" accept="video/*"></label><label class="uy-file" id="nativeBox" hidden>Open phone camera<input id="native" type="file" accept="video/*" capture="environment"></label><button id="saveVid" type="button" hidden>Save recording</button><button id="demo" type="button">Sample scene</button></div>
+<p id="msg" class="uy-np" role="status"></p>
+<div class="uy-w">
+<div>
+<canvas id="view" width="960" height="540" role="img" aria-label="Video frame"></canvas>
+<div class="uy-np">
+<input id="seek" type="range" min="0" max="0" value="0" aria-label="Frame">
+<div class="uy-r"><button id="back" type="button">Previous frame</button><button id="next" type="button">Next frame</button><button id="playBtn" type="button">Play</button><select id="speed" aria-label="Playback speed"><option value="1">Normal speed</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select><span id="clock" class="note"></span></div>
+<div class="uy-r" style="margin-top:.6rem"><button id="autoBtn" class="uy-go" type="button">Mark automatically</button><button id="prevS" type="button">Previous stroke</button><button id="nextS" type="button">Next stroke</button><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button><span id="zoomTxt" class="note"></span></div>
+<progress id="prog" max="1" value="0" hidden aria-label="Marking progress"></progress>
+<details id="hand"><summary>Correct marks by hand</summary><div class="uy-m">
+<p class="note">To move a mark, go to the right frame and press the rower’s number. It replaces the old mark nearby. Press again on the same frame to delete it.</p>
+<div class="uy-r" role="group" aria-label="Mark type"><button id="kIn" type="button" aria-pressed="true">Blade entry</button><button id="kOut" type="button" aria-pressed="false">Blade exit</button></div>
+<div class="uy-r" id="marks"></div>
+<div class="uy-r"><button id="undo" type="button">Delete last mark</button><span id="count2" class="note" role="status"></span></div>
+</div></details>
+</div>
+<canvas id="lanes" width="960" height="200" role="img" aria-label="Timeline of each rower’s blade entries and exits"></canvas>
+</div>
+<div class="uy-s uy-np"><h2>Crew</h2>
+<p class="note" id="seatNote"></p>
+<div class="uy-f"><label for="count">Number of rowers</label><select id="count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="uy-n" id="names"></div>
+<div class="uy-f"><label for="stern">Stroke seat in the picture</label><select id="stern"><option value="0">Detect</option><option value="-1">Left</option><option value="1">Right</option></select></div>
+<div class="uy-f"><label for="fps">Recording rate (frames/s)</label><input id="fps" type="number" min="10" max="480" value="60"></div>
+<p class="note" id="fpsNote">For slow motion, enter the phone’s recording rate, for example 120.</p>
+<details><summary>Analyse only part of the video</summary>
+<p class="note">These buttons do not mark strokes; they only shorten the section to analyse.</p>
+<div class="uy-r" style="margin:.6rem 0"><button id="setA" type="button">Start section here</button><button id="setB" type="button">End section here</button></div>
+<p class="note" id="range"></p></details>
+</div>
+</div>
+<div id="report" hidden>
+<div class="uy-h"><div><label for="team">Crew</label><input id="team" type="text" maxlength="60"></div><div><label for="date">Date filmed</label><input id="date" type="date"></div><div><label for="by">Coach</label><input id="by" type="text" maxlength="60"></div></div>
+<p class="lead" id="lead"></p>
+<div class="tbl" tabindex="0" role="region" aria-label="Timing results"><table><thead><tr><th scope="col">Rower</th><th scope="col">Blade entry</th><th scope="col">Stroke-to-stroke variation</th><th scope="col">Blade exit</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="detail" hidden><h2>Entry difference on every stroke</h2><div class="tbl" tabindex="0" role="region" aria-label="Difference per stroke"><table><thead id="dHead"></thead><tbody id="dRows"></tbody></table></div></div>
+<p class="note" id="method"></p>
+<div><label for="coach"><strong>Assessment</strong></label><textarea id="coach"></textarea></div>
+<div><label for="drill"><strong>Suggested drills</strong></label><textarea id="drill"></textarea></div>
+<div class="uy-r uy-np"><button id="print" class="uy-go" type="button">Print or save as PDF</button><span class="note">Nothing is stored. Save the report and the recording before you close the page.</span></div>
+</div>
+</div></section>
+
+<section class="band mist uy-help-b"><div class="wrap uy-help">
+<div><h2>How to film</h2><ul><li>Film exactly side-on, from a launch moving alongside or from the bank.</li><li>Hold the phone sideways. Keep the whole crew in frame and as large as you can.</li><li>Have the crew row at a steady rate for 20–30 seconds. Choose 60 frames/s if possible.</li><li>Get permission from the rowers, and from a parent for anyone under 18.</li></ul></div>
+<div><h2>What it measures</h2><p>It finds the moment each rower reaches forward and starts to swing back, estimates blade entry from it, and gives the difference from stroke seat in milliseconds. Strokes spoiled by a change of angle or picture are left out.</p></div>
+<div><h2>Limits</h2><p>This tool is experimental. It does not see the blade, so it can miss a rower whose body is on time but whose blade is late. It cannot reliably separate differences below 70 ms. Confirm any important result by eye. The video is processed on your device and sent nowhere.</p></div>
+</div></section>
+
+</main>
+<div id="cam" class="uy-cam" role="dialog" aria-modal="true" aria-label="Live recording" hidden><video id="camV" playsinline muted autoplay></video><div id="frame"></div><p id="camMsg" role="status"></p><div id="camBar"><button id="camCancel" type="button">Cancel</button><button id="rec" class="uy-go" type="button">Start recording</button></div></div>
+<footer><div class="wrap split">
+<div><h2>Kulvar</h2><p>A personal site about rowing and canoeing. “Kulvar” is Turkish for “lane”. The content is adapted from my 2026 guides to beach sprint, Olympic rowing and sprint kayak; the coastal rowing and surfski pages are compiled from the World Rowing and ICF rules.</p>
+<p>For race rules, the binding texts are the English rule books of World Rowing and the ICF. Adapt the training examples to the athlete’s age, level and health.</p>
+<p><a class="ig-btn" href="https://www.instagram.com/kulvarorg/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Follow on Instagram</span><small>@kulvarorg</small></a></p>
+<p class="legal-link contact-link">Contact: <a href="mailto:admin@kulvar.org">admin@kulvar.org</a></p>
+<p class="legal-link"><a href="privacy.html">Privacy notice (KVKK)</a></p></div>
+<nav aria-label="Footer menu"><ul><li><a href="index.html">Home</a></li><li><a href="beach-sprint.html">Beach sprint</a></li><li><a href="rowing.html">Olympic rowing</a></li><li><a href="sprint-kayak.html">Sprint kayak</a></li><li><a href="coastal-rowing.html">Coastal rowing</a></li><li><a href="surfski.html">Surfski</a></li><li><a href="tools.html">Tools</a></li><li><a href="index.html#haberler">News</a></li><li><a href="index.html#kaynaklar">Sources</a></li></ul></nav>
+</div></footer>
+</body>
+</html>
