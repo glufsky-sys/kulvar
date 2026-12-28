@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-27T19:50:11Z",
+ "guncelleme": "2026-12-28T13:11:55Z",
  "haberler": [
   {
    "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
@@ -235,6 +235,14 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
+   "baslik": "Para Kürek Milli Takımımızdan Deniz Harp Okuluna Ziyaret",
+   "url": "https://www.tkf.gov.tr/tr/haberler/detay/para-kurek-milli-takimimizdan-deniz-harp-okuluna-ziyaret",
+   "tarih": "2026-12-28",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
    "baslik": "2027 Hakem Vize ve Gelişim Telafi Semineri",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-telafi-semineri",
    "tarih": "2026-12-24",
@@ -342,14 +350,6 @@ window.KULVAR_HABER={
    "baslik": "4. Kademe Başantrenör Uygulama Eğitimi Kursu",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/4-kademe-basantrenor-uygulama-egitimi-kursu",
    "tarih": "2026-11-30",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "2027 Yılı Taslak Faaliyet Takvimi",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-yili-taslak-faaliyet-takvimi",
-   "tarih": "2026-11-25",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
