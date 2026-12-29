@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-29T00:12:45Z",
+ "guncelleme": "2026-12-29T12:37:02Z",
  "haberler": [
   {
    "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
@@ -235,6 +235,30 @@ window.KULVAR_HABER={
    "brans": "kano"
   },
   {
+   "baslik": "U17 Kategorisi Milli Takım Seçme Yarışları ve Kamp Programı Hakkında",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/u17-kategorisi-milli-takim-secme-yarislari-ve-kamp-programi-hakkinda",
+   "tarih": "2026-12-29",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Dünya Üniversiteler Kürek Şampiyonası Seçmesi",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-dunya-universiteler-kurek-sampiyonasi-secmesi",
+   "tarih": "2026-12-29",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
+   "baslik": "2027 Klasik Kürek Master Yarışlarının Tarihleri Belli Oldu",
+   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-klasik-kurek-master-yarislarinin-tarihleri-belli-oldu",
+   "tarih": "2026-12-29",
+   "kaynak": "Türkiye Kürek Federasyonu",
+   "dil": "tr",
+   "brans": "kurek"
+  },
+  {
    "baslik": "Para Kürek Milli Takımımızdan Deniz Harp Okuluna Ziyaret",
    "url": "https://www.tkf.gov.tr/tr/haberler/detay/para-kurek-milli-takimimizdan-deniz-harp-okuluna-ziyaret",
    "tarih": "2026-12-28",
@@ -326,30 +350,6 @@ window.KULVAR_HABER={
    "baslik": "Beach Sprint 2027 - Yeni Yeteneklerin Belirlenmesi ve İzlenmesi - Milli Takım Aday Sporcu Havuzunun Genişletilmesi",
    "url": "https://www.tkf.gov.tr/tr/duyurular/detay/beach-sprint-2027-yeni-yeteneklerin-belirlenmesi-ve-izlenmesi-milli-takim-aday",
    "tarih": "2026-12-04",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "2027 Hakem Vize ve Gelişim Semineri",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/2027-hakem-vize-ve-gelisim-semineri",
-   "tarih": "2026-12-01",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "Klasik Kürek Milli Takım Seçme Testi - Aralık 2026",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/klasik-kurek-milli-takim-secme-testi-aralik-2026",
-   "tarih": "2026-12-01",
-   "kaynak": "Türkiye Kürek Federasyonu",
-   "dil": "tr",
-   "brans": "kurek"
-  },
-  {
-   "baslik": "4. Kademe Başantrenör Uygulama Eğitimi Kursu",
-   "url": "https://www.tkf.gov.tr/tr/duyurular/detay/4-kademe-basantrenor-uygulama-egitimi-kursu",
-   "tarih": "2026-11-30",
    "kaynak": "Türkiye Kürek Federasyonu",
    "dil": "tr",
    "brans": "kurek"
