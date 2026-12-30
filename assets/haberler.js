@@ -1,6 +1,6 @@
 // Bu dosyayı otomasyon/haber_topla.py yazar, elle değiştirmeyin.
 window.KULVAR_HABER={
- "guncelleme": "2026-12-30T11:55:10Z",
+ "guncelleme": "2026-12-30T21:26:42Z",
  "haberler": [
   {
    "baslik": "Six ergs and big ambition: building rowing’s future across the Pacific",
